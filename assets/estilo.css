@@ -37,4 +37,17 @@ table.rej input,table.rej select{padding:3px;font-size:13px;border:0}table.rej t
 .barra{height:8px;background:var(--gris3);border-radius:4px;overflow:hidden;margin:4px 0}.barra div{height:100%;background:var(--naranja)}
 .aviso{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:9}
 .aviso>div{background:#fff;padding:28px;border-radius:8px;max-width:460px;text-align:center}
-@media(max-width:900px){#app{grid-template-columns:1fr}.secciones{display:none}.voz{order:-1;max-height:none}}
+@media(max-width:900px){
+#app{grid-template-columns:minmax(0,1fr);min-height:0}
+.top{padding:8px 12px;gap:10px}.marca img{height:20px}.titulo{font-size:13px;line-height:1.25;font-weight:600}.guardado{font-size:11px;max-width:80px;text-align:right}
+.voz{order:-1;position:sticky;top:46px;z-index:4;max-height:none;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-left:0;border-bottom:1px solid var(--gris3);box-shadow:0 2px 4px #0001}
+.voz-estado{font-size:13px;flex:1 1 auto}.voz-reloj{font-size:16px}.voz-botones{flex:0 0 auto}.voz-botones .btn{padding:7px 12px;font-size:14px}
+.voz-log{display:none}.voz-avance{flex:1 1 100%;display:flex;align-items:center;gap:8px;font-size:12px}.voz-avance .barra{flex:1;margin:0}
+.secciones{order:-1;display:flex;overflow-x:auto;white-space:nowrap;padding:0;border-right:0;border-bottom:1px solid var(--gris3);-webkit-overflow-scrolling:touch}
+.secciones a{display:inline-block;padding:10px 12px;border-left:0;border-bottom:3px solid transparent;font-size:13px}
+.secciones a.activa{border-bottom-color:var(--naranja)}.secciones a small{float:none;margin-left:4px}
+.formulario{padding:12px;max-height:none;overflow:visible}.formulario h2{font-size:19px}
+.preg{overflow-x:auto;padding:10px}.ops label{margin-right:10px}
+table.rej td:first-child,table.rej th:first-child{position:sticky;left:0;z-index:1}table.rej td:first-child{background:#fff;white-space:normal;min-width:110px}
+.panel-centro{margin:16px 12px;padding:20px}.panel-centro h1{font-size:20px}.acciones{flex-wrap:wrap}.acciones .btn{flex:1 1 140px}
+}
