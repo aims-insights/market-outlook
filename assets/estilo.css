@@ -1,39 +1,40 @@
-:root{--coral:#E8505B;--coral-claro:#FDE8E9;--gris:#4D4D4F;--gris2:#8A8A8C;--gris3:#EDEDED;--fondo:#FAFAFA;--ok:#2E7D5B}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--gris);background:var(--fondo);font-size:15px}
+/* Identidad AIMS International (Brand Manual 2024): naranja #dc603b (PANTONE 2027), negro, blanco; grises #808080 (Cool Gray 7) y #e6e6e6 (Cool Gray 1). Tipografía Noto Sans. */
+:root{--naranja:#dc603b;--naranja-claro:#FBE9E3;--negro:#000;--texto:#1F1F1F;--gris2:#808080;--gris3:#e6e6e6;--fondo:#F7F7F7;--ok:#2E7D5B}
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans',Arial,Helvetica,sans-serif;color:var(--texto);background:var(--fondo);font-size:15px}
 .oculto{display:none!important}
-.top{display:flex;align-items:center;gap:16px;padding:10px 20px;background:#fff;border-bottom:3px solid var(--coral);position:sticky;top:0;z-index:5}
-.marca{display:flex;align-items:center;gap:10px;font-weight:bold;color:var(--coral)}.marca img{height:30px}
-.titulo{flex:1;font-weight:bold}.guardado{font-size:13px;color:var(--gris2)}
+.top{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--negro);color:#fff;border-bottom:3px solid var(--naranja);position:sticky;top:0;z-index:5}
+.marca{display:flex;align-items:center;gap:12px;font-weight:600;color:#fff}.marca img{height:26px}.marca span{border-left:1px solid var(--gris2);padding-left:12px}
+.titulo{flex:1;font-weight:bold}.guardado{font-size:13px;color:var(--gris3)}
 .panel-centro{max-width:680px;margin:40px auto;background:#fff;padding:32px;border-radius:8px;box-shadow:0 1px 4px #0001}
-.panel-centro h1{color:var(--coral);font-size:24px}
+.panel-centro h1{color:var(--negro);font-size:24px;border-bottom:3px solid var(--naranja);padding-bottom:10px}
 .casilla{display:flex;gap:8px;align-items:flex-start;margin:18px 0}
 .acciones{display:flex;gap:10px}
-.btn{border:1px solid var(--gris2);background:#fff;color:var(--gris);padding:9px 16px;border-radius:6px;font-size:15px;cursor:pointer}
-.btn.primario{background:var(--coral);border-color:var(--coral);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.btn{border:1px solid var(--gris2);background:#fff;color:var(--texto);padding:9px 16px;border-radius:6px;font-size:15px;cursor:pointer}
+.btn.primario{background:var(--naranja);border-color:var(--naranja);color:#fff}.btn:disabled{opacity:.45;cursor:default}
 #app{display:grid;grid-template-columns:210px 1fr 300px;gap:0;min-height:calc(100vh - 56px)}
 .secciones{background:#fff;border-right:1px solid var(--gris3);padding:12px 0}
-.secciones a{display:block;padding:8px 16px;color:var(--gris);text-decoration:none;font-size:14px;border-left:4px solid transparent}
-.secciones a.activa{border-left-color:var(--coral);background:var(--coral-claro);font-weight:bold}
+.secciones a{display:block;padding:8px 16px;color:var(--texto);text-decoration:none;font-size:14px;border-left:4px solid transparent}
+.secciones a.activa{border-left-color:var(--naranja);background:var(--naranja-claro);font-weight:bold}
 .secciones a small{float:right;color:var(--gris2)}
 .formulario{padding:20px 28px;overflow:auto;max-height:calc(100vh - 56px)}
-.formulario h2{color:var(--coral);margin:4px 0}.formulario .obj{color:var(--gris2);margin-bottom:16px}
+.formulario h2{color:var(--naranja);margin:4px 0}.formulario .obj{color:var(--gris2);margin-bottom:16px}
 .preg{background:#fff;border:1px solid var(--gris3);border-radius:6px;padding:12px 14px;margin-bottom:10px;transition:background .6s}
-.preg .et{font-weight:bold;margin-bottom:6px}.preg .id{color:var(--coral);margin-right:6px}
+.preg .et{font-weight:bold;margin-bottom:6px}.preg .id{color:var(--naranja);margin-right:6px}
 .preg.voz{background:#FFF6D6;border-color:#E9C45A}.preg.ok{border-left:4px solid var(--ok)}
 .preg .nota{font-size:13px;color:var(--gris2);margin-top:6px;font-style:italic}
 .ops label{display:inline-flex;gap:5px;margin:3px 14px 3px 0;font-size:14px}
 textarea,input[type=text],input[type=number],select{font:inherit;width:100%;padding:6px 8px;border:1px solid #ccc;border-radius:4px}
 textarea{min-height:56px}
-table.rej{border-collapse:collapse;width:100%;font-size:13px}table.rej th{background:var(--gris);color:#fff;padding:5px;position:sticky;top:0}
+table.rej{border-collapse:collapse;width:100%;font-size:13px}table.rej th{background:var(--negro);color:#fff;padding:5px;position:sticky;top:0}
 table.rej td{border:1px solid var(--gris3);padding:2px}table.rej td:first-child{font-weight:bold;white-space:nowrap;padding:4px 6px}
 table.rej input,table.rej select{padding:3px;font-size:13px;border:0}table.rej td.voz{background:#FFF6D6}
 .voz{background:#fff;border-left:1px solid var(--gris3);padding:16px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 56px)}
 .voz-estado{display:flex;align-items:center;gap:8px;font-weight:bold}.punto{width:12px;height:12px;border-radius:50%;background:var(--gris2)}
-.punto.on{background:var(--ok)}.punto.habla{background:var(--coral);animation:lat 1s infinite}@keyframes lat{50%{opacity:.4}}
-.voz-reloj{font-size:28px;font-weight:bold;color:var(--coral)}.voz-botones{display:flex;gap:8px}
+.punto.on{background:var(--ok)}.punto.habla{background:var(--naranja);animation:lat 1s infinite}@keyframes lat{50%{opacity:.4}}
+.voz-reloj{font-size:28px;font-weight:bold;color:var(--naranja)}.voz-botones{display:flex;gap:8px}
 .voz-log{flex:1;overflow:auto;font-size:13px;border-top:1px solid var(--gris3);padding-top:8px}
-.voz-log p{margin:0 0 8px}.voz-log .ag{color:var(--gris)}.voz-log .us{color:#1C5D99}.voz-log .sis{color:var(--gris2);font-style:italic}
-.barra{height:8px;background:var(--gris3);border-radius:4px;overflow:hidden;margin:4px 0}.barra div{height:100%;background:var(--coral)}
+.voz-log p{margin:0 0 8px}.voz-log .ag{color:var(--texto)}.voz-log .us{color:#1C5D99}.voz-log .sis{color:var(--gris2);font-style:italic}
+.barra{height:8px;background:var(--gris3);border-radius:4px;overflow:hidden;margin:4px 0}.barra div{height:100%;background:var(--naranja)}
 .aviso{position:fixed;inset:0;background:#0006;display:flex;align-items:center;justify-content:center;z-index:9}
 .aviso>div{background:#fff;padding:28px;border-radius:8px;max-width:460px;text-align:center}
 @media(max-width:900px){#app{grid-template-columns:1fr}.secciones{display:none}.voz{order:-1;max-height:none}}
