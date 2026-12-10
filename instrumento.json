@@ -122,7 +122,10 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0101"
+     }
     },
     {
      "id": "S0103c",
@@ -172,7 +175,10 @@
         "Otro"
        ]
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0101"
+     }
     },
     {
      "id": "S0105c",
@@ -216,7 +222,10 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0101"
+     }
     },
     {
      "id": "S0107c",
@@ -284,7 +293,10 @@
        "etiqueta": "Monto",
        "tipo": "texto"
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0109"
+     }
     },
     {
      "id": "S0111",
@@ -372,7 +384,10 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0201"
+     }
     },
     {
      "id": "S0202c",
@@ -825,7 +840,10 @@
         "2%"
        ]
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0418"
+     }
     },
     {
      "id": "S0420",
@@ -983,7 +1001,11 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0501",
+      "requiere": "Company Car"
+     }
     },
     {
      "id": "S0503",
@@ -1005,7 +1027,11 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0501",
+      "requiere": "Company Car"
+     }
     },
     {
      "id": "S0504",
@@ -1044,7 +1070,11 @@
         "Otro"
        ]
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0501",
+      "requiere": "Car Allowance"
+     }
     },
     {
      "id": "S0506",
@@ -1073,7 +1103,11 @@
         "Derecho de circulación"
        ]
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0501",
+      "requiere": "Car Allowance"
+     }
     },
     {
      "id": "S0507",
@@ -1095,7 +1129,11 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0501",
+      "requiere": "Car Plan"
+     }
     },
     {
      "id": "S0508",
@@ -1128,7 +1166,11 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0501",
+      "requiere": "Car Plan"
+     }
     },
     {
      "id": "S0510",
@@ -1577,7 +1619,13 @@
         "Allowance de internet"
        ]
       }
-     ]
+     ],
+     "depende_de": {
+      "id": "S0613",
+      "no_aplica": [
+       "100% presencial"
+      ]
+     }
     },
     {
      "id": "S0615",

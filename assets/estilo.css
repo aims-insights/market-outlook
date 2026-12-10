@@ -53,3 +53,4 @@ table.rej td:first-child,table.rej th:first-child{position:sticky;left:0;z-index
 }
 
 .leyenda{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 8px;font-size:13px}.leyenda-t{color:var(--gris2);margin-right:2px}.chip{background:var(--fondo);border:1px solid var(--gris3);border-radius:12px;padding:2px 9px}
+table.rej tr.na td{color:var(--gris2);background:var(--fondo);font-style:italic}table.rej tr.na td:first-child{font-style:normal}

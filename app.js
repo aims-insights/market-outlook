@@ -46,9 +46,9 @@
   }
   function saludo() {
     const n = (META.entrevistado || "").trim(), r = resumenAvance();
-    if (r) return `Hola${n ? ", " + n : ""}, ¿cómo estás? Qué bueno que seguimos. ${r} ¿Retomamos desde ahí?`;
-    if (n) return `Hola, ${n}, ¿cómo estás? Soy Roberto, de AIMS International. Mientras conversamos voy llenando el formulario que ves en pantalla, y lo puedes corregir cuando quieras. ¿Empezamos?`;
-    return "Hola, ¿qué tal? Soy Roberto, de AIMS International. Antes de empezar, ¿cómo te llamas?";
+    if (r) return `Hola${n ? ", " + n : ""}, ¿cómo está? Qué bueno que seguimos. ${r} ¿Retomamos desde ahí?`;
+    if (n) return `Hola, ${n}, ¿cómo está? Soy Roberto Aguirre, el asistente virtual de AIMS International. Mientras conversamos voy llenando el formulario que ve en pantalla, y lo puede corregir cuando quiera. ¿Empezamos?`;
+    return "Hola, ¿qué tal? Soy Roberto Aguirre, el asistente virtual de AIMS International. Antes de empezar, ¿cómo se llama?";
   }
 
   // ---------- Carga ----------
@@ -123,6 +123,9 @@
       const tb = el("table", { class: "rej" + (unaCol ? " una" : "") });
       if (!unaCol) tb.append(el("tr", {}, el("th", {}, ""), ...p.columnas.map(c => el("th", {}, c.etiqueta))));
       p.filas.forEach(fila => {
+        const est = filaEstado(p, fila);
+        if (est === "oculta") return;
+        if (est) { tb.append(el("tr", { class: "na" }, el("td", {}, fila), el("td", { colspan: String(p.columnas.length) }, "No aplica"))); return; }
         const tr = el("tr", {}, el("td", {}, fila));
         p.columnas.forEach(c => {
           const val = (v && v[fila] && v[fila][c.id]) ?? "";
@@ -144,9 +147,28 @@
     return box;
   }
   const celdaId = (id, fila, col) => "c-" + id + "-" + btoa(unescape(encodeURIComponent(fila))).replace(/=/g, "") + "-" + col;
+  // ---------- Reglas del instrumento ----------
+  const NA_RE = /^(no aplica|no se da|no tiene|no hay|n\/a)/i;
+  function rolesOrg() { const v = R.P02; return Array.isArray(v) && v.length ? v : null; }
+  function rolesCatalogo() { return (IDX.P02 && IDX.P02.p.opciones) || []; }
+  // null = fila habilitada; "oculta" = rol que la organización no tiene; otro texto = no aplica por una pregunta base
+  function filaEstado(p, fila) {
+    const org = rolesOrg();
+    if (org && rolesCatalogo().includes(fila) && !org.includes(fila)) return "oculta";
+    const d = p.depende_de; if (!d) return null;
+    const bv = R[d.id] && R[d.id][fila] && R[d.id][fila].valor;
+    if (bv == null || bv === "" || (Array.isArray(bv) && !bv.length)) return null;
+    const vals = (Array.isArray(bv) ? bv : [bv]).map(x => String(x).toLowerCase());
+    const extra = (d.no_aplica || []).map(x => x.toLowerCase());
+    if (d.requiere) return vals.some(x => x.includes(d.requiere.toLowerCase())) ? null : "No aplica según " + d.id;
+    return vals.every(x => NA_RE.test(x) || extra.includes(x)) ? "No aplica según " + d.id : null;
+  }
+  const filasActivas = p => p.filas.filter(f => !filaEstado(p, f));
+  const esBase = id => id === "P02" || INST.secciones.some(s => s.preguntas.some(q => q.depende_de && q.depende_de.id === id));
+
   function respondida(p) {
     const v = R[p.id];
-    if (p.tipo === "rejilla") return !!v && Object.keys(v).length >= Math.max(1, Math.ceil(p.filas.length * 0.5));
+    if (p.tipo === "rejilla") { const act = filasActivas(p); if (!act.length) return true; const n = act.filter(f => v && v[f] && Object.keys(v[f]).length).length; return n >= Math.max(1, Math.ceil(act.length * 0.5)); }
     return v != null && v !== "" && !(Array.isArray(v) && !v.length);
   }
 
@@ -154,12 +176,14 @@
   function setValor(id, val, fuente, nota) {
     R[id] = val; FUENTE[id] = fuente; if (nota) NOTAS[id] = nota; sucio = true; marcarGuardado("Cambios sin guardar");
     if (fuente === "mano" && conv) conv.sendContextualUpdate(`El entrevistado corrigió a mano ${id} («${IDX[id].p.texto}»): ${JSON.stringify(val)}. Tómalo como el dato válido.`);
-    refrescar(id); actualizarAvance();
+    if (esBase(id) && META.seccion) irASeccion(META.seccion); else refrescar(id);
+    actualizarAvance();
   }
   function setCelda(id, fila, col, val, fuente) {
     R[id] = R[id] || {}; R[id][fila] = R[id][fila] || {}; R[id][fila][col] = val; FUENTE[id + "|" + fila + "|" + col] = fuente; sucio = true; marcarGuardado("Cambios sin guardar");
     if (fuente === "mano" && conv) conv.sendContextualUpdate(`El entrevistado corrigió a mano ${id}, rol ${fila}, ${col}: ${JSON.stringify(val)}.`);
-    refrescar(id); actualizarAvance();
+    if (esBase(id)) { const sc = window.scrollY, f = $("#formulario"), st = f.scrollTop; irASeccion(META.seccion); f.scrollTop = st; window.scrollTo(0, sc); } else refrescar(id);
+    actualizarAvance();
   }
   function refrescar(id) {
     const info = IDX[id]; if (!info || META.seccion !== info.s.id) return;
@@ -177,7 +201,7 @@
     const out = [];
     INST.secciones.filter(s => !secId || s.id === secId).forEach(s => s.preguntas.forEach(p => {
       if (p.tipo === "rejilla") {
-        const v = R[p.id] || {}; const faltan = p.filas.filter(f => !v[f] || !Object.keys(v[f]).length);
+        const v = R[p.id] || {}; const faltan = filasActivas(p).filter(f => !v[f] || !Object.keys(v[f]).length);
         if (faltan.length) out.push(`${p.id} (rejilla): faltan ${faltan.length} roles: ${faltan.join("; ")}`);
       } else if (!respondida(p)) out.push(`${p.id}: ${p.texto}`);
     }));
@@ -206,7 +230,10 @@
       const info = IDX[id]; if (!info || info.p.tipo !== "rejilla") return `Error: ${id} no es una rejilla.`;
       const p = info.p;
       const fila = p.filas.find(f => f.toLowerCase() === String(rol).toLowerCase()) || p.filas.find(f => f.toLowerCase().includes(String(rol).toLowerCase())) || p.filas.find(f => String(rol).toLowerCase().includes(f.toLowerCase().split(" (")[0]));
-      if (!fila) return `Error: rol «${rol}» no reconocido. Roles: ${p.filas.join(" | ")}.`;
+      if (!fila) return `Error: rol «${rol}» no reconocido. Roles: ${filasActivas(p).join(" | ")}.`;
+      const est = filaEstado(p, fila);
+      if (est === "oculta") return `Error: ${fila} no está entre los roles que la organización marcó en P02. No lo anotes. Si el entrevistado dice que sí existe, agrégalo primero en P02.`;
+      if (est) return `Error: ${fila} no tiene este beneficio (${est}). No lo anotes. Si el entrevistado lo contradice, pregúntale con tacto cuál dato es el correcto y corrige primero ${p.depende_de.id}.`;
       const col = p.columnas.find(c => c.id === columna || c.etiqueta.toLowerCase() === String(columna).toLowerCase());
       if (!col) return `Error: columna «${columna}» no existe. Columnas: ${p.columnas.map(c => c.id + " (" + c.etiqueta + ")").join(", ")}.`;
       let v = valor;
@@ -224,7 +251,7 @@
   // ---------- Voz ----------
   function textoInstrumento() {
     return INST.secciones.map(s => `## ${s.id}. ${s.titulo}\n` + s.preguntas.map(p => {
-      if (p.tipo === "rejilla") return `- ${p.id} [rejilla] ${p.texto}. Columnas: ${p.columnas.map(c => c.id + "=" + c.etiqueta + (c.opciones ? " (" + c.opciones.join("/") + ")" : "")).join("; ")}. Roles: ${p.filas.join("; ")}`;
+      if (p.tipo === "rejilla") return `- ${p.id} [rejilla] ${p.texto}. Columnas: ${p.columnas.map(c => c.id + "=" + c.etiqueta + (c.opciones ? " (" + c.opciones.join("/") + ")" : "")).join("; ")}. Roles: ${p.filas.join("; ")}` + (p.depende_de ? `. Depende de ${p.depende_de.id}` + (p.depende_de.requiere ? ` (solo roles con «${p.depende_de.requiere}»)` : " (roles sin el beneficio quedan en No aplica)") : "");
       return `- ${p.id} [${p.tipo}] ${p.texto}` + (p.opciones ? ` Opciones: ${p.opciones.join(" | ")}` : "");
     }).join("\n")).join("\n");
   }
