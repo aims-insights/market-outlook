@@ -1,0 +1,2177 @@
+{
+ "id": "mo-cr-medical-devices-2026",
+ "version": "0.1",
+ "titulo": "Market Outlook de beneficios · Costa Rica · Medical Devices",
+ "region": "Costa Rica",
+ "anio": 2026,
+ "duracion_min": 90,
+ "aviso": "La información se trata de forma confidencial, anónima y agregada.",
+ "fuente": "Convertido de la encuesta Zoho «CR - Medical Devices - Benefits Survey 2026»; opciones inferidas de respuestas [por confirmar].",
+ "secciones": [
+  {
+   "id": "P",
+   "titulo": "Perfil de la operación",
+   "preguntas": [
+    {
+     "id": "P01",
+     "tipo": "abierta",
+     "texto": "Nombre de la empresa"
+    },
+    {
+     "id": "P02",
+     "tipo": "multiple",
+     "texto": "Cuál categoría de puestos tienen en su empresa?",
+     "opciones": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ]
+    },
+    {
+     "id": "P02c",
+     "tipo": "abierta",
+     "texto": "Indique sus comentarios aquí",
+     "complemento_de": "P02"
+    },
+    {
+     "id": "P03",
+     "tipo": "multiple",
+     "texto": "Cuántos horarios tiene la planta?",
+     "opciones": [
+      "Turno A",
+      "Turno B",
+      "Turno C"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S01",
+   "titulo": "Salud: seguro médico, dental y visión",
+   "preguntas": [
+    {
+     "id": "S0101",
+     "tipo": "rejilla",
+     "texto": "Ustedes cuentan con medicina prepaga para sus empleados? Qué porcentaje de la póliza cubre la empresa?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "100%",
+        "No aplica el beneficio",
+        "Otro"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0101c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0101"
+    },
+    {
+     "id": "S0102",
+     "tipo": "multiple",
+     "texto": "Qué familiares están incluidos dentro del beneficio? qué porcentaje se cubre por esos dependientes?",
+     "opciones": [
+      "Esposa (o) / pareja",
+      "Hijos hasta los 18 años"
+     ]
+    },
+    {
+     "id": "S0102c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0102"
+    },
+    {
+     "id": "S0103",
+     "tipo": "rejilla",
+     "texto": "Qué porcentaje de coaseguro asume el asegurado?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0103c",
+     "tipo": "abierta",
+     "texto": "Hay diferencias dentro y fuera de la red?",
+     "complemento_de": "S0103"
+    },
+    {
+     "id": "S0103c2",
+     "tipo": "abierta",
+     "texto": "Especifique el deducible (en monto).",
+     "complemento_de": "S0103"
+    },
+    {
+     "id": "S0104",
+     "tipo": "abierta",
+     "texto": "¿El coaseguro es igual para los beneficiarios?"
+    },
+    {
+     "id": "S0104c",
+     "tipo": "abierta",
+     "texto": "Si el coaseguro fuese distinto, favor especificar",
+     "complemento_de": "S0104"
+    },
+    {
+     "id": "S0105",
+     "tipo": "rejilla",
+     "texto": "Cuál es la cobertura geográfica del seguro?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "Toda centroamérica",
+        "Internacional",
+        "Otro"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0105c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta: indique si la empresa paga una cobertura en CA o Internacional o si el empleado lo paga en caso de así preferirlo",
+     "complemento_de": "S0105"
+    },
+    {
+     "id": "S0106",
+     "tipo": "unica",
+     "texto": "Existe la posibilidad que el colaborador elija el tipo de cobertura adicional?",
+     "opciones": [
+      "No",
+      "Si",
+      "Otro"
+     ]
+    },
+    {
+     "id": "S0106c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0106"
+    },
+    {
+     "id": "S0107",
+     "tipo": "rejilla",
+     "texto": "Cuál es el límite anual en USD del seguro médico?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0107c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0107"
+    },
+    {
+     "id": "S0108",
+     "tipo": "abierta",
+     "texto": "¿Tiene chequeo médico? Cuál es el monto de cobertura del chequeo médico? ¿Tiene algún chequeo médico diferenciador para Directores y Managers?"
+    },
+    {
+     "id": "S0109",
+     "tipo": "rejilla",
+     "texto": "Seguro dental. Especifique si posee el beneficio de Plan dental para las siguientes poblaciones?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "No aplica el beneficio",
+        "100%",
+        "90%",
+        "80%",
+        "50%"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0109c",
+     "tipo": "abierta",
+     "texto": "Cuánto es la prima? Por favor amplíe su respuesta, indique si aplica para dependientes",
+     "complemento_de": "S0109"
+    },
+    {
+     "id": "S0110",
+     "tipo": "rejilla",
+     "texto": "Cuál es el monto anual renovable de su Plan Dental en USD?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "c1",
+       "etiqueta": "Monto",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0111",
+     "tipo": "multiple",
+     "texto": "Especifique el alcance de la cobertura para cada uno de los siguientes puntos:",
+     "opciones": [
+      "Examen anual",
+      "Anteojos hasta por USD 100",
+      "Anteojos hasta por USD 200"
+     ]
+    },
+    {
+     "id": "S0111c",
+     "tipo": "abierta",
+     "texto": "TIenen coberturas distintas por rol? favor ampliar",
+     "complemento_de": "S0111"
+    },
+    {
+     "id": "S0112",
+     "tipo": "abierta",
+     "texto": "Ofrecen la póliza la posibilidad de flexibilizar algunos beneficios. Ejemplo: sustituir maternidad por un chequeo óptico más completo?"
+    },
+    {
+     "id": "S0112c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0112"
+    },
+    {
+     "id": "S0113",
+     "tipo": "abierta",
+     "texto": "Ofrecen un plan adicional para personal que no cuenta con una póliza de gastos médicos (Planes pre-pago Medismart, ASEMBIS, Magisterio, etc)? Quién cubre el costo? la empresa o el empleado? en qué porcentaje? Tiene posibilidad de incluir dependientes, y quién cubre el costo?"
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "titulo": "Salud: vida, clínica y bienestar",
+   "preguntas": [
+    {
+     "id": "S0201",
+     "tipo": "rejilla",
+     "texto": "La compañía cuenta con póliza de vida para sus empleados? Qué porcentaje de la prima cubre la empresa?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0201c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0201"
+    },
+    {
+     "id": "S0202",
+     "tipo": "rejilla",
+     "texto": "Especifique la cobertura en número de salarios según el rol:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0202c",
+     "tipo": "abierta",
+     "texto": "Se paga en monto fijo?",
+     "complemento_de": "S0202"
+    },
+    {
+     "id": "S0203",
+     "tipo": "abierta",
+     "texto": "Si respondió en monto fijo, cuál es el tope máximo USD por tipo de rol?"
+    },
+    {
+     "id": "S0204",
+     "tipo": "abierta",
+     "texto": "La empresa cuenta con Clínica?"
+    },
+    {
+     "id": "S0204c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0204"
+    },
+    {
+     "id": "S0205",
+     "tipo": "abierta",
+     "texto": "Cuentan dentro del consultorio con servicios adicionales como terapia física, piscología, nutrición u otra especialidad?"
+    },
+    {
+     "id": "S0205c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0205"
+    },
+    {
+     "id": "S0206",
+     "tipo": "abierta",
+     "texto": "Realizan ferias de salud?"
+    },
+    {
+     "id": "S0206c",
+     "tipo": "abierta",
+     "texto": "Con qué frecuencia?",
+     "complemento_de": "S0206"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "titulo": "Asistencia y soporte",
+   "preguntas": [
+    {
+     "id": "S0301",
+     "tipo": "abierta",
+     "texto": "Durante los primeros 3 días de incapacidad, qué porcentaje paga la empresa?"
+    },
+    {
+     "id": "S0301c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0301"
+    },
+    {
+     "id": "S0302",
+     "tipo": "abierta",
+     "texto": "Se paga algún adicional a partir del 4to día? Qué porcentaje adicional se paga?"
+    },
+    {
+     "id": "S0302c",
+     "tipo": "abierta",
+     "texto": "Cuál es el tope máximo de días / meses?",
+     "complemento_de": "S0302"
+    },
+    {
+     "id": "S0303",
+     "tipo": "rejilla",
+     "texto": "Se tiene programa de asistencia al empleado? indique qué beneficios aplican? cantidad de citas / sesiones por tema por empleado",
+     "filas": [
+      "Asesoría financiera",
+      "Asesoría psicológica",
+      "Asistencia en el hogar",
+      "Asesoría legal",
+      "Consulta con nutricionista",
+      "Asistencia a mascotas"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "ilimitado",
+        "6",
+        "no aplica",
+        "Otro"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0303c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0303"
+    },
+    {
+     "id": "S0304",
+     "tipo": "abierta",
+     "texto": "La empresa cuenta con una fundación que respalde sus programas de ayuda?"
+    },
+    {
+     "id": "S0304c",
+     "tipo": "abierta",
+     "texto": "Favor amplíe su respuesta",
+     "complemento_de": "S0304"
+    },
+    {
+     "id": "S0305",
+     "tipo": "abierta",
+     "texto": "Se ofrece algún beneficio adicional a los expuestos? por ejemplo: políticas de ayuda económica para empleados? es discrecional?"
+    },
+    {
+     "id": "S0305c",
+     "tipo": "abierta",
+     "texto": "Favor amplíe su respuesta",
+     "complemento_de": "S0305"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "titulo": "Económicos: salario, bonos, incentivos y ahorro",
+   "preguntas": [
+    {
+     "id": "S0401",
+     "tipo": "rejilla",
+     "texto": "Especifique en qué moneda se ofrece el salario",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "CRC",
+        "USD",
+        "Other"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0402",
+     "tipo": "abierta",
+     "texto": "Piensan realizar una migración de moneda?"
+    },
+    {
+     "id": "S0402c",
+     "tipo": "abierta",
+     "texto": "Por favor especifique",
+     "complemento_de": "S0402"
+    },
+    {
+     "id": "S0403",
+     "tipo": "abierta",
+     "texto": "Con que frecuencia se da el aumento salarial general?"
+    },
+    {
+     "id": "S0403c",
+     "tipo": "abierta",
+     "texto": "Por favor especifique en qué meses",
+     "complemento_de": "S0403"
+    },
+    {
+     "id": "S0404",
+     "tipo": "rejilla",
+     "texto": "Cuál es el porcentaje promedio del INCREMENTO SALARIAL GENERAL?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "c1",
+       "etiqueta": "Porcentaje de incremento anual promedio",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0405",
+     "tipo": "abierta",
+     "texto": "Realiza la empresa contrataciones de Niveles 2 y 3 de Operarios? Cuál es la política?"
+    },
+    {
+     "id": "S0406",
+     "tipo": "abierta",
+     "texto": "Con que frecuencia se ajusta el salario de entrada de la población de operarios. En qué mes?"
+    },
+    {
+     "id": "S0407",
+     "tipo": "rejilla",
+     "texto": "Cuál es el porcentaje promedio al otorgar una PROMOCIÓN INTERNA? se aplican en tractos durante un período de tiempo? o se a o ajustan al 100%?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "c1",
+       "etiqueta": "Porcentaje de incremento promoción interna promedio",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0407c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0407"
+    },
+    {
+     "id": "S0408",
+     "tipo": "rejilla",
+     "texto": "Que referencia (en percentil) usan al momento de comparar salarios?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0409",
+     "tipo": "abierta",
+     "texto": "La empresa cuenta con un programa o política para cubrir puestos de forma temporal? Se otorga una remuneración a estas asignaciones temporales  (% salario base) (monto fijo)"
+    },
+    {
+     "id": "S0410",
+     "tipo": "rejilla",
+     "texto": "Especifique los tipos de bonos por rol:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "On-call",
+        "Referral bonus",
+        "Sign-in bonus",
+        "Retention bonus (para no cambiar de trabajo)",
+        "Bono por recargo de funciones",
+        "Bono diferencial por turno (B, C)"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0410c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0410"
+    },
+    {
+     "id": "S0411",
+     "tipo": "abierta",
+     "texto": "Cómo se calcula el pago del On-Call?  como un porcentaje del salario mensual total? sobre el tiempo que trabajó on call? otro?"
+    },
+    {
+     "id": "S0412",
+     "tipo": "abierta",
+     "texto": "Referral bonus: cómo aplica y qué montos ofrecen por tipo de posición?"
+    },
+    {
+     "id": "S0413",
+     "tipo": "abierta",
+     "texto": "Signing Bonus: qué porcentaje del salario aplica?"
+    },
+    {
+     "id": "S0413c",
+     "tipo": "abierta",
+     "texto": "Por favor comente",
+     "complemento_de": "S0413"
+    },
+    {
+     "id": "S0414",
+     "tipo": "abierta",
+     "texto": "Retention bonus: qué porcentaje del salario aplica?"
+    },
+    {
+     "id": "S0414c",
+     "tipo": "abierta",
+     "texto": "Por favor comente",
+     "complemento_de": "S0414"
+    },
+    {
+     "id": "S0415",
+     "tipo": "abierta",
+     "texto": "Cómo aplica la bonificación por recargo de funciones? es un monto fijo? un porcentaje del salario?"
+    },
+    {
+     "id": "S0416",
+     "tipo": "abierta",
+     "texto": "Bono diferencial por turno (B, C): Cómo se paga? De cuánto es el monto?"
+    },
+    {
+     "id": "S0417",
+     "tipo": "rejilla",
+     "texto": "Favor comentar en caso que la empresa cuente con otros tipos de bonificaciones no relacionados a performance.",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "c1",
+       "etiqueta": "Bono por Wellness",
+       "tipo": "texto"
+      },
+      {
+       "id": "c2",
+       "etiqueta": "Bono por Home Office",
+       "tipo": "texto"
+      },
+      {
+       "id": "c3",
+       "etiqueta": "Otro",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0418",
+     "tipo": "rejilla",
+     "texto": "Con qué periocididad se ofrece un bono por desempeño o comisiones (STI: Short term incentive) según el rol",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "No se da bono",
+        "Mensual",
+        "Trimestral",
+        "Semestral",
+        "Anual"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0418c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0418"
+    },
+    {
+     "id": "S0419",
+     "tipo": "rejilla",
+     "texto": "A cuánto equivale como % de la remuneración (anual) el bono por desempeño en caso de llegar a las metas estipuladas?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "Más de 40%",
+        "40%",
+        "35%",
+        "30%",
+        "25%",
+        "20%",
+        "15%",
+        "10%",
+        "9%",
+        "8%",
+        "7%",
+        "6%",
+        "5%",
+        "4%",
+        "3%",
+        "2%"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0420",
+     "tipo": "abierta",
+     "texto": "Tiene alguna compensación variable para Operarios y Técnicos? Cómo funciona la política? Se basa en desempeño, resultados de negocio? Cuál es la frecuencia y el % de pago?"
+    },
+    {
+     "id": "S0421",
+     "tipo": "rejilla",
+     "texto": "LTI's: Cuáles son los incentivos que tiene la empresa? Por favor amplíe su respuesta. Cuál es el porcentaje  o monto máximo y cómo funciona el mecanismo? Ej. se compran acciones \"X\" veces al año con el monto que los empleados ahorran cada \"X\" meses. Hay algún descuento sobre el valor de mercado?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "Stock Options (ESOP)",
+        "Compra de acciones (ESPP)",
+        "Plan de retiro",
+        "Plan de pensión complementario",
+        "Otros"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0422",
+     "tipo": "abierta",
+     "texto": "Si marcó ESOP, cómo funciona? con un porcentaje o monto fijo? en cuánto tiempo maduran las acciones?"
+    },
+    {
+     "id": "S0423",
+     "tipo": "abierta",
+     "texto": "Si marcó ESPP,  Cada cuánto se pueden comprar acciones? Cuál es el monto o % máximo permitido? Hay algún descuento sobre el valor de mercado?"
+    },
+    {
+     "id": "S0424",
+     "tipo": "abierta",
+     "texto": "Si marcó plan de retiro, comente con qué operadora de pensiones se gestiona. Qué porcentaje se gestiona?"
+    },
+    {
+     "id": "S0425",
+     "tipo": "abierta",
+     "texto": "Con qué institución gestionan el plan de pensión complementario?"
+    },
+    {
+     "id": "S0426",
+     "tipo": "abierta",
+     "texto": "Si marcó otros, favor ampliar su respuesta:"
+    },
+    {
+     "id": "S0427",
+     "tipo": "rejilla",
+     "texto": "Cuánto es la contribución que realiza: El colaborador y empleador",
+     "filas": [
+      "Empleado",
+      "Empresa"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0428",
+     "tipo": "abierta",
+     "texto": "Desde cuándo se puede formar parte de la asociación?"
+    },
+    {
+     "id": "S0429",
+     "tipo": "multiple",
+     "texto": "Comente qué otro tipo de servicios ofrece la asociación:",
+     "opciones": [
+      "Préstamos",
+      "Convenios",
+      "Nutricionista",
+      "Masajes",
+      "Dentista",
+      "Servicio in-house",
+      "Otros"
+     ]
+    },
+    {
+     "id": "S0429c",
+     "tipo": "abierta",
+     "texto": "Por favor comente",
+     "complemento_de": "S0429"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "titulo": "Económicos: movilidad y alimentación",
+   "preguntas": [
+    {
+     "id": "S0501",
+     "tipo": "rejilla",
+     "texto": "Company Car & Car Allowance & Car Plan: Especifique que beneficio aplica por tipo de rol:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "No Aplica",
+        "Company Car (proporcionado por la empresa)",
+        "Car Allowance (dinero para cubrir uso y otros alcances)",
+        "Car Plan (Crédito de la compañía)",
+        "Combustible - monto/mes",
+        "Combustible - litros/mes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0502",
+     "tipo": "rejilla",
+     "texto": "En caso que aplique Company Car, indicar el valor del vehículo (USD) por tipo de rol:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0503",
+     "tipo": "rejilla",
+     "texto": "En caso que aplique Company Car, indicar el período de recambio (en años):",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0504",
+     "tipo": "abierta",
+     "texto": "En caso que aplique Company Car, existe una opción de compra? En qué período y con qué opciones de financiamiento? Cuál es el descuento que otorgan? y cuál es la base del precio?"
+    },
+    {
+     "id": "S0504c",
+     "tipo": "abierta",
+     "texto": "Por favor comente",
+     "complemento_de": "S0504"
+    },
+    {
+     "id": "S0505",
+     "tipo": "rejilla",
+     "texto": "En caso que aplique Car Allowance, indicar el monto anual cubre la compañía en USD:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "20-40k",
+        "10-20k",
+        "5-10k",
+        "Otro"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0506",
+     "tipo": "rejilla",
+     "texto": "En caso que aplique Car Allowance, ¿Qué elementos son cubiertos dentro del monto pagado? por tipo de rol:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "Mantenimiento",
+        "Combustible",
+        "Seguro",
+        "Revisión técnica",
+        "Derecho de circulación"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0507",
+     "tipo": "rejilla",
+     "texto": "En caso que aplique Car Plan, indicar el valor del vehículo (USD) por tipo de rol:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0508",
+     "tipo": "abierta",
+     "texto": "Qué porcentaje paga el empleado del préstamo que se le da?"
+    },
+    {
+     "id": "S0508c",
+     "tipo": "abierta",
+     "texto": "Favor comente",
+     "complemento_de": "S0508"
+    },
+    {
+     "id": "S0509",
+     "tipo": "rejilla",
+     "texto": "En caso que aplique Car Plan, ¿Qué elementos son cubiertos dentro del monto pagado por Car Plan? por tipo de rol:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0510",
+     "tipo": "abierta",
+     "texto": "Si el vehículo está a nombre de la empresa, cómo se maneja la desvinculación?"
+    },
+    {
+     "id": "S0511",
+     "tipo": "abierta",
+     "texto": "Ofrecen servicio de transporte de autobus a los asociados? Cuál es el monto que cubre empleador y el colaborador?"
+    },
+    {
+     "id": "S0512",
+     "tipo": "multiple",
+     "texto": "Cuál es la modalidad del servicio de transporte:",
+     "opciones": [
+      "Cabeceras de provincia",
+      "Paradas estrategicas",
+      "Puerta a puerta"
+     ]
+    },
+    {
+     "id": "S0512c",
+     "tipo": "abierta",
+     "texto": "Especifique si es ida y vuelta",
+     "complemento_de": "S0512"
+    },
+    {
+     "id": "S0513",
+     "tipo": "abierta",
+     "texto": "Ofrecen servicio de cafetería a sus empleados? otro"
+    },
+    {
+     "id": "S0514",
+     "tipo": "rejilla",
+     "texto": "Cuál el porcentaje que aplica para cada tiempo de alimentación? Indique el costo del empleado y empleador",
+     "filas": [
+      "Desayuno · % subsidio",
+      "Desayuno · Monto subsidio",
+      "Desayuno · Pago empleado",
+      "Almuerzo · % subsidio",
+      "Almuerzo · Monto subsidio",
+      "Almuerzo · Pago empleado",
+      "Cena · % subsidio",
+      "Cena · Monto subsidio",
+      "Cena · Pago empleado",
+      "Monto total · % subsidio",
+      "Monto total · Monto subsidio",
+      "Monto total · Pago empleado"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0514c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0514"
+    },
+    {
+     "id": "S0515",
+     "tipo": "abierta",
+     "texto": "En caso que no cuenten con cafetería, disponen de vales de alimentación o subsidio? para quiénes aplica? cuál es el monto mensual y para qué tiempos aplica?"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "titulo": "Balance personal: tiempo libre, teletrabajo y licencias",
+   "preguntas": [
+    {
+     "id": "S0601",
+     "tipo": "rejilla",
+     "texto": "Detalle el número de días de vacaciones para el personal e Incluya los días adicionales que podrían tener por antiguedad:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "c1",
+       "etiqueta": "Año 1",
+       "tipo": "texto"
+      },
+      {
+       "id": "c2",
+       "etiqueta": "Año 2",
+       "tipo": "texto"
+      },
+      {
+       "id": "c3",
+       "etiqueta": "Año 3",
+       "tipo": "texto"
+      },
+      {
+       "id": "c4",
+       "etiqueta": "Año 4",
+       "tipo": "texto"
+      },
+      {
+       "id": "c5",
+       "etiqueta": "Año 5",
+       "tipo": "texto"
+      },
+      {
+       "id": "c6",
+       "etiqueta": "Año 6",
+       "tipo": "texto"
+      },
+      {
+       "id": "c7",
+       "etiqueta": "Año 7",
+       "tipo": "texto"
+      },
+      {
+       "id": "c8",
+       "etiqueta": "Año 8",
+       "tipo": "texto"
+      },
+      {
+       "id": "c9",
+       "etiqueta": "Año 9",
+       "tipo": "texto"
+      },
+      {
+       "id": "c10",
+       "etiqueta": "Año 10",
+       "tipo": "texto"
+      },
+      {
+       "id": "c11",
+       "etiqueta": "Año 11",
+       "tipo": "texto"
+      },
+      {
+       "id": "c12",
+       "etiqueta": "Año 12",
+       "tipo": "texto"
+      },
+      {
+       "id": "c13",
+       "etiqueta": "Año 13",
+       "tipo": "texto"
+      },
+      {
+       "id": "c14",
+       "etiqueta": "Año 14",
+       "tipo": "texto"
+      },
+      {
+       "id": "c15",
+       "etiqueta": "Año 15",
+       "tipo": "texto"
+      },
+      {
+       "id": "c16",
+       "etiqueta": "Año 16",
+       "tipo": "texto"
+      },
+      {
+       "id": "c17",
+       "etiqueta": "Año 17",
+       "tipo": "texto"
+      },
+      {
+       "id": "c18",
+       "etiqueta": "Año 18",
+       "tipo": "texto"
+      },
+      {
+       "id": "c19",
+       "etiqueta": "Año 19",
+       "tipo": "texto"
+      },
+      {
+       "id": "c20",
+       "etiqueta": "Año 20",
+       "tipo": "texto"
+      },
+      {
+       "id": "c21",
+       "etiqueta": "Año 21",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0602",
+     "tipo": "rejilla",
+     "texto": "Se otorgan días a final de año como días libres remunerados? Ej. 24, 31 diciembre?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0603",
+     "tipo": "abierta",
+     "texto": "Cómo se manejan los períodos de Shut down, se otorgan vacaciones? Se da Permiso con goce o sin goce si el empleado no tiene vacaciones?"
+    },
+    {
+     "id": "S0604",
+     "tipo": "rejilla",
+     "texto": "Existen días personales pagados que el colaborador pueda disfrutar para lo que quiera (sin tener que justificarlos)? Para qué roles? Cuántos por año? Cuáles son los guidelines?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "c1",
+       "etiqueta": "Indique el número de días por año",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0604c",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "S0604"
+    },
+    {
+     "id": "S0605",
+     "tipo": "abierta",
+     "texto": "Detalle cómo funciona la política de PTOS. Cuántos días por trimestre o semestre? se pierden si no se utilizan? se pueden fraccionar o pueden pegar con las vacaciones?"
+    },
+    {
+     "id": "S0606",
+     "tipo": "rejilla",
+     "texto": "Se tiene algún beneficio de día libre por cumpleaños? Para quienes aplican? Cómo se goza? El mismo día? el mismo mes o trimestre?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0607",
+     "tipo": "rejilla",
+     "texto": "Aplica horas libres pagada por emergencia o permiso con goce a un empleado?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0608",
+     "tipo": "rejilla",
+     "texto": "Se ofrecen licencias o permisos sin goce? Por cuánto tiempo máximo? Qué motivos aplican? Existen diferencias por jerarquía? Ej. Si hay alguna actividad del chiquito, se da el día, o una ausencia 6 meses por maestría?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0608c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0608"
+    },
+    {
+     "id": "S0609",
+     "tipo": "abierta",
+     "texto": "La empresa flexibiliza y/o mueve los feriados para garantizar su goce a conveniencia del empleado? Se garantizan días feriados que caen en fines de semana? Ej. Feriado del miércoles se mueve al viernes? O se pasa del domingo al lunes?"
+    },
+    {
+     "id": "S0609c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0609"
+    },
+    {
+     "id": "S0610",
+     "tipo": "abierta",
+     "texto": "La empresa ofrece el servicio de Gym o wellness center?"
+    },
+    {
+     "id": "S0610c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0610"
+    },
+    {
+     "id": "S0611",
+     "tipo": "multiple",
+     "texto": "Bajo qué modalidad se ofrece?",
+     "opciones": [
+      "Gimnasio en el site",
+      "Gimnasio dentro de la zona franca",
+      "Pago de gimnasio (Reembolso o subsidio)"
+     ]
+    },
+    {
+     "id": "S0611c",
+     "tipo": "abierta",
+     "texto": "Otros (favor especificar)",
+     "complemento_de": "S0611"
+    },
+    {
+     "id": "S0611c2",
+     "tipo": "abierta",
+     "texto": "Existen zonas deportivas? favor comente",
+     "complemento_de": "S0611"
+    },
+    {
+     "id": "S0612",
+     "tipo": "abierta",
+     "texto": "Actualmente la empresa goza de una política formal de teletrabajo?"
+    },
+    {
+     "id": "S0612c",
+     "tipo": "abierta",
+     "texto": "Favor ampliar la respuesta",
+     "complemento_de": "S0612"
+    },
+    {
+     "id": "S0613",
+     "tipo": "rejilla",
+     "texto": "Indique la frecuencia con la que se puede realizar teletrabajo:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "100% remoto",
+        "4 días / semana",
+        "3 días / semana",
+        "2 días / semana",
+        "1 día / semana",
+        "1 día / quincena",
+        "100% presencial"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0613c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0613"
+    },
+    {
+     "id": "S0614",
+     "tipo": "rejilla",
+     "texto": "Qué condiciones se otorgan al personal que trabaja desde casa? Equipo/ área de trabajo",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "Equipo básico: computadora, mouse, teclado, monitor",
+        "Impresora",
+        "Equipo ergonómico (cuando el colaborador lo requiere)",
+        "Allowance por electricidad/agua",
+        "Allowance de internet"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0615",
+     "tipo": "abierta",
+     "texto": "Se ofrece un bono en caso haga falta para la habilitación de área de trabajo en casa, o  para la compra de algún elemento para equipar el home office?"
+    },
+    {
+     "id": "S0615c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0615"
+    },
+    {
+     "id": "S0616",
+     "tipo": "abierta",
+     "texto": "Para empleados que no puedan aplicar a trabajo remoto, aplican o piensan aplicar planes compensatorios? Ej. un bono, aumentar % salario, beneficios adicionales en cafeteria, transpote, actividades sociales, team building?"
+    },
+    {
+     "id": "S0616c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0616"
+    },
+    {
+     "id": "S0617",
+     "tipo": "rejilla",
+     "texto": "Horario de Trabajo: Se cuenta con horario flexible?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "Flex Friday",
+        "Es posible escoger franjas horarias",
+        "Es posible flexibilizar el horario cumpliendo el número de horas por semana trabajadas"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0618",
+     "tipo": "abierta",
+     "texto": "Periodo de maternidad. Otorga la empresa días adicionales a los de Ley por concepto de Maternidad? Cómo aplica, cómo se maneja el pago?"
+    },
+    {
+     "id": "S0618c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0618"
+    },
+    {
+     "id": "S0619",
+     "tipo": "abierta",
+     "texto": "Período de maternidad. Una vez que la licencia de ley concluye, se tiene la opción de trabajar un porcentaje menor a la jornada laboral completa? por cuantos dias puede gozar la opción descrita?"
+    },
+    {
+     "id": "S0620",
+     "tipo": "rejilla",
+     "texto": "Indique cuántos días de licencia de permiso con goce tiene la empresa",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "c1",
+       "etiqueta": "Días por paternidad (Adicional a la Ley)",
+       "tipo": "texto"
+      },
+      {
+       "id": "c2",
+       "etiqueta": "Licencia por matrimonio",
+       "tipo": "texto"
+      },
+      {
+       "id": "c3",
+       "etiqueta": "Fallecimiento de un familiar (Adicional a la Ley)",
+       "tipo": "texto"
+      },
+      {
+       "id": "c4",
+       "etiqueta": "Permisos para trámites legales",
+       "tipo": "texto"
+      },
+      {
+       "id": "c5",
+       "etiqueta": "Días de cuido (por enfermedad de familiar)",
+       "tipo": "texto"
+      },
+      {
+       "id": "c6",
+       "etiqueta": "Graduación",
+       "tipo": "texto"
+      },
+      {
+       "id": "c7",
+       "etiqueta": "Otros",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0621",
+     "tipo": "abierta",
+     "texto": "Paternidad. Días adicionales a la ley: Los días son consecutivos o pueden tomarse de forma flexible?, son días pagos o aplica opción de PSG (s/goce), Se aplica la política a todos los niveles (operativos, administrativos, gerenciales)? contratan personas de forma temporal? se recargan de funciones, o hay un % de horas extras adicionales estimadas para cubrir la posición?"
+    },
+    {
+     "id": "S0622",
+     "tipo": "abierta",
+     "texto": "Favor detallar las condiciones para cada caso. Ej. en caso de fallecimiento de familiar cuál es el tipo de vínculo? qué pasa si cae feriado?"
+    },
+    {
+     "id": "S0623",
+     "tipo": "abierta",
+     "texto": "Planean modificar la cantidad de días en los próximos 12 meses?"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "titulo": "Aprendizaje y desarrollo",
+   "preguntas": [
+    {
+     "id": "S0701",
+     "tipo": "rejilla",
+     "texto": "La empresa ofrece la posibilidad de realizar pasantías fuera del país, existen programas de intercambio?",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "No",
+        "Si",
+        "Otro"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0701c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0701"
+    },
+    {
+     "id": "S0702",
+     "tipo": "rejilla",
+     "texto": "Aplica un programa para aprender idiomas?  Cómo aplica? Indicar si es sin costo para el empleado o si aplica algún subsidio",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "c1",
+       "etiqueta": "Inglés",
+       "tipo": "texto"
+      },
+      {
+       "id": "c2",
+       "etiqueta": "Portugués",
+       "tipo": "texto"
+      },
+      {
+       "id": "c3",
+       "etiqueta": "Francés",
+       "tipo": "texto"
+      },
+      {
+       "id": "c4",
+       "etiqueta": "Otro",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0702c",
+     "tipo": "abierta",
+     "texto": "Favor comentar la política",
+     "complemento_de": "S0702"
+    },
+    {
+     "id": "S0703",
+     "tipo": "abierta",
+     "texto": "Las clases son presenciales o virtuales?"
+    },
+    {
+     "id": "S0703c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0703"
+    },
+    {
+     "id": "S0704",
+     "tipo": "abierta",
+     "texto": "Indique el nombre de los institutos de idiomas"
+    },
+    {
+     "id": "S0705",
+     "tipo": "multiple",
+     "texto": "Posee la empresa algún centro de entrenamiento in-house? es subsidiado? y qué porcentaje?",
+     "opciones": [
+      "Academia de inglés, idiomas",
+      "Cursos técnicos",
+      "Soft Skills"
+     ]
+    },
+    {
+     "id": "S0705c",
+     "tipo": "abierta",
+     "texto": "Otros (especificar)",
+     "complemento_de": "S0705"
+    },
+    {
+     "id": "S0706",
+     "tipo": "rejilla",
+     "texto": "Otorgan beneficio de reembolso educativo o tuition para cubrir gastos de educación? Qué se incluye dentro de la política?:",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "Cursos técnicos / especializados",
+        "Seminarios",
+        "Bachillerato",
+        "Bachillerato por madurez",
+        "Licentiaturas",
+        "Masters"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "S0708",
+     "tipo": "abierta",
+     "texto": "Cómo funciona el programa? Se cubre un %? hay un monto  anual definido por cada plan?"
+    },
+    {
+     "id": "S0709",
+     "tipo": "multiple",
+     "texto": "Indique la periodicidad para aplicar",
+     "opciones": [
+      "Una vez al año",
+      "Dos veces al año",
+      "Una vez por trimestre",
+      "Abierto en cualquier momento"
+     ]
+    },
+    {
+     "id": "S0709c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0709"
+    },
+    {
+     "id": "S0710",
+     "tipo": "abierta",
+     "texto": "Existen convenios con instituciones educativas a nivel nacional e internacional?"
+    },
+    {
+     "id": "S0710c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0710"
+    },
+    {
+     "id": "S0711",
+     "tipo": "abierta",
+     "texto": "Existen políticas de subvención para educación ejecutiva?"
+    },
+    {
+     "id": "S0711c",
+     "tipo": "abierta",
+     "texto": "Cuál es el tope anual o porcentaje? Qué repago o período mínimo de permanencia se exige?",
+     "complemento_de": "S0711"
+    },
+    {
+     "id": "S0712",
+     "tipo": "abierta",
+     "texto": "Existe algún programa formal de oportunidades de desarrollo? por ejemplo para Key performance employees? Qué repago o período mínimo de permanencia se exige?"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "titulo": "Reconocimiento y cultura",
+   "preguntas": [
+    {
+     "id": "S0801",
+     "tipo": "abierta",
+     "texto": "La empresa cuenta con un programa de reconocimiento? En qué consiste? Con qué frecuencia se realiza el reconocimiento? Se ofrece dinero u otros beneficios?"
+    },
+    {
+     "id": "S0802",
+     "tipo": "abierta",
+     "texto": "En caso de matrimonio, nacimiento de hijos, la empresa brinda certificados de regalo o algún tipo de atención por eventos especiales? por ejemplo, ofrecen algún regalo por cumpleaños? (por ejemplo si los no exentos no tienen día de cumpleaños se compensa con algún regalo?)"
+    },
+    {
+     "id": "S0802c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "S0802"
+    },
+    {
+     "id": "S0803",
+     "tipo": "rejilla",
+     "texto": "La empresa brinda un reconocimiento por años de servicio? Especifique el monto en efectivo (en USD) o el valor del presente:",
+     "filas": [
+      "Al año 1",
+      "Al año 3",
+      "Al año 5",
+      "Al año 10",
+      "Al año 15",
+      "Al año 20",
+      "Al año 25 o más",
+      "Es en dinero o en regalo?"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "texto"
+      }
+     ]
+    },
+    {
+     "id": "S0804",
+     "tipo": "abierta",
+     "texto": "Se realizan fiestas y celebraciones?"
+    },
+    {
+     "id": "S0804c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0804"
+    },
+    {
+     "id": "S0805",
+     "tipo": "abierta",
+     "texto": "Se realizan fiestas de navidad?"
+    },
+    {
+     "id": "S0805c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "S0805"
+    },
+    {
+     "id": "S0806",
+     "tipo": "abierta",
+     "texto": "La empresa cuenta con un programa de voluntariado? En qué consiste? Para quiénes aplica y a quienes ayudan? Existe una cantidad de días por año que los empleados pueden hacer voluntariado?"
+    },
+    {
+     "id": "S0807",
+     "tipo": "abierta",
+     "texto": "La empresa cuenta con un programa de redes de afinidad (Employee Resource groups o ERG)? En qué consiste? Para quiénes aplica y cuál es el alcance?"
+    }
+   ]
+  },
+  {
+   "id": "G01",
+   "titulo": "Preguntas generales",
+   "preguntas": [
+    {
+     "id": "G0101",
+     "tipo": "abierta",
+     "texto": "Cuántos empleados tienen en el país?"
+    },
+    {
+     "id": "G0102",
+     "tipo": "abierta",
+     "texto": "Cuáles son sus planes de crecimiento? Cuántos empleados piensan tener para 2026"
+    },
+    {
+     "id": "G0103",
+     "tipo": "abierta",
+     "texto": "Qué beneficios se han eliminado del todo o se han sustituido? Ej. Regalías mensuales han aumentado o quitado"
+    },
+    {
+     "id": "G0104",
+     "tipo": "abierta",
+     "texto": "La empresa tiene una modalidad de beneficios flexible, en donde el colaborador elije como quiere usar el presupuesto? Ej. que me pague el gimnasio, tarjeta para supermercados, bono adicional para educación"
+    },
+    {
+     "id": "G0105",
+     "tipo": "abierta",
+     "texto": "Qué otros beneficios se ofrecen en la actualidad y que no hayan sido mencionados anteriomente?"
+    },
+    {
+     "id": "G0106",
+     "tipo": "abierta",
+     "texto": "Qué otros beneficios están considerando implementar el próximo año?"
+    },
+    {
+     "id": "G0107",
+     "tipo": "multiple",
+     "texto": "Áreas de uso común. Indique cuáles áreas se encuentran habilitadas para el uso de los colaboradores?",
+     "opciones": [
+      "Áreas de descanso",
+      "áreas de espacimiento interno (futbolín)",
+      "Sala de cuidado de niños",
+      "Guardería externa, cuido",
+      "Sala de juegos (PS, Xbox)",
+      "Lockers",
+      "Duchas y áreas de cambio"
+     ]
+    },
+    {
+     "id": "G0107c",
+     "tipo": "abierta",
+     "texto": "Otros (especificar)",
+     "complemento_de": "G0107"
+    },
+    {
+     "id": "G0107c2",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "G0107"
+    },
+    {
+     "id": "G0108",
+     "tipo": "abierta",
+     "texto": "Existe algún subsidio por cuido de niños?"
+    },
+    {
+     "id": "G0108c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "G0108"
+    },
+    {
+     "id": "G0109",
+     "tipo": "rejilla",
+     "texto": "Asignacíón de herramientas del trabajo. Indique qué beneficios aplican por tipo de rol",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "multi",
+       "opciones": [
+        "Laptop",
+        "Tablet",
+        "PC",
+        "Smartphone (equipo)",
+        "Smartphone allowance",
+        "Internet Allowance",
+        "Otro"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "G0109c",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "G0109"
+    },
+    {
+     "id": "G0110",
+     "tipo": "multiple",
+     "texto": "Especifique con qué elementos cuentan en la empresa?",
+     "opciones": [
+      "Goodies de la empresa",
+      "Camisetas de la empresa",
+      "Código de vestimenta casual",
+      "Boletin de bienestar",
+      "Ambientes ergonomicos",
+      "Snacks saludables (frutas)",
+      "Tienda de conveniencia"
+     ]
+    },
+    {
+     "id": "G0110c",
+     "tipo": "abierta",
+     "texto": "Otros (especificar)",
+     "complemento_de": "G0110"
+    },
+    {
+     "id": "G0110c2",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "G0110"
+    },
+    {
+     "id": "G0111",
+     "tipo": "multiple",
+     "texto": "Utilizan estrategias de comunicación de beneficios?  Redes Sociales, intranet, campañas en momentos específicos del año, durante la inducción, comunicados o boletines para influir?",
+     "opciones": [
+      "Durante la inducción",
+      "Boletines semanales",
+      "Flyers impresos",
+      "Pantallas informativas",
+      "Pizarras",
+      "Murales",
+      "Videos motivacionales",
+      "Campañas anuales",
+      "Actividades de integracíón",
+      "Reuniones mensuales o trimestrales",
+      "Intranet, sharepoint",
+      "Fondos de pantalla",
+      "Webpage",
+      "App",
+      "Catálogo digital",
+      "Email",
+      "Microsoft Teams or similar app",
+      "Encuestas",
+      "Boletas de pago",
+      "Códigos QR"
+     ]
+    },
+    {
+     "id": "G0111c",
+     "tipo": "abierta",
+     "texto": "Otros (especificar)",
+     "complemento_de": "G0111"
+    },
+    {
+     "id": "G0111c2",
+     "tipo": "abierta",
+     "texto": "Favor comentar",
+     "complemento_de": "G0111"
+    },
+    {
+     "id": "G0112",
+     "tipo": "abierta",
+     "texto": "Tiene la empresa algún beneficio de Sabáticos? Cómo aplica? Por cuánto tiempo? Se reconoce algún % del salario?  Han pensado implementarlo?"
+    },
+    {
+     "id": "G0113",
+     "tipo": "abierta",
+     "texto": "Tienen beneficios diferenciados para el personal identificado como Key Talent?"
+    },
+    {
+     "id": "G0113c",
+     "tipo": "abierta",
+     "texto": "Por favor amplíe su respuesta",
+     "complemento_de": "G0113"
+    }
+   ]
+  }
+ ]
+}

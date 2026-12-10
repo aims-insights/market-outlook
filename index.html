@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AIMS International · Market Outlook</title>
+<link rel="icon" href="assets/logo_aims.png">
+<link rel="stylesheet" href="assets/estilo.css">
+</head>
+<body>
+<header class="top">
+  <div class="marca"><img src="assets/logo_aims.png" alt="AIMS International" onerror="this.style.display='none'"><span>Market Outlook</span></div>
+  <div class="titulo" id="titulo">Cargando…</div>
+  <div class="guardado" id="guardado">Sin cambios</div>
+</header>
+
+<section id="bienvenida" class="panel-centro oculto">
+  <h1 id="b-titulo"></h1>
+  <p id="b-aviso"></p>
+  <p>La entrevista dura alrededor de <strong id="b-duracion"></strong> minutos. Conversará con un asistente de voz con inteligencia artificial que irá llenando el cuestionario mientras habla. Puede corregir cualquier dato a mano, pausar y retomar con el mismo enlace.</p>
+  <label class="casilla"><input type="checkbox" id="b-consent"> Acepto que la conversación se grabe y transcriba para completar este estudio, con tratamiento confidencial y agregado.</label>
+  <div class="acciones"><button id="b-voz" class="btn primario" disabled>Empezar con voz</button><button id="b-texto" class="btn">Llenar sin voz</button></div>
+</section>
+
+<main id="app" class="oculto">
+  <nav id="secciones" class="secciones"></nav>
+  <section id="formulario" class="formulario"></section>
+  <aside class="voz">
+    <div class="voz-estado"><span id="voz-punto" class="punto"></span><span id="voz-texto">Asistente desconectado</span></div>
+    <div class="voz-reloj" id="voz-reloj">00:00</div>
+    <div class="voz-botones"><button id="voz-iniciar" class="btn primario">Conversar</button><button id="voz-pausar" class="btn" disabled>Pausar</button></div>
+    <div class="voz-log" id="voz-log"></div>
+    <div class="voz-avance"><div>Avance</div><div class="barra"><div id="barra" style="width:0%"></div></div><div id="avance-txt"></div></div>
+  </aside>
+</main>
+
+<div id="aviso" class="aviso oculto"></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
