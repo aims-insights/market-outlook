@@ -28,6 +28,29 @@
     const j = await r.json(); if (!j.ok) throw new Error(j.error || "Error del servidor"); return j;
   }
 
+
+  // ---------- Saludo y resumen para retomar ----------
+  function resumenAvance() {
+    const hechas = [], parciales = []; let siguiente = null;
+    INST.secciones.forEach(s => {
+      const tot = s.preguntas.filter(p => !p.complemento_de).length, ok = s.preguntas.filter(p => !p.complemento_de && respondida(p)).length;
+      if (tot && ok === tot) hechas.push(s.titulo); else if (ok) parciales.push(s.titulo);
+      if (!siguiente) { const p = s.preguntas.find(p => !p.complemento_de && !respondida(p)); if (p) siguiente = { s, p }; }
+    });
+    if (!hechas.length && !parciales.length) return "";
+    const corto = t => t.length > 90 ? t.slice(0, 87).replace(/\s+\S*$/, "") + "…" : t;
+    let txt = hechas.length ? "Ya completamos " + hechas.join(", ") + "." : "";
+    if (parciales.length) txt += (txt ? " " : "") + "Avanzamos en " + parciales.join(", ") + ".";
+    if (siguiente) txt += " Nos quedamos en " + siguiente.s.titulo + ", en la pregunta: " + corto(siguiente.p.texto);
+    return txt;
+  }
+  function saludo() {
+    const n = (META.entrevistado || "").trim(), r = resumenAvance();
+    if (r) return `Hola${n ? ", " + n : ""}, ¿cómo estás? Qué bueno que seguimos. ${r} ¿Retomamos desde ahí?`;
+    if (n) return `Hola, ${n}, ¿cómo estás? Soy Roberto, de AIMS International. Mientras conversamos voy llenando el formulario que ves en pantalla, y lo puedes corregir cuando quieras. ¿Empezamos?`;
+    return "Hola, ¿qué tal? Soy Roberto, de AIMS International. Antes de empezar, ¿cómo te llamas?";
+  }
+
   // ---------- Carga ----------
   async function iniciar() {
     try {
@@ -38,6 +61,7 @@
         INST = await (await fetch(qs.get("inst") ? "instrumento_" + qs.get("inst").replace(/[^a-z_-]/g, "") + ".json" : "instrumento.json")).json();
         const g = JSON.parse(localStorage.getItem(LS) || "null"); if (g) { R = g.R || {}; FUENTE = g.FUENTE || {}; NOTAS = g.NOTAS || {}; Object.assign(META, g.META || {}); }
       }
+      if (qs.get("n")) META.entrevistado = qs.get("n").slice(0, 60);
     } catch (e) { return mostrarAviso("No pudimos abrir la entrevista: " + e.message + ". Verifique el enlace."); }
     INST.secciones.forEach(s => s.preguntas.forEach(p => IDX[p.id] = { p, s }));
     $("#titulo").textContent = INST.titulo + (DEMO ? " · DEMO" : "");
@@ -224,6 +248,7 @@
           entrevistado: META.entrevistado || "", empresa: META.empresa || "",
           cuestionario: textoInstrumento(),
           retomando: Object.keys(R).length ? "sí" : "no",
+          saludo: saludo(), resumen_avance: resumenAvance(),
           pendientes: pend.slice(0, 40).join("\n") || "ninguno",
           seccion_actual: META.seccion || INST.secciones[0].id,
           minutos_previos: String(Math.round((META.segundos_voz || 0) / 60))
@@ -257,6 +282,6 @@
   function mostrarAviso(t) { const a = $("#aviso"); a.innerHTML = ""; a.append(el("div", {}, t)); a.classList.remove("oculto"); }
 
   // Exponer para pruebas automáticas
-  window.__MO = { herramientas, get R() { return R; }, pendientes };
+  window.__MO = { herramientas, get R() { return R; }, pendientes, saludo, resumenAvance };
   iniciar();
 })();
