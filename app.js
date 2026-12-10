@@ -35,14 +35,41 @@
     INST.secciones.forEach(s => {
       const tot = s.preguntas.filter(p => !p.complemento_de).length, ok = s.preguntas.filter(p => !p.complemento_de && respondida(p)).length;
       if (tot && ok === tot) hechas.push(s.titulo); else if (ok) parciales.push(s.titulo);
-      if (!siguiente) { const p = s.preguntas.find(p => !p.complemento_de && !respondida(p)); if (p) siguiente = { s, p }; }
+      if (!siguiente) { const p = s.preguntas.find(p => !p.complemento_de && estadoPreg(p) !== "ok" && !marcada(p.id)); if (p) siguiente = { s, p }; }
     });
     if (!hechas.length && !parciales.length) return "";
     const corto = t => t.length > 90 ? t.slice(0, 87).replace(/\s+\S*$/, "") + "…" : t;
     let txt = hechas.length ? "Ya completamos " + hechas.join(", ") + "." : "";
     if (parciales.length) txt += (txt ? " " : "") + "Avanzamos en " + parciales.join(", ") + ".";
-    if (siguiente) txt += " Nos quedamos en " + siguiente.s.titulo + ", en la pregunta: " + corto(siguiente.p.texto);
+    if (siguiente) txt += " Nos quedamos en " + siguiente.s.titulo + ", en la pregunta: " + corto(siguiente.p.texto).replace(/[^.?!…]$/, "$&.");
+    const m = Object.keys(META.pendientes || {}).filter(id => IDX[id]);
+    if (m.length) txt += ` Además quedaron pendientes para después: ${m.slice(0, 4).map(id => corto(IDX[id].p.texto)).join("; ")}${m.length > 4 ? " y " + (m.length - 4) + " más" : ""}.`;
     return txt;
+  }
+  // Resumen al pausar o terminar: qué falta y desde qué pregunta se retoma
+  function resumenPendientes() {
+    const corto = t => t.length > 80 ? t.slice(0, 77).replace(/\s+\S*$/, "") + "…" : t;
+    const sinResp = [], aMedias = [], marcadas = []; let siguiente = null;
+    INST.secciones.forEach(s => s.preguntas.filter(p => !p.complemento_de).forEach(p => {
+      const e = estadoPreg(p); if (e === "ok") return;
+      if (marcada(p.id)) marcadas.push(p); else if (e === "parcial") aMedias.push(p); else sinResp.push(p);
+      if (!siguiente && !marcada(p.id)) siguiente = { s, p };
+    }));
+    const secs = [...new Set(sinResp.map(p => IDX[p.id].s.titulo))];
+    const lineas = [];
+    if (!sinResp.length && !aMedias.length && !marcadas.length) return { texto: "No queda nada pendiente: el cuestionario está completo.", lineas: ["Cuestionario completo."], siguiente: null };
+    if (sinResp.length) lineas.push(`${sinResp.length} preguntas sin responder, en ${secs.length > 3 ? secs.slice(0, 3).join(", ") + " y " + (secs.length - 3) + " secciones más" : secs.join(", ")}.`);
+    if (aMedias.length) lineas.push(`${aMedias.length} a medias: ${aMedias.slice(0, 4).map(p => p.id + " (" + corto(p.texto) + ")").join("; ")}${aMedias.length > 4 ? "…" : ""}.`);
+    if (marcadas.length) lineas.push(`Dejó para después: ${marcadas.map(p => p.id + " (" + corto(p.texto) + ")").join("; ")}.`);
+    if (siguiente) lineas.push(`Retomaremos en ${siguiente.p.id}, ${siguiente.s.titulo}: ${corto(siguiente.p.texto).replace(/[^.?!…]$/, "$&.")}`);
+    else if (marcadas.length) lineas.push(`Retomaremos con las que dejó para después, empezando por ${marcadas[0].id}.`);
+    return { texto: lineas.join(" "), lineas, siguiente: siguiente ? siguiente.p.id : marcadas.length ? marcadas[0].id : null };
+  }
+  function mostrarResumenPantalla() {
+    const r = resumenPendientes(), f = $("#formulario"); if (!f) return;
+    const viejo = $("#resumen-pend"); if (viejo) viejo.remove();
+    f.prepend(el("div", { class: "resumen-pend", id: "resumen-pend" }, el("b", {}, "Lo que queda pendiente"), ...r.lineas.map(l => el("div", {}, l))));
+    f.scrollTop = 0; window.scrollTo(0, 0);
   }
   function saludo() {
     const n = (META.entrevistado || "").trim(), r = resumenAvance();
@@ -76,7 +103,7 @@
   function abrirApp() {
     $("#bienvenida").classList.add("oculto"); $("#app").classList.remove("oculto");
     renderNav(); irASeccion(META.seccion || INST.secciones[0].id); actualizarAvance();
-    $("#voz-iniciar").onclick = () => conv ? terminarVoz() : iniciarVoz();
+    $("#voz-iniciar").onclick = () => conv ? pausarVoz() : iniciarVoz();
     $("#voz-pausar").onclick = pausarVoz;
     setInterval(() => sucio && guardar(), CFG.AUTOSAVE_MS || 4000);
     window.addEventListener("beforeunload", e => { if (sucio) { guardar(); e.preventDefault(); } });
@@ -91,7 +118,8 @@
     const s = INST.secciones.find(x => x.id === id); if (!s) return false;
     META.seccion = id; document.querySelectorAll("#secciones a").forEach(a => a.classList.toggle("activa", a.dataset.s === id));
     const f = $("#formulario"); f.innerHTML = "";
-    f.append(el("h2", {}, "Sección " + s.id + ". " + s.titulo), el("div", { class: "obj" }, s.objetivo || ""));
+    f.append(el("h2", {}, "Sección " + s.id + ". " + s.titulo), el("div", { class: "obj" }, s.objetivo || ""),
+      el("div", { class: "codigo" }, ...[["var(--naranja)", "Sin responder"], ["var(--negro)", "A medias o pendiente"], ["var(--gris-ok)", "Completa"]].map(([c, t]) => el("span", {}, el("i", { style: "background:" + c }), t))));
     s.preguntas.forEach(p => f.append(renderPreg(p)));
     f.scrollTop = 0;
     if (porMano && conv) conv.sendContextualUpdate("El entrevistado abrió en pantalla la sección " + s.id + " (" + s.titulo + ").");
@@ -142,8 +170,8 @@
       box.append(tb);
     }
     if (NOTAS[p.id]) box.append(el("div", { class: "nota" }, "Nota del asistente: " + NOTAS[p.id]));
-    if (respondida(p)) box.classList.add("ok");
-    if (FUENTE[p.id] === "voz") box.classList.add("voz");
+    const est = estadoPreg(p); if (est !== "vacia") box.classList.add(est);
+    if (est === "parcial" && marcada(p.id)) box.querySelector(".et").append(el("span", { class: "pend" }, "Pendiente"));
     return box;
   }
   const celdaId = (id, fila, col) => "c-" + id + "-" + btoa(unescape(encodeURIComponent(fila))).replace(/=/g, "") + "-" + col;
@@ -154,7 +182,8 @@
   // null = fila habilitada; "oculta" = rol que la organización no tiene; otro texto = no aplica por una pregunta base
   function filaEstado(p, fila) {
     const org = rolesOrg();
-    if (org && rolesCatalogo().includes(fila) && !org.includes(fila)) return "oculta";
+    const rolBase = (INST.roles_equivalentes || {})[fila] || fila;   // «Sr Engineers» sigue a «Engineers»
+    if (org && rolesCatalogo().includes(rolBase) && !org.includes(rolBase)) return "oculta";
     const d = p.depende_de; if (!d) return null;
     const bv = R[d.id] && R[d.id][fila] && R[d.id][fila].valor;
     if (bv == null || bv === "" || (Array.isArray(bv) && !bv.length)) return null;
@@ -166,21 +195,30 @@
   const filasActivas = p => p.filas.filter(f => !filaEstado(p, f));
   const esBase = id => id === "P02" || INST.secciones.some(s => s.preguntas.some(q => q.depende_de && q.depende_de.id === id));
 
-  function respondida(p) {
+  // Estado de una pregunta: "ok" (completa), "parcial" (a medias o marcada pendiente por el entrevistado) o "vacia"
+  const marcada = id => !!(META.pendientes && META.pendientes[id]);
+  function estadoPreg(p) {
     const v = R[p.id];
-    if (p.tipo === "rejilla") { const act = filasActivas(p); if (!act.length) return true; const n = act.filter(f => v && v[f] && Object.keys(v[f]).length).length; return n >= Math.max(1, Math.ceil(act.length * 0.5)); }
-    return v != null && v !== "" && !(Array.isArray(v) && !v.length);
+    if (p.tipo === "rejilla") {
+      const act = filasActivas(p); if (!act.length) return "ok";
+      const n = act.filter(f => v && v[f] && Object.keys(v[f]).some(k => { const x = v[f][k]; return x != null && x !== "" && !(Array.isArray(x) && !x.length); })).length;
+      return n === act.length ? "ok" : (n || marcada(p.id)) ? "parcial" : "vacia";
+    }
+    if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) return "ok";
+    return marcada(p.id) ? "parcial" : "vacia";
   }
+  const respondida = p => estadoPreg(p) === "ok";
+  function limpiarMarca(id) { if (marcada(id) && respondida(IDX[id].p)) delete META.pendientes[id]; }
 
   // ---------- Escritura (desde voz o a mano) ----------
   function setValor(id, val, fuente, nota) {
-    R[id] = val; FUENTE[id] = fuente; if (nota) NOTAS[id] = nota; sucio = true; marcarGuardado("Cambios sin guardar");
+    R[id] = val; FUENTE[id] = fuente; if (nota) NOTAS[id] = nota; limpiarMarca(id); sucio = true; marcarGuardado("Cambios sin guardar");
     if (fuente === "mano" && conv) conv.sendContextualUpdate(`El entrevistado corrigió a mano ${id} («${IDX[id].p.texto}»): ${JSON.stringify(val)}. Tómalo como el dato válido.`);
     if (esBase(id) && META.seccion) irASeccion(META.seccion); else refrescar(id);
     actualizarAvance();
   }
   function setCelda(id, fila, col, val, fuente) {
-    R[id] = R[id] || {}; R[id][fila] = R[id][fila] || {}; R[id][fila][col] = val; FUENTE[id + "|" + fila + "|" + col] = fuente; sucio = true; marcarGuardado("Cambios sin guardar");
+    R[id] = R[id] || {}; R[id][fila] = R[id][fila] || {}; R[id][fila][col] = val; FUENTE[id + "|" + fila + "|" + col] = fuente; limpiarMarca(id); sucio = true; marcarGuardado("Cambios sin guardar");
     if (fuente === "mano" && conv) conv.sendContextualUpdate(`El entrevistado corrigió a mano ${id}, rol ${fila}, ${col}: ${JSON.stringify(val)}.`);
     if (esBase(id)) { const sc = window.scrollY, f = $("#formulario"), st = f.scrollTop; irASeccion(META.seccion); f.scrollTop = st; window.scrollTo(0, sc); } else refrescar(id);
     actualizarAvance();
@@ -193,9 +231,13 @@
   }
   function actualizarAvance() {
     let tot = 0, ok = 0; const porSec = {};
-    INST.secciones.forEach(s => { let a = 0; s.preguntas.forEach(p => { tot++; if (respondida(p)) { ok++; a++; } }); porSec[s.id] = a + "/" + s.preguntas.length; });
+    INST.secciones.forEach(s => {
+      let a = 0, vac = 0, par = 0;
+      s.preguntas.forEach(p => { tot++; const e = estadoPreg(p); if (e === "ok") { ok++; a++; } else if (e === "parcial") par++; else vac++; });
+      porSec[s.id] = { txt: a + "/" + s.preguntas.length, est: vac ? "" : par ? "parcial" : "ok" };
+    });
     $("#barra").style.width = Math.round(100 * ok / tot) + "%"; $("#avance-txt").textContent = ok + " de " + tot + " preguntas";
-    document.querySelectorAll("#secciones a").forEach(a => a.querySelector("small").textContent = porSec[a.dataset.s]);
+    document.querySelectorAll("#secciones a").forEach(a => { const x = porSec[a.dataset.s]; a.querySelector("small").textContent = x.txt; a.classList.toggle("ok", x.est === "ok"); a.classList.toggle("parcial", x.est === "parcial"); });
   }
   function pendientes(secId) {
     const out = [];
@@ -204,6 +246,7 @@
         const v = R[p.id] || {}; const faltan = filasActivas(p).filter(f => !v[f] || !Object.keys(v[f]).length);
         if (faltan.length) out.push(`${p.id} (rejilla): faltan ${faltan.length} roles: ${faltan.join("; ")}`);
       } else if (!respondida(p)) out.push(`${p.id}: ${p.texto}`);
+      if (marcada(p.id) && out.length && out[out.length - 1].startsWith(p.id)) out[out.length - 1] += " [el entrevistado la dejó para después]";
     }));
     return out;
   }
@@ -229,7 +272,7 @@
     registrar_celda: async ({ id, rol, columna, valor }) => {
       const info = IDX[id]; if (!info || info.p.tipo !== "rejilla") return `Error: ${id} no es una rejilla.`;
       const p = info.p;
-      const fila = p.filas.find(f => f.toLowerCase() === String(rol).toLowerCase()) || p.filas.find(f => f.toLowerCase().includes(String(rol).toLowerCase())) || p.filas.find(f => String(rol).toLowerCase().includes(f.toLowerCase().split(" (")[0]));
+      const fila = p.filas.find(f => f.toLowerCase() === String(rol).toLowerCase()) || p.filas.find(f => f.toLowerCase().includes(String(rol).toLowerCase()) && f.startsWith("Sr ") === /^\s*sr\b/i.test(String(rol))) || p.filas.find(f => String(rol).toLowerCase().includes(f.toLowerCase().split(" (")[0]));
       if (!fila) return `Error: rol «${rol}» no reconocido. Roles: ${filasActivas(p).join(" | ")}.`;
       const est = filaEstado(p, fila);
       if (est === "oculta") return `Error: ${fila} no está entre los roles que la organización marcó en P02. No lo anotes. Si el entrevistado dice que sí existe, agrégalo primero en P02.`;
@@ -245,14 +288,21 @@
     ir_a_seccion: async ({ seccion }) => irASeccion(String(seccion).toUpperCase()) ? `Mostrando sección ${seccion}.` : "Error: sección inexistente.",
     consultar_pendientes: async ({ seccion }) => { const l = pendientes(seccion ? String(seccion).toUpperCase() : null); return l.length ? "Pendientes:\n" + l.slice(0, 25).join("\n") : "No hay pendientes en " + (seccion || "el cuestionario") + "."; },
     leer_respuesta: async ({ id }) => IDX[id] ? `${id} = ${JSON.stringify(R[id] ?? null)}` : "Error: no existe.",
-    terminar_entrevista: async () => { setTimeout(terminarVoz, 4000); return "Entrevista marcada para cierre."; }
+    marcar_pendiente: async ({ id, motivo }) => {
+      const info = IDX[id]; if (!info) return `Error: no existe la pregunta ${id}.`;
+      META.pendientes = META.pendientes || {}; META.pendientes[id] = String(motivo || "Lo responde después").slice(0, 200); sucio = true;
+      if (META.seccion === info.s.id) refrescar(id); actualizarAvance();
+      return `${id} quedó como pendiente en pantalla. Sigue con la siguiente pregunta.`;
+    },
+    resumen_pendientes: async () => resumenPendientes().texto,
+    terminar_entrevista: async () => { mostrarResumenPantalla(); setTimeout(terminarVoz, 4000); return "Entrevista marcada para cierre."; }
   };
 
   // ---------- Voz ----------
   function textoInstrumento() {
     return INST.secciones.map(s => `## ${s.id}. ${s.titulo}\n` + s.preguntas.map(p => {
       if (p.tipo === "rejilla") return `- ${p.id} [rejilla] ${p.texto}. Columnas: ${p.columnas.map(c => c.id + "=" + c.etiqueta + (c.opciones ? " (" + c.opciones.join("/") + ")" : "")).join("; ")}. Roles: ${p.filas.join("; ")}` + (p.depende_de ? `. Depende de ${p.depende_de.id}` + (p.depende_de.requiere ? ` (solo roles con «${p.depende_de.requiere}»)` : " (roles sin el beneficio quedan en No aplica)") : "");
-      return `- ${p.id} [${p.tipo}] ${p.texto}` + (p.opciones ? ` Opciones: ${p.opciones.join(" | ")}` : "");
+      return `- ${p.id} [${p.tipo}] ${p.texto}` + (p.opciones ? ` Opciones: ${p.opciones.join(" | ")}` : "") + (p.subpregunta_de ? ` (subpregunta de ${p.subpregunta_de}: pregúntala después de la principal)` : "") + (p.complemento_de ? ` (amplíe de ${p.complemento_de})` : "");
     }).join("\n")).join("\n");
   }
   async function cargarSDK() {
@@ -281,14 +331,20 @@
           minutos_previos: String(Math.round((META.segundos_voz || 0) / 60))
         },
         onConnect: ({ conversationId }) => { META.conversaciones.push(conversationId); sucio = true; estadoVoz("Conversando", "on"); arrancarReloj(); $("#voz-iniciar").disabled = false; $("#voz-iniciar").textContent = "Terminar"; $("#voz-pausar").disabled = false; log("sis", "Conversación iniciada."); },
-        onDisconnect: () => { pararReloj(); conv = null; estadoVoz("Asistente desconectado", ""); $("#voz-iniciar").textContent = "Conversar"; $("#voz-pausar").disabled = true; log("sis", "Conversación cerrada. Su avance quedó guardado."); guardar(); },
+        onDisconnect: () => { pararReloj(); conv = null; estadoVoz("Asistente desconectado", ""); $("#voz-iniciar").textContent = "Conversar"; $("#voz-pausar").disabled = true; log("sis", "Conversación cerrada. Su avance quedó guardado."); mostrarResumenPantalla(); guardar(); },
         onMessage: m => log(m.source === "ai" ? "ag" : "us", m.message),
         onModeChange: m => estadoVoz(m.mode === "speaking" ? "El asistente habla" : "Escuchando", m.mode === "speaking" ? "habla" : "on"),
         onError: e => log("sis", "Error: " + (e && e.message || e))
       });
     } catch (e) { $("#voz-iniciar").disabled = false; estadoVoz("Asistente desconectado", ""); log("sis", "No se pudo iniciar la voz: " + e.message); }
   }
-  async function pausarVoz() { if (!conv) return; log("sis", "Pausa: puede retomar cuando quiera con el mismo enlace."); await conv.endSession(); }
+  async function pausarVoz() {
+    if (!conv) return;
+    mostrarResumenPantalla(); $("#voz-pausar").disabled = true;
+    log("sis", "Pausa: el asistente le dirá lo que queda pendiente. Puede retomar cuando quiera con el mismo enlace.");
+    conv.sendContextualUpdate("El entrevistado pulsó Pausar. Dile en dos o tres frases lo que queda pendiente y desde qué pregunta retomarán (usa resumen_pendientes), despídete con calidez y llama a terminar_entrevista.");
+    setTimeout(() => conv && terminarVoz(), 45000);
+  }
   async function terminarVoz() { if (conv) await conv.endSession(); }
   function arrancarReloj() { relojIni = Date.now(); relojInt = setInterval(() => { const s = (META.segundos_voz || 0) + Math.floor((Date.now() - relojIni) / 1000); $("#voz-reloj").textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }, 1000); }
   function pararReloj() { if (relojInt) { clearInterval(relojInt); relojInt = null; META.segundos_voz = (META.segundos_voz || 0) + Math.floor((Date.now() - relojIni) / 1000); sucio = true; } }
@@ -309,6 +365,6 @@
   function mostrarAviso(t) { const a = $("#aviso"); a.innerHTML = ""; a.append(el("div", {}, t)); a.classList.remove("oculto"); }
 
   // Exponer para pruebas automáticas
-  window.__MO = { herramientas, get R() { return R; }, pendientes, saludo, resumenAvance };
+  window.__MO = { herramientas, get R() { return R; }, get META() { return META; }, pendientes, saludo, resumenAvance, resumenPendientes, estadoPreg: id => estadoPreg(IDX[id].p) };
   iniciar();
 })();

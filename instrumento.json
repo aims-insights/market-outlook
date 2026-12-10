@@ -6,6 +6,10 @@
  "anio": 2026,
  "duracion_min": 90,
  "aviso": "La información se trata de forma confidencial, anónima y agregada.",
+ "roles_equivalentes": {
+  "Sr Admins - Professionals": "Admins - Professionals",
+  "Sr Engineers": "Engineers"
+ },
  "fuente": "Convertido de la encuesta Zoho «CR - Medical Devices - Benefits Survey 2026»; opciones inferidas de respuestas [por confirmar].",
  "secciones": [
   {
@@ -768,6 +772,12 @@
      ]
     },
     {
+     "id": "S0417s",
+     "tipo": "abierta",
+     "texto": "Cuál es el monto?",
+     "subpregunta_de": "S0417"
+    },
+    {
      "id": "S0418",
      "tipo": "rejilla",
      "texto": "Con qué periocididad se ofrece un bono por desempeño o comisiones (STI: Short term incentive) según el rol",
@@ -811,7 +821,9 @@
       "Directors",
       "Senior Managers",
       "Managers",
+      "Sr Admins - Professionals",
       "Admins - Professionals",
+      "Sr Engineers",
       "Engineers",
       "Technicians",
       "Operators (hourly)"
@@ -844,6 +856,12 @@
      "depende_de": {
       "id": "S0418"
      }
+    },
+    {
+     "id": "S0419s",
+     "tipo": "abierta",
+     "texto": "se calcula sobre 12 o 13 salarios?",
+     "subpregunta_de": "S0419"
     },
     {
      "id": "S0420",
@@ -980,6 +998,12 @@
        ]
       }
      ]
+    },
+    {
+     "id": "S0501s",
+     "tipo": "abierta",
+     "texto": "El combustible es reembolso o subsidio? para todas las posiciones? usan tarjeta de combustible?",
+     "subpregunta_de": "S0501"
     },
     {
      "id": "S0502",
@@ -1391,6 +1415,12 @@
      ]
     },
     {
+     "id": "S0602s",
+     "tipo": "abierta",
+     "texto": "Cuántos días?",
+     "subpregunta_de": "S0602"
+    },
+    {
      "id": "S0603",
      "tipo": "abierta",
      "texto": "Cómo se manejan los períodos de Shut down, se otorgan vacaciones? Se da Permiso con goce o sin goce si el empleado no tiene vacaciones?"
@@ -1451,6 +1481,12 @@
      ]
     },
     {
+     "id": "S0606s",
+     "tipo": "abierta",
+     "texto": "Qué pasa si cae en fin de semana o feriado?",
+     "subpregunta_de": "S0606"
+    },
+    {
      "id": "S0607",
      "tipo": "rejilla",
      "texto": "Aplica horas libres pagada por emergencia o permiso con goce a un empleado?",
@@ -1471,6 +1507,12 @@
        "tipo": "texto"
       }
      ]
+    },
+    {
+     "id": "S0607s",
+     "tipo": "abierta",
+     "texto": "Cómo aplica?",
+     "subpregunta_de": "S0607"
     },
     {
      "id": "S0608",
@@ -1628,6 +1670,12 @@
      }
     },
     {
+     "id": "S0614s",
+     "tipo": "abierta",
+     "texto": "Qué otros beneficios o subvenciones se ofrecen?",
+     "subpregunta_de": "S0614"
+    },
+    {
      "id": "S0615",
      "tipo": "abierta",
      "texto": "Se ofrece un bono en caso haga falta para la habilitación de área de trabajo en casa, o  para la compra de algún elemento para equipar el home office?"
@@ -1675,6 +1723,12 @@
        ]
       }
      ]
+    },
+    {
+     "id": "S0617s",
+     "tipo": "abierta",
+     "texto": "Es posible combinar teletrabajo u oficina con horario flexible?",
+     "subpregunta_de": "S0617"
     },
     {
      "id": "S0618",
@@ -1902,6 +1956,12 @@
        ]
       }
      ]
+    },
+    {
+     "id": "S0706s",
+     "tipo": "abierta",
+     "texto": "Cuál es el porcentaje de tuition?",
+     "subpregunta_de": "S0706"
     },
     {
      "id": "S0708",
