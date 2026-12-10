@@ -61,7 +61,7 @@
     {
      "id": "S0101",
      "tipo": "rejilla",
-     "texto": "Ustedes cuentan con medicina prepaga para sus empleados? Qué porcentaje de la póliza cubre la empresa?",
+     "texto": "¿Cuentan con póliza de gastos médicos para sus empleados? ¿Qué porcentaje de la póliza cubre la empresa?",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -92,13 +92,46 @@
      "complemento_de": "S0101"
     },
     {
+     "id": "S0113",
+     "tipo": "rejilla",
+     "texto": "¿Tienen medicina prepagada (por ejemplo Medismart, ASEMBIS o Magisterio) para este personal? ¿Quién cubre el costo y en qué porcentaje? ¿Puede incluir dependientes?",
+     "filas": [
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "¿Tiene medicina prepagada?",
+       "tipo": "opcion",
+       "opciones": [
+        "Sí",
+        "No"
+       ]
+      },
+      {
+       "id": "detalle",
+       "etiqueta": "Plan, quién paga y %, dependientes",
+       "tipo": "texto"
+      }
+     ],
+     "depende_de": {
+      "id": "S0101",
+      "solo_si_no_aplica": true
+     }
+    },
+    {
      "id": "S0102",
      "tipo": "multiple",
      "texto": "Qué familiares están incluidos dentro del beneficio? qué porcentaje se cubre por esos dependientes?",
      "opciones": [
       "Esposa (o) / pareja",
       "Hijos hasta los 18 años"
-     ]
+     ],
+     "mostrar_si": {
+      "id": "S0101",
+      "aplica": true
+     }
     },
     {
      "id": "S0102c",
@@ -146,7 +179,11 @@
     {
      "id": "S0104",
      "tipo": "abierta",
-     "texto": "¿El coaseguro es igual para los beneficiarios?"
+     "texto": "¿El coaseguro es igual para los beneficiarios?",
+     "mostrar_si": {
+      "id": "S0101",
+      "aplica": true
+     }
     },
     {
      "id": "S0104c",
@@ -198,7 +235,11 @@
       "No",
       "Si",
       "Otro"
-     ]
+     ],
+     "mostrar_si": {
+      "id": "S0101",
+      "aplica": true
+     }
     },
     {
      "id": "S0106c",
@@ -321,18 +362,17 @@
     {
      "id": "S0112",
      "tipo": "abierta",
-     "texto": "Ofrecen la póliza la posibilidad de flexibilizar algunos beneficios. Ejemplo: sustituir maternidad por un chequeo óptico más completo?"
+     "texto": "Ofrecen la póliza la posibilidad de flexibilizar algunos beneficios. Ejemplo: sustituir maternidad por un chequeo óptico más completo?",
+     "mostrar_si": {
+      "id": "S0101",
+      "aplica": true
+     }
     },
     {
      "id": "S0112c",
      "tipo": "abierta",
      "texto": "Por favor amplíe su respuesta",
      "complemento_de": "S0112"
-    },
-    {
-     "id": "S0113",
-     "tipo": "abierta",
-     "texto": "Ofrecen un plan adicional para personal que no cuenta con una póliza de gastos médicos (Planes pre-pago Medismart, ASEMBIS, Magisterio, etc)? Quién cubre el costo? la empresa o el empleado? en qué porcentaje? Tiene posibilidad de incluir dependientes, y quién cubre el costo?"
     }
    ]
   },
@@ -397,12 +437,20 @@
      "id": "S0202c",
      "tipo": "abierta",
      "texto": "Se paga en monto fijo?",
-     "complemento_de": "S0202"
+     "complemento_de": "S0202",
+     "mostrar_si": {
+      "id": "S0201",
+      "aplica": true
+     }
     },
     {
      "id": "S0203",
      "tipo": "abierta",
-     "texto": "Si respondió en monto fijo, cuál es el tope máximo USD por tipo de rol?"
+     "texto": "Si respondió en monto fijo, cuál es el tope máximo USD por tipo de rol?",
+     "mostrar_si": {
+      "id": "S0201",
+      "aplica": true
+     }
     },
     {
      "id": "S0204",
@@ -700,17 +748,29 @@
     {
      "id": "S0411",
      "tipo": "abierta",
-     "texto": "Cómo se calcula el pago del On-Call?  como un porcentaje del salario mensual total? sobre el tiempo que trabajó on call? otro?"
+     "texto": "Cómo se calcula el pago del On-Call?  como un porcentaje del salario mensual total? sobre el tiempo que trabajó on call? otro?",
+     "mostrar_si": {
+      "id": "S0410",
+      "requiere": "On-call"
+     }
     },
     {
      "id": "S0412",
      "tipo": "abierta",
-     "texto": "Referral bonus: cómo aplica y qué montos ofrecen por tipo de posición?"
+     "texto": "Referral bonus: cómo aplica y qué montos ofrecen por tipo de posición?",
+     "mostrar_si": {
+      "id": "S0410",
+      "requiere": "Referral"
+     }
     },
     {
      "id": "S0413",
      "tipo": "abierta",
-     "texto": "Signing Bonus: qué porcentaje del salario aplica?"
+     "texto": "Signing Bonus: qué porcentaje del salario aplica?",
+     "mostrar_si": {
+      "id": "S0410",
+      "requiere": "Sign-in"
+     }
     },
     {
      "id": "S0413c",
@@ -721,7 +781,11 @@
     {
      "id": "S0414",
      "tipo": "abierta",
-     "texto": "Retention bonus: qué porcentaje del salario aplica?"
+     "texto": "Retention bonus: qué porcentaje del salario aplica?",
+     "mostrar_si": {
+      "id": "S0410",
+      "requiere": "Retention"
+     }
     },
     {
      "id": "S0414c",
@@ -732,12 +796,20 @@
     {
      "id": "S0415",
      "tipo": "abierta",
-     "texto": "Cómo aplica la bonificación por recargo de funciones? es un monto fijo? un porcentaje del salario?"
+     "texto": "Cómo aplica la bonificación por recargo de funciones? es un monto fijo? un porcentaje del salario?",
+     "mostrar_si": {
+      "id": "S0410",
+      "requiere": "recargo"
+     }
     },
     {
      "id": "S0416",
      "tipo": "abierta",
-     "texto": "Bono diferencial por turno (B, C): Cómo se paga? De cuánto es el monto?"
+     "texto": "Bono diferencial por turno (B, C): Cómo se paga? De cuánto es el monto?",
+     "mostrar_si": {
+      "id": "S0410",
+      "requiere": "turno"
+     }
     },
     {
      "id": "S0417",
@@ -861,7 +933,11 @@
      "id": "S0419s",
      "tipo": "abierta",
      "texto": "se calcula sobre 12 o 13 salarios?",
-     "subpregunta_de": "S0419"
+     "subpregunta_de": "S0419",
+     "mostrar_si": {
+      "id": "S0418",
+      "aplica": true
+     }
     },
     {
      "id": "S0420",
@@ -900,27 +976,47 @@
     {
      "id": "S0422",
      "tipo": "abierta",
-     "texto": "Si marcó ESOP, cómo funciona? con un porcentaje o monto fijo? en cuánto tiempo maduran las acciones?"
+     "texto": "Si marcó ESOP, cómo funciona? con un porcentaje o monto fijo? en cuánto tiempo maduran las acciones?",
+     "mostrar_si": {
+      "id": "S0421",
+      "requiere": "ESOP"
+     }
     },
     {
      "id": "S0423",
      "tipo": "abierta",
-     "texto": "Si marcó ESPP,  Cada cuánto se pueden comprar acciones? Cuál es el monto o % máximo permitido? Hay algún descuento sobre el valor de mercado?"
+     "texto": "Si marcó ESPP,  Cada cuánto se pueden comprar acciones? Cuál es el monto o % máximo permitido? Hay algún descuento sobre el valor de mercado?",
+     "mostrar_si": {
+      "id": "S0421",
+      "requiere": "ESPP"
+     }
     },
     {
      "id": "S0424",
      "tipo": "abierta",
-     "texto": "Si marcó plan de retiro, comente con qué operadora de pensiones se gestiona. Qué porcentaje se gestiona?"
+     "texto": "Si marcó plan de retiro, comente con qué operadora de pensiones se gestiona. Qué porcentaje se gestiona?",
+     "mostrar_si": {
+      "id": "S0421",
+      "requiere": "Plan de retiro"
+     }
     },
     {
      "id": "S0425",
      "tipo": "abierta",
-     "texto": "Con qué institución gestionan el plan de pensión complementario?"
+     "texto": "Con qué institución gestionan el plan de pensión complementario?",
+     "mostrar_si": {
+      "id": "S0421",
+      "requiere": "pensión"
+     }
     },
     {
      "id": "S0426",
      "tipo": "abierta",
-     "texto": "Si marcó otros, favor ampliar su respuesta:"
+     "texto": "Si marcó otros, favor ampliar su respuesta:",
+     "mostrar_si": {
+      "id": "S0421",
+      "requiere": "Otros"
+     }
     },
     {
      "id": "S0427",
@@ -1003,7 +1099,11 @@
      "id": "S0501s",
      "tipo": "abierta",
      "texto": "El combustible es reembolso o subsidio? para todas las posiciones? usan tarjeta de combustible?",
-     "subpregunta_de": "S0501"
+     "subpregunta_de": "S0501",
+     "mostrar_si": {
+      "id": "S0501",
+      "requiere": "Combustible"
+     }
     },
     {
      "id": "S0502",
@@ -1060,7 +1160,11 @@
     {
      "id": "S0504",
      "tipo": "abierta",
-     "texto": "En caso que aplique Company Car, existe una opción de compra? En qué período y con qué opciones de financiamiento? Cuál es el descuento que otorgan? y cuál es la base del precio?"
+     "texto": "En caso que aplique Company Car, existe una opción de compra? En qué período y con qué opciones de financiamiento? Cuál es el descuento que otorgan? y cuál es la base del precio?",
+     "mostrar_si": {
+      "id": "S0501",
+      "requiere": "Company Car"
+     }
     },
     {
      "id": "S0504c",
@@ -1162,7 +1266,11 @@
     {
      "id": "S0508",
      "tipo": "abierta",
-     "texto": "Qué porcentaje paga el empleado del préstamo que se le da?"
+     "texto": "Qué porcentaje paga el empleado del préstamo que se le da?",
+     "mostrar_si": {
+      "id": "S0501",
+      "requiere": "Car Plan"
+     }
     },
     {
      "id": "S0508c",
@@ -1199,7 +1307,11 @@
     {
      "id": "S0510",
      "tipo": "abierta",
-     "texto": "Si el vehículo está a nombre de la empresa, cómo se maneja la desvinculación?"
+     "texto": "Si el vehículo está a nombre de la empresa, cómo se maneja la desvinculación?",
+     "mostrar_si": {
+      "id": "S0501",
+      "requiere": "Company Car"
+     }
     },
     {
      "id": "S0511",
@@ -1652,7 +1764,7 @@
       {
        "id": "valor",
        "etiqueta": "Respuesta",
-       "tipo": "opcion",
+       "tipo": "multi",
        "opciones": [
         "Equipo básico: computadora, mouse, teclado, monitor",
         "Impresora",
@@ -1678,7 +1790,11 @@
     {
      "id": "S0615",
      "tipo": "abierta",
-     "texto": "Se ofrece un bono en caso haga falta para la habilitación de área de trabajo en casa, o  para la compra de algún elemento para equipar el home office?"
+     "texto": "Se ofrece un bono en caso haga falta para la habilitación de área de trabajo en casa, o  para la compra de algún elemento para equipar el home office?",
+     "mostrar_si": {
+      "id": "S0613",
+      "aplica": true
+     }
     },
     {
      "id": "S0615c",

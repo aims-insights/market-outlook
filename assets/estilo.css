@@ -60,3 +60,7 @@ table.rej tr.na td{color:var(--gris2);background:var(--fondo);font-style:italic}
 
 .codigo{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--gris2);margin:0 0 14px}.codigo span{display:inline-flex;align-items:center;gap:6px}.codigo i{display:inline-block;width:5px;height:14px;border-radius:2px}
 .resumen-pend{background:#fff;border:1px solid var(--gris3);border-left:5px solid var(--negro);border-radius:6px;padding:12px 14px;margin-bottom:14px;font-size:14px}.resumen-pend b{display:block;margin-bottom:4px}
+table.rej.matriz th{font-weight:600;font-size:12px;line-height:1.2;max-width:110px;white-space:normal;text-align:center;padding:6px}
+table.rej.matriz td.mc{text-align:center;min-width:56px}table.rej.matriz input{width:18px;height:18px;accent-color:var(--naranja);cursor:pointer}
+.casillas{display:flex;flex-wrap:wrap;gap:2px 12px;padding:4px}.casillas label{display:inline-flex;align-items:center;gap:5px;font-size:13px;white-space:nowrap}.casillas input{width:16px;height:16px;accent-color:var(--naranja)}
+.ops input{accent-color:var(--naranja)}

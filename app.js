@@ -33,7 +33,7 @@
   function resumenAvance() {
     const hechas = [], parciales = []; let siguiente = null;
     INST.secciones.forEach(s => {
-      const tot = s.preguntas.filter(p => !p.complemento_de).length, ok = s.preguntas.filter(p => !p.complemento_de && respondida(p)).length;
+      const vis = s.preguntas.filter(p => !p.complemento_de && visible(p)), tot = vis.length, ok = vis.filter(p => respondida(p)).length;
       if (tot && ok === tot) hechas.push(s.titulo); else if (ok) parciales.push(s.titulo);
       if (!siguiente) { const p = s.preguntas.find(p => !p.complemento_de && estadoPreg(p) !== "ok" && !marcada(p.id)); if (p) siguiente = { s, p }; }
     });
@@ -51,7 +51,7 @@
     const corto = t => t.length > 80 ? t.slice(0, 77).replace(/\s+\S*$/, "") + "…" : t;
     const sinResp = [], aMedias = [], marcadas = []; let siguiente = null;
     INST.secciones.forEach(s => s.preguntas.filter(p => !p.complemento_de).forEach(p => {
-      const e = estadoPreg(p); if (e === "ok") return;
+      const e = estadoPreg(p); if (e === "ok" || e === "oculta") return;
       if (marcada(p.id)) marcadas.push(p); else if (e === "parcial") aMedias.push(p); else sinResp.push(p);
       if (!siguiente && !marcada(p.id)) siguiente = { s, p };
     }));
@@ -120,7 +120,7 @@
     const f = $("#formulario"); f.innerHTML = "";
     f.append(el("h2", {}, "Sección " + s.id + ". " + s.titulo), el("div", { class: "obj" }, s.objetivo || ""),
       el("div", { class: "codigo" }, ...[["var(--naranja)", "Sin responder"], ["var(--negro)", "A medias o pendiente"], ["var(--gris-ok)", "Completa"]].map(([c, t]) => el("span", {}, el("i", { style: "background:" + c }), t))));
-    s.preguntas.forEach(p => f.append(renderPreg(p)));
+    s.preguntas.forEach(p => { if (visible(p)) f.append(renderPreg(p)); });
     f.scrollTop = 0;
     if (porMano && conv) conv.sendContextualUpdate("El entrevistado abrió en pantalla la sección " + s.id + " (" + s.titulo + ").");
     return true;
@@ -144,26 +144,37 @@
     } else if (p.tipo === "numero") {
       const t = el("input", { type: "number" }); t.value = v ?? ""; t.onchange = () => cambia(t.value === "" ? null : Number(t.value)); box.append(t);
     } else if (p.tipo === "rejilla") {
-      const unaCol = p.columnas.length === 1;
-      p.columnas.filter(c => c.opciones && c.opciones.length).forEach(c => {
-        box.append(el("div", { class: "leyenda" }, el("span", { class: "leyenda-t" }, unaCol ? "Opciones:" : c.etiqueta + ":"), ...c.opciones.map(o => el("span", { class: "chip" }, o))));
+      const unaCol = p.columnas.length === 1, c0 = p.columnas[0];
+      // Matriz de casillas: una columna de opciones (≤ 6) → cada opción es una columna para marcar
+      const matriz = unaCol && (c0.tipo === "opcion" || c0.tipo === "multi") && c0.opciones.length <= 6;
+      if (matriz) box.append(el("div", { class: "leyenda" }, el("span", { class: "leyenda-t" }, c0.tipo === "multi" ? "Puede marcar varias por rol" : "Marque una por rol")));
+      const tb = el("table", { class: "rej" + (unaCol && !matriz ? " una" : "") + (matriz ? " matriz" : "") });
+      if (matriz) tb.append(el("tr", {}, el("th", {}, ""), ...c0.opciones.map(o => el("th", {}, o))));
+      else if (!unaCol) tb.append(el("tr", {}, el("th", {}, ""), ...p.columnas.map(c => el("th", {}, c.etiqueta))));
+      const marcas = (fila, c, val, tipo) => c.opciones.map(o => {
+        const inp = el("input", { type: tipo === "multi" ? "checkbox" : "radio", name: "r-" + p.id + "-" + fila + "-" + c.id, value: o });
+        inp.checked = tipo === "multi" ? Array.isArray(val) && val.includes(o) : val === o;
+        inp.onchange = () => {
+          const grupo = [...document.getElementsByName(inp.name)];
+          setCelda(p.id, fila, c.id, tipo === "multi" ? grupo.filter(i => i.checked).map(i => i.value) : o, "mano");
+        };
+        return inp;
       });
-      const tb = el("table", { class: "rej" + (unaCol ? " una" : "") });
-      if (!unaCol) tb.append(el("tr", {}, el("th", {}, ""), ...p.columnas.map(c => el("th", {}, c.etiqueta))));
       p.filas.forEach(fila => {
-        const est = filaEstado(p, fila);
-        if (est === "oculta") return;
-        if (est) { tb.append(el("tr", { class: "na" }, el("td", {}, fila), el("td", { colspan: String(p.columnas.length) }, "No aplica"))); return; }
+        if (filaEstado(p, fila)) return;   // rol inexistente o sin el beneficio: no se muestra
         const tr = el("tr", {}, el("td", {}, fila));
+        if (matriz) {
+          const val = (v && v[fila] && v[fila][c0.id]) ?? "";
+          marcas(fila, c0, val, c0.tipo).forEach(inp => tr.append(el("td", { class: "mc" }, inp)));
+          tb.append(tr); return;
+        }
         p.columnas.forEach(c => {
           const val = (v && v[fila] && v[fila][c.id]) ?? "";
           let inp;
-          if (c.tipo === "opcion") { inp = el("select", {}, el("option", { value: "" }, ""), ...c.opciones.map(o => el("option", { value: o }, o))); inp.value = val; }
-          else if (c.tipo === "multi") { inp = el("select", { multiple: "multiple", size: "3" }, ...c.opciones.map(o => el("option", { value: o }, o))); [...inp.options].forEach(o => o.selected = Array.isArray(val) && val.includes(o.value)); }
-          else { inp = el("input", { type: c.tipo === "numero" ? "number" : "text" }); inp.value = val; }
-          inp.onchange = () => setCelda(p.id, fila, c.id, c.tipo === "multi" ? [...inp.selectedOptions].map(o => o.value) : c.tipo === "numero" && inp.value !== "" ? Number(inp.value) : inp.value, "mano");
-          const td = el("td", { id: celdaId(p.id, fila, c.id) }, inp); if (FUENTE[p.id + "|" + fila + "|" + c.id] === "voz") td.classList.add("voz");
-          tr.append(td);
+          if (c.tipo === "multi" || (c.tipo === "opcion" && c.opciones.length <= 8)) inp = el("div", { class: "casillas" }, ...marcas(fila, c, val, c.tipo).map(i => el("label", {}, i, i.value)));
+          else if (c.tipo === "opcion") { inp = el("select", {}, el("option", { value: "" }, ""), ...c.opciones.map(o => el("option", { value: o }, o))); inp.value = val; inp.onchange = () => setCelda(p.id, fila, c.id, inp.value, "mano"); }
+          else { inp = el("input", { type: c.tipo === "numero" ? "number" : "text" }); inp.value = val; inp.onchange = () => setCelda(p.id, fila, c.id, c.tipo === "numero" && inp.value !== "" ? Number(inp.value) : inp.value, "mano"); }
+          tr.append(el("td", { id: celdaId(p.id, fila, c.id) }, inp));
         });
         tb.append(tr);
       });
@@ -186,18 +197,45 @@
     if (org && rolesCatalogo().includes(rolBase) && !org.includes(rolBase)) return "oculta";
     const d = p.depende_de; if (!d) return null;
     const bv = R[d.id] && R[d.id][fila] && R[d.id][fila].valor;
-    if (bv == null || bv === "" || (Array.isArray(bv) && !bv.length)) return null;
+    const vacio = bv == null || bv === "" || (Array.isArray(bv) && !bv.length);
+    if (d.solo_si_no_aplica) return !vacio && (Array.isArray(bv) ? bv : [bv]).every(x => NA_RE.test(String(x))) ? null : "oculta";
+    if (vacio) return null;
     const vals = (Array.isArray(bv) ? bv : [bv]).map(x => String(x).toLowerCase());
     const extra = (d.no_aplica || []).map(x => x.toLowerCase());
     if (d.requiere) return vals.some(x => x.includes(d.requiere.toLowerCase())) ? null : "No aplica según " + d.id;
     return vals.every(x => NA_RE.test(x) || extra.includes(x)) ? "No aplica según " + d.id : null;
   }
   const filasActivas = p => p.filas.filter(f => !filaEstado(p, f));
-  const esBase = id => id === "P02" || INST.secciones.some(s => s.preguntas.some(q => q.depende_de && q.depende_de.id === id));
+  const vacioV = x => x == null || x === "" || (Array.isArray(x) && !x.length);
+  // Una pregunta se oculta si: es ampliación o subpregunta de una oculta; es rejilla sin roles activos (ya contestada la base);
+  // o su regla «mostrar_si» no se cumple con la base ya contestada. Mientras la base no se conteste, se muestra.
+  function visible(p) {
+    const madre = p.complemento_de || p.subpregunta_de;
+    if (madre && IDX[madre] && !visible(IDX[madre].p)) return false;
+    if (p.tipo === "rejilla" && !filasActivas(p).length) {
+      if (p.depende_de && p.depende_de.solo_si_no_aplica) return false;
+      if (p.depende_de || rolesOrg()) return false;
+    }
+    const m = p.mostrar_si; if (!m || !IDX[m.id]) return true;
+    const b = IDX[m.id].p, bv = R[m.id];
+    if (!visible(b)) return false;
+    let vals;
+    if (b.tipo === "rejilla") {
+      const act = filasActivas(b); if (!act.length) return false;
+      if (act.some(f => !bv || !bv[f] || vacioV(bv[f].valor))) return true;   // base incompleta: todavía no se sabe
+      vals = act.flatMap(f => [].concat(bv[f].valor));
+    } else { if (vacioV(bv)) return true; vals = [].concat(bv); }
+    vals = vals.map(x => String(x).toLowerCase());
+    if (m.requiere) return [].concat(m.requiere).some(r => vals.some(x => x.includes(r.toLowerCase())));
+    if (m.alguna_fila_aplica || m.aplica) return vals.some(x => !NA_RE.test(x) && !/^no\b/.test(x));
+    return true;
+  }
+  const esBase = id => id === "P02" || INST.secciones.some(s => s.preguntas.some(q => (q.depende_de && q.depende_de.id === id) || (q.mostrar_si && q.mostrar_si.id === id)));
 
   // Estado de una pregunta: "ok" (completa), "parcial" (a medias o marcada pendiente por el entrevistado) o "vacia"
   const marcada = id => !!(META.pendientes && META.pendientes[id]);
   function estadoPreg(p) {
+    if (!visible(p)) return "oculta";
     const v = R[p.id];
     if (p.tipo === "rejilla") {
       const act = filasActivas(p); if (!act.length) return "ok";
@@ -207,14 +245,14 @@
     if (v != null && v !== "" && !(Array.isArray(v) && !v.length)) return "ok";
     return marcada(p.id) ? "parcial" : "vacia";
   }
-  const respondida = p => estadoPreg(p) === "ok";
+  const respondida = p => { const e = estadoPreg(p); return e === "ok" || e === "oculta"; };
   function limpiarMarca(id) { if (marcada(id) && respondida(IDX[id].p)) delete META.pendientes[id]; }
 
   // ---------- Escritura (desde voz o a mano) ----------
   function setValor(id, val, fuente, nota) {
     R[id] = val; FUENTE[id] = fuente; if (nota) NOTAS[id] = nota; limpiarMarca(id); sucio = true; marcarGuardado("Cambios sin guardar");
     if (fuente === "mano" && conv) conv.sendContextualUpdate(`El entrevistado corrigió a mano ${id} («${IDX[id].p.texto}»): ${JSON.stringify(val)}. Tómalo como el dato válido.`);
-    if (esBase(id) && META.seccion) irASeccion(META.seccion); else refrescar(id);
+    if (esBase(id) && META.seccion) { const f = $("#formulario"), st = f.scrollTop, sc = window.scrollY; irASeccion(META.seccion); f.scrollTop = st; window.scrollTo(0, sc); } else refrescar(id);
     actualizarAvance();
   }
   function setCelda(id, fila, col, val, fuente) {
@@ -233,15 +271,17 @@
     let tot = 0, ok = 0; const porSec = {};
     INST.secciones.forEach(s => {
       let a = 0, vac = 0, par = 0;
-      s.preguntas.forEach(p => { tot++; const e = estadoPreg(p); if (e === "ok") { ok++; a++; } else if (e === "parcial") par++; else vac++; });
-      porSec[s.id] = { txt: a + "/" + s.preguntas.length, est: vac ? "" : par ? "parcial" : "ok" };
+      let n = 0;
+      s.preguntas.forEach(p => { const e = estadoPreg(p); if (e === "oculta") return; tot++; n++; if (e === "ok") { ok++; a++; } else if (e === "parcial") par++; else vac++; });
+      porSec[s.id] = { txt: a + "/" + n, est: vac ? "" : par ? "parcial" : "ok" };
     });
-    $("#barra").style.width = Math.round(100 * ok / tot) + "%"; $("#avance-txt").textContent = ok + " de " + tot + " preguntas";
+    $("#barra").style.width = Math.round(100 * ok / Math.max(tot, 1)) + "%"; $("#avance-txt").textContent = ok + " de " + tot + " preguntas";
     document.querySelectorAll("#secciones a").forEach(a => { const x = porSec[a.dataset.s]; a.querySelector("small").textContent = x.txt; a.classList.toggle("ok", x.est === "ok"); a.classList.toggle("parcial", x.est === "parcial"); });
   }
   function pendientes(secId) {
     const out = [];
     INST.secciones.filter(s => !secId || s.id === secId).forEach(s => s.preguntas.forEach(p => {
+      if (!visible(p)) return;
       if (p.tipo === "rejilla") {
         const v = R[p.id] || {}; const faltan = filasActivas(p).filter(f => !v[f] || !Object.keys(v[f]).length);
         if (faltan.length) out.push(`${p.id} (rejilla): faltan ${faltan.length} roles: ${faltan.join("; ")}`);
@@ -263,6 +303,7 @@
     registrar_respuesta: async ({ id, valor, nota }) => {
       const info = IDX[id]; if (!info) return `Error: no existe la pregunta ${id}.`;
       const p = info.p; if (p.tipo === "rejilla") return `Error: ${id} es una rejilla; usa registrar_celda.`;
+      if (!visible(p)) return `Error: ${id} no aplica por respuestas anteriores (está oculta). No la preguntes.`;
       let v = valor;
       if (p.opciones) { v = normalizarOpcion(p, valor); if (v == null) return `Error: «${valor}» no es una opción válida de ${id}. Opciones: ${p.opciones.join(" | ")}.`; }
       if (p.tipo === "numero") { v = Number(String(valor).replace(/[^\d.-]/g, "")); if (isNaN(v)) return `Error: ${id} espera un número.`; }
@@ -272,9 +313,11 @@
     registrar_celda: async ({ id, rol, columna, valor }) => {
       const info = IDX[id]; if (!info || info.p.tipo !== "rejilla") return `Error: ${id} no es una rejilla.`;
       const p = info.p;
+      if (!visible(p)) return `Error: ${id} no aplica por respuestas anteriores (está oculta). No la preguntes.`;
       const fila = p.filas.find(f => f.toLowerCase() === String(rol).toLowerCase()) || p.filas.find(f => f.toLowerCase().includes(String(rol).toLowerCase()) && f.startsWith("Sr ") === /^\s*sr\b/i.test(String(rol))) || p.filas.find(f => String(rol).toLowerCase().includes(f.toLowerCase().split(" (")[0]));
       if (!fila) return `Error: rol «${rol}» no reconocido. Roles: ${filasActivas(p).join(" | ")}.`;
       const est = filaEstado(p, fila);
+      if (est === "oculta" && p.depende_de && p.depende_de.solo_si_no_aplica) return `Error: ${fila} no aplica aquí: esta pregunta solo se hace a los roles que no tienen el beneficio en ${p.depende_de.id}. No la preguntes para este rol.`;
       if (est === "oculta") return `Error: ${fila} no está entre los roles que la organización marcó en P02. No lo anotes. Si el entrevistado dice que sí existe, agrégalo primero en P02.`;
       if (est) return `Error: ${fila} no tiene este beneficio (${est}). No lo anotes. Si el entrevistado lo contradice, pregúntale con tacto cuál dato es el correcto y corrige primero ${p.depende_de.id}.`;
       const col = p.columnas.find(c => c.id === columna || c.etiqueta.toLowerCase() === String(columna).toLowerCase());
@@ -301,8 +344,8 @@
   // ---------- Voz ----------
   function textoInstrumento() {
     return INST.secciones.map(s => `## ${s.id}. ${s.titulo}\n` + s.preguntas.map(p => {
-      if (p.tipo === "rejilla") return `- ${p.id} [rejilla] ${p.texto}. Columnas: ${p.columnas.map(c => c.id + "=" + c.etiqueta + (c.opciones ? " (" + c.opciones.join("/") + ")" : "")).join("; ")}. Roles: ${p.filas.join("; ")}` + (p.depende_de ? `. Depende de ${p.depende_de.id}` + (p.depende_de.requiere ? ` (solo roles con «${p.depende_de.requiere}»)` : " (roles sin el beneficio quedan en No aplica)") : "");
-      return `- ${p.id} [${p.tipo}] ${p.texto}` + (p.opciones ? ` Opciones: ${p.opciones.join(" | ")}` : "") + (p.subpregunta_de ? ` (subpregunta de ${p.subpregunta_de}: pregúntala después de la principal)` : "") + (p.complemento_de ? ` (amplíe de ${p.complemento_de})` : "");
+      if (p.tipo === "rejilla") return `- ${p.id} [rejilla] ${p.texto}. Columnas: ${p.columnas.map(c => c.id + "=" + c.etiqueta + (c.opciones ? " (" + c.opciones.join("/") + ")" : "")).join("; ")}. Roles: ${p.filas.join("; ")}` + (p.depende_de ? `. Depende de ${p.depende_de.id}` + (p.depende_de.solo_si_no_aplica ? " (solo se pregunta a los roles que NO tienen el beneficio en " + p.depende_de.id + ")" : p.depende_de.requiere ? ` (solo roles con «${p.depende_de.requiere}»)` : " (roles sin el beneficio se ocultan)") : "");
+      return `- ${p.id} [${p.tipo}] ${p.texto}` + (p.opciones ? ` Opciones: ${p.opciones.join(" | ")}` : "") + (p.subpregunta_de ? ` (subpregunta de ${p.subpregunta_de}: pregúntala después de la principal)` : "") + (p.mostrar_si ? ` (solo si ${p.mostrar_si.id} ${p.mostrar_si.requiere ? "incluye «" + p.mostrar_si.requiere + "»" : "tiene el beneficio en algún rol"})` : "") + (p.complemento_de ? ` (amplíe de ${p.complemento_de})` : "");
     }).join("\n")).join("\n");
   }
   async function cargarSDK() {
