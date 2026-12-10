@@ -119,7 +119,7 @@
     META.seccion = id; document.querySelectorAll("#secciones a").forEach(a => a.classList.toggle("activa", a.dataset.s === id));
     const f = $("#formulario"); f.innerHTML = "";
     f.append(el("h2", {}, "Sección " + s.id + ". " + s.titulo), el("div", { class: "obj" }, s.objetivo || ""),
-      el("div", { class: "codigo" }, ...[["var(--naranja)", "Sin responder"], ["var(--negro)", "A medias o pendiente"], ["var(--gris-ok)", "Completa"]].map(([c, t]) => el("span", {}, el("i", { style: "background:" + c }), t))));
+      el("div", { class: "codigo" }, ...[["var(--naranja)", "Sin responder"], ["var(--negro)", "Parcial o pendiente"], ["var(--gris-ok)", "Completa"]].map(([c, t]) => el("span", {}, el("i", { style: "background:" + c }), t))));
     s.preguntas.forEach(p => { if (visible(p)) f.append(renderPreg(p)); });
     f.scrollTop = 0;
     if (porMano && conv) conv.sendContextualUpdate("El entrevistado abrió en pantalla la sección " + s.id + " (" + s.titulo + ").");
@@ -172,8 +172,9 @@
           const val = (v && v[fila] && v[fila][c.id]) ?? "";
           let inp;
           if (c.tipo === "multi" || (c.tipo === "opcion" && c.opciones.length <= 8)) inp = el("div", { class: "casillas" }, ...marcas(fila, c, val, c.tipo).map(i => el("label", {}, i, i.value)));
+          else if (c.tipo === "casilla") { inp = el("input", { type: "checkbox", class: "solo" }); inp.checked = val === true; inp.onchange = () => setCelda(p.id, fila, c.id, inp.checked ? true : "", "mano"); }
           else if (c.tipo === "opcion") { inp = el("select", {}, el("option", { value: "" }, ""), ...c.opciones.map(o => el("option", { value: o }, o))); inp.value = val; inp.onchange = () => setCelda(p.id, fila, c.id, inp.value, "mano"); }
-          else { inp = el("input", { type: c.tipo === "numero" ? "number" : "text" }); inp.value = val; inp.onchange = () => setCelda(p.id, fila, c.id, c.tipo === "numero" && inp.value !== "" ? Number(inp.value) : inp.value, "mano"); }
+          else { inp = el("input", { type: c.tipo === "numero" ? "number" : "text", placeholder: c.ayuda || "" }); inp.value = val; inp.onchange = () => setCelda(p.id, fila, c.id, c.tipo === "numero" && inp.value !== "" ? Number(inp.value) : inp.value, "mano"); }
           tr.append(el("td", { id: celdaId(p.id, fila, c.id) }, inp));
         });
         tb.append(tr);
@@ -323,6 +324,7 @@
       const col = p.columnas.find(c => c.id === columna || c.etiqueta.toLowerCase() === String(columna).toLowerCase());
       if (!col) return `Error: columna «${columna}» no existe. Columnas: ${p.columnas.map(c => c.id + " (" + c.etiqueta + ")").join(", ")}.`;
       let v = valor;
+      if (col.tipo === "casilla") v = /^(s[ií]|true|1|x|marcad)/i.test(String(valor).trim()) ? true : "";
       if (col.tipo === "numero") { v = Number(String(valor).replace(/[^\d.-]/g, "")); if (isNaN(v)) return "Error: se espera un número."; }
       if (col.tipo === "opcion" || col.tipo === "multi") { v = normalizarOpcion({ tipo: col.tipo === "multi" ? "multiple" : "unica", opciones: col.opciones }, valor); if (v == null) return `Error: opciones válidas: ${col.opciones.join(" | ")}.`; }
       if (META.seccion !== info.s.id) irASeccion(info.s.id);

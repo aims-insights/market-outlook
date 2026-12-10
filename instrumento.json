@@ -142,7 +142,7 @@
     {
      "id": "S0103",
      "tipo": "rejilla",
-     "texto": "Qué porcentaje de coaseguro asume el asegurado?",
+     "texto": "¿Qué porcentaje de coaseguro asume el asegurado, dentro y fuera de la red?",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -155,20 +155,26 @@
      ],
      "columnas": [
       {
-       "id": "valor",
-       "etiqueta": "Respuesta",
-       "tipo": "texto"
+       "id": "dentro",
+       "etiqueta": "Dentro de la red",
+       "tipo": "texto",
+       "ayuda": "%"
+      },
+      {
+       "id": "fuera",
+       "etiqueta": "Fuera de la red",
+       "tipo": "texto",
+       "ayuda": "%"
+      },
+      {
+       "id": "no_aplica",
+       "etiqueta": "No aplica",
+       "tipo": "casilla"
       }
      ],
      "depende_de": {
       "id": "S0101"
      }
-    },
-    {
-     "id": "S0103c",
-     "tipo": "abierta",
-     "texto": "Hay diferencias dentro y fuera de la red?",
-     "complemento_de": "S0103"
     },
     {
      "id": "S0103c2",
