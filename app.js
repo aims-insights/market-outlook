@@ -8,7 +8,8 @@
   const qs = new URLSearchParams(location.search);
   const TOKEN = qs.get("t") || "";
   const DEMO = !TOKEN || qs.get("demo") === "1";
-  const LS = "aims-mo-voz:" + (TOKEN || "demo") + (qs.get("inst") ? ":" + qs.get("inst") : "");
+  const LS = "aims-mo-voz:v02:" + (TOKEN || "demo") + (qs.get("inst") ? ":" + qs.get("inst") : "");
+  const RUTA_INST = (qs.get("inst") ? "instrumento_" + qs.get("inst").replace(/[^a-z_-]/g, "") + ".json" : "instrumento.json") + "?v=" + Date.now();
 
   let INST = null;            // instrumento
   let IDX = {};               // id -> {preg, seccion}
@@ -83,9 +84,12 @@
     try {
       if (!DEMO && CFG.BACKEND_URL) {
         const j = await api("cargar");
-        INST = j.instrumento; Object.assign(META, j.meta || {}); R = j.respuestas || {}; FUENTE = j.fuente || {}; NOTAS = j.notas || {};
+        INST = j.instrumento;
+        // La página publicada manda: si su instrumento es el mismo estudio, se usa esa versión (evita copias viejas en la hoja)
+        try { const web = await (await fetch(RUTA_INST)).json(); if (web && INST && web.id === INST.id) INST = web; } catch (e) { }
+        Object.assign(META, j.meta || {}); R = j.respuestas || {}; FUENTE = j.fuente || {}; NOTAS = j.notas || {};
       } else {
-        INST = await (await fetch(qs.get("inst") ? "instrumento_" + qs.get("inst").replace(/[^a-z_-]/g, "") + ".json" : "instrumento.json")).json();
+        INST = await (await fetch(RUTA_INST)).json();
         const g = JSON.parse(localStorage.getItem(LS) || "null"); if (g) { R = g.R || {}; FUENTE = g.FUENTE || {}; NOTAS = g.NOTAS || {}; Object.assign(META, g.META || {}); }
       }
       if (qs.get("n")) META.entrevistado = qs.get("n").slice(0, 60);
@@ -127,7 +131,8 @@
   }
   function renderPreg(p) {
     const box = el("div", { class: "preg", id: "q-" + p.id });
-    box.append(el("div", { class: "et" }, el("span", { class: "id" }, p.id), p.texto));
+    box.append(el("div", { class: "et" }, p.complemento_de ? el("span", { class: "id amp" }, "Ampliación") : el("span", { class: "id" }, p.id), p.texto));
+    if (p.complemento_de) box.classList.add("ampl");
     const v = R[p.id];
     const cambia = val => { setValor(p.id, val, "mano"); };
     if (p.tipo === "unica" || p.tipo === "multiple") {
@@ -189,8 +194,9 @@
   const celdaId = (id, fila, col) => "c-" + id + "-" + btoa(unescape(encodeURIComponent(fila))).replace(/=/g, "") + "-" + col;
   // ---------- Reglas del instrumento ----------
   const NA_RE = /^(no aplica|no se da|no tiene|no hay|n\/a)/i;
-  function rolesOrg() { const v = R.P02; return Array.isArray(v) && v.length ? v : null; }
-  function rolesCatalogo() { return (IDX.P02 && IDX.P02.p.opciones) || []; }
+  const ROLES_ID = () => INST.roles_pregunta || "P02";
+  function rolesOrg() { const v = R[ROLES_ID()]; return Array.isArray(v) && v.length ? v : null; }
+  function rolesCatalogo() { return (IDX[ROLES_ID()] && IDX[ROLES_ID()].p.opciones) || []; }
   // null = fila habilitada; "oculta" = rol que la organización no tiene; otro texto = no aplica por una pregunta base
   function filaEstado(p, fila) {
     const org = rolesOrg();
@@ -213,6 +219,7 @@
   function visible(p) {
     const madre = p.complemento_de || p.subpregunta_de;
     if (madre && IDX[madre] && !visible(IDX[madre].p)) return false;
+    if (p.depende_de && IDX[p.depende_de.id] && !visible(IDX[p.depende_de.id].p)) return false;
     if (p.tipo === "rejilla" && !filasActivas(p).length) {
       if (p.depende_de && p.depende_de.solo_si_no_aplica) return false;
       if (p.depende_de || rolesOrg()) return false;
@@ -231,7 +238,7 @@
     if (m.alguna_fila_aplica || m.aplica) return vals.some(x => !NA_RE.test(x) && !/^no\b/.test(x));
     return true;
   }
-  const esBase = id => id === "P02" || INST.secciones.some(s => s.preguntas.some(q => (q.depende_de && q.depende_de.id === id) || (q.mostrar_si && q.mostrar_si.id === id)));
+  const esBase = id => id === ROLES_ID() || INST.secciones.some(s => s.preguntas.some(q => (q.depende_de && q.depende_de.id === id) || (q.mostrar_si && q.mostrar_si.id === id)));
 
   // Estado de una pregunta: "ok" (completa), "parcial" (a medias o marcada pendiente por el entrevistado) o "vacia"
   const marcada = id => !!(META.pendientes && META.pendientes[id]);
@@ -264,7 +271,7 @@
   }
   function refrescar(id) {
     const info = IDX[id]; if (!info || META.seccion !== info.s.id) return;
-    const viejo = $("#q-" + id); if (!viejo) return;
+    const viejo = document.getElementById("q-" + id); if (!viejo) return;
     const nuevo = renderPreg(info.p); viejo.replaceWith(nuevo);
     nuevo.scrollIntoView({ behavior: "smooth", block: "center" });
   }
@@ -273,7 +280,7 @@
     INST.secciones.forEach(s => {
       let a = 0, vac = 0, par = 0;
       let n = 0;
-      s.preguntas.forEach(p => { const e = estadoPreg(p); if (e === "oculta") return; tot++; n++; if (e === "ok") { ok++; a++; } else if (e === "parcial") par++; else vac++; });
+      s.preguntas.forEach(p => { const e = estadoPreg(p); if (e === "oculta" || p.complemento_de) return; tot++; n++; if (e === "ok") { ok++; a++; } else if (e === "parcial") par++; else vac++; });
       porSec[s.id] = { txt: a + "/" + n, est: vac ? "" : par ? "parcial" : "ok" };
     });
     $("#barra").style.width = Math.round(100 * ok / Math.max(tot, 1)) + "%"; $("#avance-txt").textContent = ok + " de " + tot + " preguntas";
@@ -296,7 +303,9 @@
   function normalizarOpcion(p, val) {
     if (!p.opciones) return val;
     const norm = s => String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
-    const una = x => p.opciones.find(o => norm(o) === norm(x)) || p.opciones.find(o => norm(o).startsWith(norm(x)) || norm(x).startsWith(norm(o)));
+    const SIN = { colones: "CRC", "colón": "CRC", colon: "CRC", "dólares": "USD", dolares: "USD", "dólar": "USD", dolar: "USD", si: "Sí" };
+    const una0 = x => p.opciones.find(o => norm(o) === norm(x)) || p.opciones.find(o => norm(o).startsWith(norm(x)) || norm(x).startsWith(norm(o)));
+    const una = x => una0(x) || (SIN[norm(x)] && una0(SIN[norm(x)])) || null;
     if (p.tipo === "multiple") { const arr = (Array.isArray(val) ? val : String(val).split(/[;|]/)).map(una).filter(Boolean); return arr.length ? [...new Set(arr)] : null; }
     return una(val) || null;
   }
@@ -319,7 +328,7 @@
       if (!fila) return `Error: rol «${rol}» no reconocido. Roles: ${filasActivas(p).join(" | ")}.`;
       const est = filaEstado(p, fila);
       if (est === "oculta" && p.depende_de && p.depende_de.solo_si_no_aplica) return `Error: ${fila} no aplica aquí: esta pregunta solo se hace a los roles que no tienen el beneficio en ${p.depende_de.id}. No la preguntes para este rol.`;
-      if (est === "oculta") return `Error: ${fila} no está entre los roles que la organización marcó en P02. No lo anotes. Si el entrevistado dice que sí existe, agrégalo primero en P02.`;
+      if (est === "oculta") return `Error: ${fila} no está entre los roles que la organización marcó en ${ROLES_ID()}. No lo anotes. Si el entrevistado dice que sí existe, agrégalo primero en ${ROLES_ID()}.`;
       if (est) return `Error: ${fila} no tiene este beneficio (${est}). No lo anotes. Si el entrevistado lo contradice, pregúntale con tacto cuál dato es el correcto y corrige primero ${p.depende_de.id}.`;
       const col = p.columnas.find(c => c.id === columna || c.etiqueta.toLowerCase() === String(columna).toLowerCase());
       if (!col) return `Error: columna «${columna}» no existe. Columnas: ${p.columnas.map(c => c.id + " (" + c.etiqueta + ")").join(", ")}.`;
@@ -347,7 +356,7 @@
   function textoInstrumento() {
     return INST.secciones.map(s => `## ${s.id}. ${s.titulo}\n` + s.preguntas.map(p => {
       if (p.tipo === "rejilla") return `- ${p.id} [rejilla] ${p.texto}. Columnas: ${p.columnas.map(c => c.id + "=" + c.etiqueta + (c.opciones ? " (" + c.opciones.join("/") + ")" : "")).join("; ")}. Roles: ${p.filas.join("; ")}` + (p.depende_de ? `. Depende de ${p.depende_de.id}` + (p.depende_de.solo_si_no_aplica ? " (solo se pregunta a los roles que NO tienen el beneficio en " + p.depende_de.id + ")" : p.depende_de.requiere ? ` (solo roles con «${p.depende_de.requiere}»)` : " (roles sin el beneficio se ocultan)") : "");
-      return `- ${p.id} [${p.tipo}] ${p.texto}` + (p.opciones ? ` Opciones: ${p.opciones.join(" | ")}` : "") + (p.subpregunta_de ? ` (subpregunta de ${p.subpregunta_de}: pregúntala después de la principal)` : "") + (p.mostrar_si ? ` (solo si ${p.mostrar_si.id} ${p.mostrar_si.requiere ? "incluye «" + p.mostrar_si.requiere + "»" : "tiene el beneficio en algún rol"})` : "") + (p.complemento_de ? ` (amplíe de ${p.complemento_de})` : "");
+      return `- ${p.id} [${p.tipo}] ${p.texto}` + (p.opciones ? ` Opciones: ${p.opciones.join(" | ")}` : "") + (p.subpregunta_de ? ` (sigue a ${p.subpregunta_de})` : "") + (p.mostrar_si ? ` (solo si ${p.mostrar_si.id} ${p.mostrar_si.requiere ? "incluye «" + p.mostrar_si.requiere + "»" : "tiene el beneficio en algún rol"})` : "") + (p.complemento_de ? ` (ampliación de ${p.complemento_de})` : "");
     }).join("\n")).join("\n");
   }
   async function cargarSDK() {

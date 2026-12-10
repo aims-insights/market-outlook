@@ -69,3 +69,12 @@ input[type=radio]{appearance:none;-webkit-appearance:none;width:18px;height:18px
 input[type=radio]:checked{background:var(--naranja);border-color:var(--naranja)}
 table.rej input.solo{width:18px;height:18px;accent-color:var(--naranja);display:block;margin:4px auto}
 table.rej input[type=radio]{border:1.5px solid var(--gris2);padding:0}table.rej input[type=radio]:checked{border-color:var(--naranja)}
+.preg .id.amp{color:var(--gris2);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.03em}
+.preg.ampl{margin-top:-6px}.preg.ampl textarea{min-height:44px}
+.ops{display:flex;flex-wrap:wrap;gap:4px 0}
+@media(max-width:900px){
+table.rej.matriz th{font-size:11px;padding:4px 2px;max-width:64px}table.rej.matriz td.mc{min-width:34px;padding:6px 0}
+table.rej.matriz td:first-child{min-width:92px;font-size:13px;padding:4px}
+.preg{padding:10px 8px}
+}
+.preg.ampl{border-left-color:var(--gris-ok)}

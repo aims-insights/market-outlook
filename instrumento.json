@@ -1,6 +1,6 @@
 {
  "id": "mo-cr-medical-devices-2026",
- "version": "0.1",
+ "version": "0.2",
  "titulo": "Market Outlook de beneficios · Costa Rica · Medical Devices",
  "region": "Costa Rica",
  "anio": 2026,
@@ -10,19 +10,20 @@
   "Sr Admins - Professionals": "Admins - Professionals",
   "Sr Engineers": "Engineers"
  },
- "fuente": "Convertido de la encuesta Zoho «CR - Medical Devices - Benefits Survey 2026»; opciones inferidas de respuestas [por confirmar].",
+ "fuente": "Encuesta Zoho «CR - Medical Devices - Benefits Survey 2026», con la numeración, lógica y preguntas nuevas aprobadas por Roberto el 10-dic-2026; ref = código original de Zoho.",
  "secciones": [
   {
-   "id": "P",
-   "titulo": "Perfil de la operación",
+   "id": "1",
+   "titulo": "Perfil",
    "preguntas": [
     {
-     "id": "P01",
+     "id": "1.1",
      "tipo": "abierta",
-     "texto": "Nombre de la empresa"
+     "texto": "Nombre de la empresa",
+     "ref": "P01"
     },
     {
-     "id": "P02",
+     "id": "1.2",
      "tipo": "multiple",
      "texto": "Cuál categoría de puestos tienen en su empresa?",
      "opciones": [
@@ -34,32 +35,61 @@
       "Engineers",
       "Technicians",
       "Operators (hourly)"
-     ]
+     ],
+     "ref": "P02"
     },
     {
-     "id": "P02c",
+     "id": "1.2a",
      "tipo": "abierta",
-     "texto": "Indique sus comentarios aquí",
-     "complemento_de": "P02"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "1.2",
+     "ref": "P02c"
     },
     {
-     "id": "P03",
+     "id": "1.3",
      "tipo": "multiple",
      "texto": "Cuántos horarios tiene la planta?",
      "opciones": [
       "Turno A",
       "Turno B",
       "Turno C"
-     ]
+     ],
+     "ref": "P03"
+    },
+    {
+     "id": "1.4",
+     "tipo": "abierta",
+     "texto": "Cuántos empleados tienen en el país?",
+     "ref": "G0101"
+    },
+    {
+     "id": "1.5",
+     "tipo": "abierta",
+     "texto": "Cuáles son sus planes de crecimiento? Cuántos empleados piensan tener para 2026",
+     "ref": "G0102"
+    },
+    {
+     "id": "1.6",
+     "tipo": "multiple",
+     "texto": "Mapa de beneficios: marque los que tiene la empresa",
+     "opciones": [
+      "Asociación solidarista",
+      "Vehículo (Company Car, Car Allowance o Car Plan)",
+      "Incentivos de largo plazo (LTI)",
+      "Programa de idiomas",
+      "Reembolso educativo (tuition)"
+     ],
+     "ref": "nueva"
     }
-   ]
+   ],
+   "ref": "P"
   },
   {
-   "id": "S01",
-   "titulo": "Salud: seguro médico, dental y visión",
+   "id": "2",
+   "titulo": "Seguro médico, dental y visión",
    "preguntas": [
     {
-     "id": "S0101",
+     "id": "2.1",
      "tipo": "rejilla",
      "texto": "¿Cuentan con póliza de gastos médicos para sus empleados? ¿Qué porcentaje de la póliza cubre la empresa?",
      "filas": [
@@ -79,20 +109,25 @@
        "tipo": "opcion",
        "opciones": [
         "100%",
-        "No aplica el beneficio",
+        "90%",
+        "80%",
+        "70%",
+        "No tiene póliza",
         "Otro"
        ]
       }
-     ]
+     ],
+     "ref": "S0101"
     },
     {
-     "id": "S0101c",
+     "id": "2.1a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0101"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.1",
+     "ref": "S0101c"
     },
     {
-     "id": "S0113",
+     "id": "2.2",
      "tipo": "rejilla",
      "texto": "¿Tienen medicina prepagada (por ejemplo Medismart, ASEMBIS o Magisterio) para este personal? ¿Quién cubre el costo y en qué porcentaje? ¿Puede incluir dependientes?",
      "filas": [
@@ -116,31 +151,110 @@
       }
      ],
      "depende_de": {
-      "id": "S0101",
+      "id": "2.1",
       "solo_si_no_aplica": true
-     }
+     },
+     "ref": "S0113"
     },
     {
-     "id": "S0102",
-     "tipo": "multiple",
-     "texto": "Qué familiares están incluidos dentro del beneficio? qué porcentaje se cubre por esos dependientes?",
+     "id": "2.3",
+     "tipo": "unica",
+     "texto": "¿Con qué aseguradora tienen la póliza de gastos médicos?",
      "opciones": [
-      "Esposa (o) / pareja",
-      "Hijos hasta los 18 años"
+      "PALIG",
+      "INS",
+      "ASSA",
+      "Otra"
      ],
      "mostrar_si": {
-      "id": "S0101",
+      "id": "2.1",
       "aplica": true
-     }
+     },
+     "ref": "nueva"
     },
     {
-     "id": "S0102c",
+     "id": "2.3a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0102"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.3",
+     "ref": "nueva"
     },
     {
-     "id": "S0103",
+     "id": "2.4",
+     "tipo": "multiple",
+     "texto": "¿Qué familiares están incluidos en la póliza y qué porcentaje cubre la empresa por ellos?",
+     "opciones": [
+      "Cónyuge o pareja",
+      "Hijos"
+     ],
+     "mostrar_si": {
+      "id": "2.1",
+      "aplica": true
+     },
+     "ref": "S0102"
+    },
+    {
+     "id": "2.4a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.4",
+     "ref": "S0102c"
+    },
+    {
+     "id": "2.5",
+     "tipo": "rejilla",
+     "texto": "Hijos en la póliza: edad tope y número máximo de hijos cubiertos",
+     "filas": [
+      "Edad tope de los hijos",
+      "Máximo de hijos cubiertos"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "numero"
+      }
+     ],
+     "mostrar_si": {
+      "id": "2.4",
+      "requiere": "Hijos"
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "2.6",
+     "tipo": "unica",
+     "texto": "¿Pueden asegurar a otros familiares a su propio costo?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "mostrar_si": {
+      "id": "2.1",
+      "aplica": true
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "2.6a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.6",
+     "ref": "nueva"
+    },
+    {
+     "id": "2.7",
+     "tipo": "abierta",
+     "texto": "¿Cuánto pagan al mes por esos familiares? Indique monto y moneda.",
+     "subpregunta_de": "2.6",
+     "mostrar_si": {
+      "id": "2.6",
+      "requiere": "Sí"
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "2.8",
      "tipo": "rejilla",
      "texto": "¿Qué porcentaje de coaseguro asume el asegurado, dentro y fuera de la red?",
      "filas": [
@@ -173,32 +287,55 @@
       }
      ],
      "depende_de": {
-      "id": "S0101"
-     }
+      "id": "2.1"
+     },
+     "ref": "S0103"
     },
     {
-     "id": "S0103c2",
+     "id": "2.9",
      "tipo": "abierta",
-     "texto": "Especifique el deducible (en monto).",
-     "complemento_de": "S0103"
+     "texto": "¿Cuál es el deducible? Indique monto y moneda.",
+     "subpregunta_de": "2.8",
+     "mostrar_si": {
+      "id": "2.1",
+      "aplica": true
+     },
+     "ref": "S0103c2"
     },
     {
-     "id": "S0104",
-     "tipo": "abierta",
+     "id": "2.10",
+     "tipo": "unica",
      "texto": "¿El coaseguro es igual para los beneficiarios?",
      "mostrar_si": {
-      "id": "S0101",
+      "id": "2.1",
       "aplica": true
-     }
+     },
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0104"
     },
     {
-     "id": "S0104c",
+     "id": "2.10a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.10",
+     "ref": "S0104_amp"
+    },
+    {
+     "id": "2.11",
      "tipo": "abierta",
      "texto": "Si el coaseguro fuese distinto, favor especificar",
-     "complemento_de": "S0104"
+     "subpregunta_de": "2.10",
+     "mostrar_si": {
+      "id": "2.10",
+      "requiere": "No"
+     },
+     "ref": "S0104c"
     },
     {
-     "id": "S0105",
+     "id": "2.12",
      "tipo": "rejilla",
      "texto": "Cuál es la cobertura geográfica del seguro?",
      "filas": [
@@ -217,24 +354,27 @@
        "etiqueta": "Respuesta",
        "tipo": "opcion",
        "opciones": [
-        "Toda centroamérica",
+        "Dentro del país",
+        "Toda Centroamérica",
         "Internacional",
         "Otro"
        ]
       }
      ],
      "depende_de": {
-      "id": "S0101"
-     }
+      "id": "2.1"
+     },
+     "ref": "S0105"
     },
     {
-     "id": "S0105c",
+     "id": "2.12a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta: indique si la empresa paga una cobertura en CA o Internacional o si el empleado lo paga en caso de así preferirlo",
-     "complemento_de": "S0105"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.12",
+     "ref": "S0105c"
     },
     {
-     "id": "S0106",
+     "id": "2.13",
      "tipo": "unica",
      "texto": "Existe la posibilidad que el colaborador elija el tipo de cobertura adicional?",
      "opciones": [
@@ -243,20 +383,71 @@
       "Otro"
      ],
      "mostrar_si": {
-      "id": "S0101",
+      "id": "2.1",
       "aplica": true
-     }
+     },
+     "ref": "S0106"
     },
     {
-     "id": "S0106c",
+     "id": "2.13a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0106"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.13",
+     "ref": "S0106c"
     },
     {
-     "id": "S0107",
+     "id": "2.14",
      "tipo": "rejilla",
-     "texto": "Cuál es el límite anual en USD del seguro médico?",
+     "texto": "¿Cuál es el límite anual del seguro médico? Indique el rango y la moneda.",
+     "filas": [
+      "GM / Site Director",
+      "Directors",
+      "Senior Managers",
+      "Managers",
+      "Admins - Professionals",
+      "Engineers",
+      "Technicians",
+      "Operators (hourly)"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Rango",
+       "tipo": "opcion",
+       "opciones": [
+        "Hasta 50 mil",
+        "51–100 mil",
+        "101–200 mil",
+        "201–300 mil",
+        "Más de 300 mil"
+       ]
+      },
+      {
+       "id": "moneda",
+       "etiqueta": "Moneda",
+       "tipo": "opcion",
+       "opciones": [
+        "USD",
+        "CRC"
+       ]
+      }
+     ],
+     "depende_de": {
+      "id": "2.1"
+     },
+     "ref": "S0107"
+    },
+    {
+     "id": "2.14a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.14",
+     "ref": "S0107c"
+    },
+    {
+     "id": "2.15",
+     "tipo": "rejilla",
+     "texto": "¿Qué cubre la póliza en atención ambulatoria y emergencias?",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -271,26 +462,32 @@
       {
        "id": "valor",
        "etiqueta": "Respuesta",
-       "tipo": "texto"
+       "tipo": "multi",
+       "opciones": [
+        "Medicina general",
+        "Diagnóstico",
+        "Medicamentos",
+        "Especialistas",
+        "Laboratorio",
+        "Radiología",
+        "Ambulancia",
+        "Médico virtual"
+       ]
       }
      ],
      "depende_de": {
-      "id": "S0101"
-     }
+      "id": "2.1"
+     },
+     "ref": "nueva"
     },
     {
-     "id": "S0107c",
+     "id": "2.16",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0107"
+     "texto": "¿Tiene chequeo médico? Cuál es el monto de cobertura del chequeo médico? ¿Tiene algún chequeo médico diferenciador para Directores y Managers?",
+     "ref": "S0108"
     },
     {
-     "id": "S0108",
-     "tipo": "abierta",
-     "texto": "¿Tiene chequeo médico? Cuál es el monto de cobertura del chequeo médico? ¿Tiene algún chequeo médico diferenciador para Directores y Managers?"
-    },
-    {
-     "id": "S0109",
+     "id": "2.17",
      "tipo": "rejilla",
      "texto": "Seguro dental. Especifique si posee el beneficio de Plan dental para las siguientes poblaciones?",
      "filas": [
@@ -316,18 +513,52 @@
         "50%"
        ]
       }
-     ]
+     ],
+     "ref": "S0109"
     },
     {
-     "id": "S0109c",
+     "id": "2.18",
      "tipo": "abierta",
      "texto": "Cuánto es la prima? Por favor amplíe su respuesta, indique si aplica para dependientes",
-     "complemento_de": "S0109"
+     "subpregunta_de": "2.17",
+     "mostrar_si": {
+      "id": "2.17",
+      "aplica": true
+     },
+     "ref": "S0109c"
     },
     {
-     "id": "S0110",
+     "id": "2.19",
      "tipo": "rejilla",
-     "texto": "Cuál es el monto anual renovable de su Plan Dental en USD?",
+     "texto": "Porcentaje de cobertura dental por tipo de tratamiento",
+     "filas": [
+      "Preventivo y restaurativo",
+      "Coronas, puentes y prótesis"
+     ],
+     "columnas": [
+      {
+       "id": "valor",
+       "etiqueta": "Respuesta",
+       "tipo": "opcion",
+       "opciones": [
+        "100%",
+        "90%",
+        "80%",
+        "50%",
+        "No cubre"
+       ]
+      }
+     ],
+     "mostrar_si": {
+      "id": "2.17",
+      "aplica": true
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "2.20",
+     "tipo": "rejilla",
+     "texto": "¿Cuál es el monto anual renovable de su plan dental? Indique monto y moneda.",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -346,48 +577,58 @@
       }
      ],
      "depende_de": {
-      "id": "S0109"
-     }
+      "id": "2.17"
+     },
+     "ref": "S0110"
     },
     {
-     "id": "S0111",
+     "id": "2.21",
      "tipo": "multiple",
      "texto": "Especifique el alcance de la cobertura para cada uno de los siguientes puntos:",
      "opciones": [
       "Examen anual",
       "Anteojos hasta por USD 100",
       "Anteojos hasta por USD 200"
-     ]
+     ],
+     "ref": "S0111"
     },
     {
-     "id": "S0111c",
+     "id": "2.22",
      "tipo": "abierta",
      "texto": "TIenen coberturas distintas por rol? favor ampliar",
-     "complemento_de": "S0111"
+     "subpregunta_de": "2.21",
+     "ref": "S0111c"
     },
     {
-     "id": "S0112",
-     "tipo": "abierta",
+     "id": "2.23",
+     "tipo": "unica",
      "texto": "Ofrecen la póliza la posibilidad de flexibilizar algunos beneficios. Ejemplo: sustituir maternidad por un chequeo óptico más completo?",
      "mostrar_si": {
-      "id": "S0101",
+      "id": "2.1",
       "aplica": true
-     }
+     },
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0112"
     },
     {
-     "id": "S0112c",
+     "id": "2.23a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0112"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "2.23",
+     "ref": "S0112c"
     }
-   ]
+   ],
+   "ref": "S01"
   },
   {
-   "id": "S02",
-   "titulo": "Salud: vida, clínica y bienestar",
+   "id": "3",
+   "titulo": "Vida, clínica y bienestar",
    "preguntas": [
     {
-     "id": "S0201",
+     "id": "3.1",
      "tipo": "rejilla",
      "texto": "La compañía cuenta con póliza de vida para sus empleados? Qué porcentaje de la prima cubre la empresa?",
      "filas": [
@@ -404,18 +645,27 @@
       {
        "id": "valor",
        "etiqueta": "Respuesta",
-       "tipo": "texto"
+       "tipo": "opcion",
+       "opciones": [
+        "100%",
+        "75%",
+        "50%",
+        "No tiene",
+        "Otro"
+       ]
       }
-     ]
+     ],
+     "ref": "S0201"
     },
     {
-     "id": "S0201c",
+     "id": "3.1a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0201"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "3.1",
+     "ref": "S0201c"
     },
     {
-     "id": "S0202",
+     "id": "3.2",
      "tipo": "rejilla",
      "texto": "Especifique la cobertura en número de salarios según el rol:",
      "filas": [
@@ -436,91 +686,221 @@
       }
      ],
      "depende_de": {
-      "id": "S0201"
-     }
+      "id": "3.1"
+     },
+     "ref": "S0202"
     },
     {
-     "id": "S0202c",
-     "tipo": "abierta",
-     "texto": "Se paga en monto fijo?",
-     "complemento_de": "S0202",
+     "id": "3.3",
+     "tipo": "unica",
+     "texto": "¿La póliza de vida se paga en monto fijo?",
      "mostrar_si": {
-      "id": "S0201",
+      "id": "3.1",
       "aplica": true
-     }
+     },
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "subpregunta_de": "3.2",
+     "ref": "S0202c"
     },
     {
-     "id": "S0203",
+     "id": "3.3a",
      "tipo": "abierta",
-     "texto": "Si respondió en monto fijo, cuál es el tope máximo USD por tipo de rol?",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "3.3",
+     "ref": "S0202c_amp"
+    },
+    {
+     "id": "3.4",
+     "tipo": "abierta",
+     "texto": "Si se paga en monto fijo, ¿cuál es el tope máximo por tipo de rol? Indique monto y moneda.",
      "mostrar_si": {
-      "id": "S0201",
+      "id": "3.3",
+      "requiere": "Sí"
+     },
+     "ref": "S0203"
+    },
+    {
+     "id": "3.5",
+     "tipo": "unica",
+     "texto": "¿Hay periodo de espera para ser elegible al seguro de vida?",
+     "opciones": [
+      "No",
+      "3 meses",
+      "6 meses",
+      "Otro"
+     ],
+     "mostrar_si": {
+      "id": "3.1",
       "aplica": true
-     }
+     },
+     "ref": "nueva"
     },
     {
-     "id": "S0204",
+     "id": "3.5a",
      "tipo": "abierta",
-     "texto": "La empresa cuenta con Clínica?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "3.5",
+     "ref": "nueva"
     },
     {
-     "id": "S0204c",
+     "id": "3.6",
+     "tipo": "unica",
+     "texto": "¿Cómo se paga en caso de muerte accidental?",
+     "opciones": [
+      "Igual",
+      "Doble",
+      "Otro"
+     ],
+     "mostrar_si": {
+      "id": "3.1",
+      "aplica": true
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "3.6a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0204"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "3.6",
+     "ref": "nueva"
     },
     {
-     "id": "S0205",
+     "id": "3.7",
+     "tipo": "unica",
+     "texto": "La empresa cuenta con Clínica?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0204"
+    },
+    {
+     "id": "3.7a",
      "tipo": "abierta",
-     "texto": "Cuentan dentro del consultorio con servicios adicionales como terapia física, piscología, nutrición u otra especialidad?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "3.7",
+     "ref": "S0204c"
     },
     {
-     "id": "S0205c",
+     "id": "3.8",
+     "tipo": "unica",
+     "texto": "Cuentan dentro del consultorio con servicios adicionales como terapia física, piscología, nutrición u otra especialidad?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "mostrar_si": {
+      "id": "3.7",
+      "requiere": "Sí"
+     },
+     "ref": "S0205"
+    },
+    {
+     "id": "3.8a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0205"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "3.8",
+     "ref": "S0205c"
     },
     {
-     "id": "S0206",
+     "id": "3.9",
+     "tipo": "multiple",
+     "texto": "¿Qué turnos cubre la clínica y con qué personal?",
+     "opciones": [
+      "Médico",
+      "Enfermería",
+      "Turno A",
+      "Turno B",
+      "Turno C",
+      "Otro"
+     ],
+     "mostrar_si": {
+      "id": "3.7",
+      "requiere": "Sí"
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "3.10",
+     "tipo": "unica",
+     "texto": "Realizan ferias de salud?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0206"
+    },
+    {
+     "id": "3.10a",
      "tipo": "abierta",
-     "texto": "Realizan ferias de salud?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "3.10",
+     "ref": "S0206_amp"
     },
     {
-     "id": "S0206c",
+     "id": "3.11",
      "tipo": "abierta",
      "texto": "Con qué frecuencia?",
-     "complemento_de": "S0206"
+     "subpregunta_de": "3.10",
+     "mostrar_si": {
+      "id": "3.10",
+      "requiere": "Sí"
+     },
+     "ref": "S0206c"
     }
-   ]
+   ],
+   "ref": "S02"
   },
   {
-   "id": "S03",
+   "id": "4",
    "titulo": "Asistencia y soporte",
    "preguntas": [
     {
-     "id": "S0301",
+     "id": "4.1",
      "tipo": "abierta",
-     "texto": "Durante los primeros 3 días de incapacidad, qué porcentaje paga la empresa?"
+     "texto": "Durante los primeros 3 días de incapacidad, qué porcentaje paga la empresa?",
+     "ref": "S0301"
     },
     {
-     "id": "S0301c",
+     "id": "4.1a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0301"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "4.1",
+     "ref": "S0301c"
     },
     {
-     "id": "S0302",
-     "tipo": "abierta",
-     "texto": "Se paga algún adicional a partir del 4to día? Qué porcentaje adicional se paga?"
+     "id": "4.2",
+     "tipo": "unica",
+     "texto": "Se paga algún adicional a partir del 4to día? Qué porcentaje adicional se paga?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0302"
     },
     {
-     "id": "S0302c",
+     "id": "4.2a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "4.2",
+     "ref": "S0302_amp"
+    },
+    {
+     "id": "4.3",
      "tipo": "abierta",
      "texto": "Cuál es el tope máximo de días / meses?",
-     "complemento_de": "S0302"
+     "subpregunta_de": "4.2",
+     "mostrar_si": {
+      "id": "4.2",
+      "requiere": "Sí"
+     },
+     "ref": "S0302c"
     },
     {
-     "id": "S0303",
+     "id": "4.4",
      "tipo": "rejilla",
      "texto": "Se tiene programa de asistencia al empleado? indique qué beneficios aplican? cantidad de citas / sesiones por tema por empleado",
      "filas": [
@@ -543,44 +923,63 @@
         "Otro"
        ]
       }
-     ]
+     ],
+     "ref": "S0303"
     },
     {
-     "id": "S0303c",
+     "id": "4.4a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0303"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "4.4",
+     "ref": "S0303c"
     },
     {
-     "id": "S0304",
-     "tipo": "abierta",
-     "texto": "La empresa cuenta con una fundación que respalde sus programas de ayuda?"
+     "id": "4.5",
+     "tipo": "unica",
+     "texto": "La empresa cuenta con una fundación que respalde sus programas de ayuda?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0304"
     },
     {
-     "id": "S0304c",
+     "id": "4.5a",
      "tipo": "abierta",
-     "texto": "Favor amplíe su respuesta",
-     "complemento_de": "S0304"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "4.5",
+     "mostrar_si": {
+      "id": "4.5",
+      "requiere": "Sí"
+     },
+     "ref": "S0304c"
     },
     {
-     "id": "S0305",
-     "tipo": "abierta",
-     "texto": "Se ofrece algún beneficio adicional a los expuestos? por ejemplo: políticas de ayuda económica para empleados? es discrecional?"
+     "id": "4.6",
+     "tipo": "unica",
+     "texto": "Se ofrece algún beneficio adicional a los expuestos? por ejemplo: políticas de ayuda económica para empleados? es discrecional?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0305"
     },
     {
-     "id": "S0305c",
+     "id": "4.6a",
      "tipo": "abierta",
-     "texto": "Favor amplíe su respuesta",
-     "complemento_de": "S0305"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "4.6",
+     "ref": "S0305c"
     }
-   ]
+   ],
+   "ref": "S03"
   },
   {
-   "id": "S04",
-   "titulo": "Económicos: salario, bonos, incentivos y ahorro",
+   "id": "5",
+   "titulo": "Económicos",
    "preguntas": [
     {
-     "id": "S0401",
+     "id": "5.1",
      "tipo": "rejilla",
      "texto": "Especifique en qué moneda se ofrece el salario",
      "filas": [
@@ -604,32 +1003,52 @@
         "Other"
        ]
       }
-     ]
+     ],
+     "ref": "S0401"
     },
     {
-     "id": "S0402",
+     "id": "5.2",
+     "tipo": "unica",
+     "texto": "Piensan realizar una migración de moneda?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0402"
+    },
+    {
+     "id": "5.2a",
      "tipo": "abierta",
-     "texto": "Piensan realizar una migración de moneda?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.2",
+     "ref": "S0402_amp"
     },
     {
-     "id": "S0402c",
+     "id": "5.3",
      "tipo": "abierta",
      "texto": "Por favor especifique",
-     "complemento_de": "S0402"
+     "subpregunta_de": "5.2",
+     "mostrar_si": {
+      "id": "5.2",
+      "requiere": "Sí"
+     },
+     "ref": "S0402c"
     },
     {
-     "id": "S0403",
+     "id": "5.4",
      "tipo": "abierta",
-     "texto": "Con que frecuencia se da el aumento salarial general?"
+     "texto": "Con que frecuencia se da el aumento salarial general?",
+     "ref": "S0403"
     },
     {
-     "id": "S0403c",
+     "id": "5.5",
      "tipo": "abierta",
      "texto": "Por favor especifique en qué meses",
-     "complemento_de": "S0403"
+     "subpregunta_de": "5.4",
+     "ref": "S0403c"
     },
     {
-     "id": "S0404",
+     "id": "5.6",
      "tipo": "rejilla",
      "texto": "Cuál es el porcentaje promedio del INCREMENTO SALARIAL GENERAL?",
      "filas": [
@@ -648,20 +1067,23 @@
        "etiqueta": "Porcentaje de incremento anual promedio",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0404"
     },
     {
-     "id": "S0405",
+     "id": "5.7",
      "tipo": "abierta",
-     "texto": "Realiza la empresa contrataciones de Niveles 2 y 3 de Operarios? Cuál es la política?"
+     "texto": "Realiza la empresa contrataciones de Niveles 2 y 3 de Operarios? Cuál es la política?",
+     "ref": "S0405"
     },
     {
-     "id": "S0406",
+     "id": "5.8",
      "tipo": "abierta",
-     "texto": "Con que frecuencia se ajusta el salario de entrada de la población de operarios. En qué mes?"
+     "texto": "Con que frecuencia se ajusta el salario de entrada de la población de operarios. En qué mes?",
+     "ref": "S0406"
     },
     {
-     "id": "S0407",
+     "id": "5.9",
      "tipo": "rejilla",
      "texto": "Cuál es el porcentaje promedio al otorgar una PROMOCIÓN INTERNA? se aplican en tractos durante un período de tiempo? o se a o ajustan al 100%?",
      "filas": [
@@ -680,16 +1102,18 @@
        "etiqueta": "Porcentaje de incremento promoción interna promedio",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0407"
     },
     {
-     "id": "S0407c",
+     "id": "5.9a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0407"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.9",
+     "ref": "S0407c"
     },
     {
-     "id": "S0408",
+     "id": "5.10",
      "tipo": "rejilla",
      "texto": "Que referencia (en percentil) usan al momento de comparar salarios?",
      "filas": [
@@ -708,15 +1132,28 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0408"
     },
     {
-     "id": "S0409",
+     "id": "5.11",
+     "tipo": "unica",
+     "texto": "La empresa cuenta con un programa o política para cubrir puestos de forma temporal? Se otorga una remuneración a estas asignaciones temporales  (% salario base) (monto fijo)",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0409"
+    },
+    {
+     "id": "5.11a",
      "tipo": "abierta",
-     "texto": "La empresa cuenta con un programa o política para cubrir puestos de forma temporal? Se otorga una remuneración a estas asignaciones temporales  (% salario base) (monto fijo)"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.11",
+     "ref": "S0409_amp"
     },
     {
-     "id": "S0410",
+     "id": "5.12",
      "tipo": "rejilla",
      "texto": "Especifique los tipos de bonos por rol:",
      "filas": [
@@ -743,82 +1180,115 @@
         "Bono diferencial por turno (B, C)"
        ]
       }
-     ]
+     ],
+     "ref": "S0410"
     },
     {
-     "id": "S0410c",
+     "id": "5.12a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0410"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.12",
+     "ref": "S0410c"
     },
     {
-     "id": "S0411",
+     "id": "5.13",
      "tipo": "abierta",
      "texto": "Cómo se calcula el pago del On-Call?  como un porcentaje del salario mensual total? sobre el tiempo que trabajó on call? otro?",
      "mostrar_si": {
-      "id": "S0410",
+      "id": "5.12",
       "requiere": "On-call"
-     }
+     },
+     "ref": "S0411"
     },
     {
-     "id": "S0412",
+     "id": "5.14",
      "tipo": "abierta",
      "texto": "Referral bonus: cómo aplica y qué montos ofrecen por tipo de posición?",
      "mostrar_si": {
-      "id": "S0410",
+      "id": "5.12",
       "requiere": "Referral"
-     }
+     },
+     "ref": "S0412"
     },
     {
-     "id": "S0413",
+     "id": "5.15",
+     "tipo": "unica",
+     "texto": "Referidos: ¿en qué momento se paga el bono?",
+     "opciones": [
+      "Al 3.er mes",
+      "Al 6.º mes",
+      "Dividido",
+      "Otro"
+     ],
+     "mostrar_si": {
+      "id": "5.12",
+      "requiere": "Referral"
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "5.15a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.15",
+     "ref": "nueva"
+    },
+    {
+     "id": "5.16",
      "tipo": "abierta",
      "texto": "Signing Bonus: qué porcentaje del salario aplica?",
      "mostrar_si": {
-      "id": "S0410",
+      "id": "5.12",
       "requiere": "Sign-in"
-     }
+     },
+     "ref": "S0413"
     },
     {
-     "id": "S0413c",
+     "id": "5.16a",
      "tipo": "abierta",
-     "texto": "Por favor comente",
-     "complemento_de": "S0413"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.16",
+     "ref": "S0413c"
     },
     {
-     "id": "S0414",
+     "id": "5.17",
      "tipo": "abierta",
      "texto": "Retention bonus: qué porcentaje del salario aplica?",
      "mostrar_si": {
-      "id": "S0410",
+      "id": "5.12",
       "requiere": "Retention"
-     }
+     },
+     "ref": "S0414"
     },
     {
-     "id": "S0414c",
+     "id": "5.17a",
      "tipo": "abierta",
-     "texto": "Por favor comente",
-     "complemento_de": "S0414"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.17",
+     "ref": "S0414c"
     },
     {
-     "id": "S0415",
+     "id": "5.18",
      "tipo": "abierta",
      "texto": "Cómo aplica la bonificación por recargo de funciones? es un monto fijo? un porcentaje del salario?",
      "mostrar_si": {
-      "id": "S0410",
+      "id": "5.12",
       "requiere": "recargo"
-     }
+     },
+     "ref": "S0415"
     },
     {
-     "id": "S0416",
+     "id": "5.19",
      "tipo": "abierta",
      "texto": "Bono diferencial por turno (B, C): Cómo se paga? De cuánto es el monto?",
      "mostrar_si": {
-      "id": "S0410",
+      "id": "5.12",
       "requiere": "turno"
-     }
+     },
+     "ref": "S0416"
     },
     {
-     "id": "S0417",
+     "id": "5.20",
      "tipo": "rejilla",
      "texto": "Favor comentar en caso que la empresa cuente con otros tipos de bonificaciones no relacionados a performance.",
      "filas": [
@@ -847,16 +1317,18 @@
        "etiqueta": "Otro",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0417"
     },
     {
-     "id": "S0417s",
+     "id": "5.21",
      "tipo": "abierta",
      "texto": "Cuál es el monto?",
-     "subpregunta_de": "S0417"
+     "subpregunta_de": "5.20",
+     "ref": "S0417s"
     },
     {
-     "id": "S0418",
+     "id": "5.22",
      "tipo": "rejilla",
      "texto": "Con qué periocididad se ofrece un bono por desempeño o comisiones (STI: Short term incentive) según el rol",
      "filas": [
@@ -882,16 +1354,18 @@
         "Anual"
        ]
       }
-     ]
+     ],
+     "ref": "S0418"
     },
     {
-     "id": "S0418c",
+     "id": "5.22a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0418"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.22",
+     "ref": "S0418c"
     },
     {
-     "id": "S0419",
+     "id": "5.23",
      "tipo": "rejilla",
      "texto": "A cuánto equivale como % de la remuneración (anual) el bono por desempeño en caso de llegar a las metas estipuladas?",
      "filas": [
@@ -932,26 +1406,52 @@
       }
      ],
      "depende_de": {
-      "id": "S0418"
-     }
+      "id": "5.22"
+     },
+     "ref": "S0419"
     },
     {
-     "id": "S0419s",
-     "tipo": "abierta",
-     "texto": "se calcula sobre 12 o 13 salarios?",
-     "subpregunta_de": "S0419",
+     "id": "5.24",
+     "tipo": "unica",
+     "texto": "¿El bono por desempeño se calcula sobre 12 o 13 salarios?",
+     "subpregunta_de": "5.23",
      "mostrar_si": {
-      "id": "S0418",
+      "id": "5.22",
       "aplica": true
-     }
+     },
+     "opciones": [
+      "12 salarios",
+      "13 salarios",
+      "Otro"
+     ],
+     "ref": "S0419s"
     },
     {
-     "id": "S0420",
+     "id": "5.24a",
      "tipo": "abierta",
-     "texto": "Tiene alguna compensación variable para Operarios y Técnicos? Cómo funciona la política? Se basa en desempeño, resultados de negocio? Cuál es la frecuencia y el % de pago?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.24",
+     "ref": "S0419s_amp"
     },
     {
-     "id": "S0421",
+     "id": "5.25",
+     "tipo": "unica",
+     "texto": "Tiene alguna compensación variable para Operarios y Técnicos? Cómo funciona la política? Se basa en desempeño, resultados de negocio? Cuál es la frecuencia y el % de pago?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0420"
+    },
+    {
+     "id": "5.25a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.25",
+     "ref": "S0420_amp"
+    },
+    {
+     "id": "5.26",
      "tipo": "rejilla",
      "texto": "LTI's: Cuáles son los incentivos que tiene la empresa? Por favor amplíe su respuesta. Cuál es el porcentaje  o monto máximo y cómo funciona el mecanismo? Ej. se compran acciones \"X\" veces al año con el monto que los empleados ahorran cada \"X\" meses. Hay algún descuento sobre el valor de mercado?",
      "filas": [
@@ -977,55 +1477,65 @@
         "Otros"
        ]
       }
-     ]
+     ],
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "LTI"
+     },
+     "ref": "S0421"
     },
     {
-     "id": "S0422",
+     "id": "5.27",
      "tipo": "abierta",
      "texto": "Si marcó ESOP, cómo funciona? con un porcentaje o monto fijo? en cuánto tiempo maduran las acciones?",
      "mostrar_si": {
-      "id": "S0421",
+      "id": "5.26",
       "requiere": "ESOP"
-     }
+     },
+     "ref": "S0422"
     },
     {
-     "id": "S0423",
+     "id": "5.28",
      "tipo": "abierta",
      "texto": "Si marcó ESPP,  Cada cuánto se pueden comprar acciones? Cuál es el monto o % máximo permitido? Hay algún descuento sobre el valor de mercado?",
      "mostrar_si": {
-      "id": "S0421",
+      "id": "5.26",
       "requiere": "ESPP"
-     }
+     },
+     "ref": "S0423"
     },
     {
-     "id": "S0424",
+     "id": "5.29",
      "tipo": "abierta",
      "texto": "Si marcó plan de retiro, comente con qué operadora de pensiones se gestiona. Qué porcentaje se gestiona?",
      "mostrar_si": {
-      "id": "S0421",
+      "id": "5.26",
       "requiere": "Plan de retiro"
-     }
+     },
+     "ref": "S0424"
     },
     {
-     "id": "S0425",
+     "id": "5.30",
      "tipo": "abierta",
      "texto": "Con qué institución gestionan el plan de pensión complementario?",
      "mostrar_si": {
-      "id": "S0421",
+      "id": "5.26",
       "requiere": "pensión"
-     }
+     },
+     "ref": "S0425"
     },
     {
-     "id": "S0426",
+     "id": "5.31",
      "tipo": "abierta",
      "texto": "Si marcó otros, favor ampliar su respuesta:",
      "mostrar_si": {
-      "id": "S0421",
+      "id": "5.26",
       "requiere": "Otros"
-     }
+     },
+     "ref": "S0426"
     },
     {
-     "id": "S0427",
+     "id": "5.32",
      "tipo": "rejilla",
      "texto": "Cuánto es la contribución que realiza: El colaborador y empleador",
      "filas": [
@@ -1038,15 +1548,25 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "Asociación"
+     },
+     "ref": "S0427"
     },
     {
-     "id": "S0428",
+     "id": "5.33",
      "tipo": "abierta",
-     "texto": "Desde cuándo se puede formar parte de la asociación?"
+     "texto": "Desde cuándo se puede formar parte de la asociación?",
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "Asociación"
+     },
+     "ref": "S0428"
     },
     {
-     "id": "S0429",
+     "id": "5.34",
      "tipo": "multiple",
      "texto": "Comente qué otro tipo de servicios ofrece la asociación:",
      "opciones": [
@@ -1057,22 +1577,29 @@
       "Dentista",
       "Servicio in-house",
       "Otros"
-     ]
+     ],
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "Asociación"
+     },
+     "ref": "S0429"
     },
     {
-     "id": "S0429c",
+     "id": "5.34a",
      "tipo": "abierta",
-     "texto": "Por favor comente",
-     "complemento_de": "S0429"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "5.34",
+     "ref": "S0429c"
     }
-   ]
+   ],
+   "ref": "S04"
   },
   {
-   "id": "S05",
-   "titulo": "Económicos: movilidad y alimentación",
+   "id": "6",
+   "titulo": "Movilidad y alimentación",
    "preguntas": [
     {
-     "id": "S0501",
+     "id": "6.1",
      "tipo": "rejilla",
      "texto": "Company Car & Car Allowance & Car Plan: Especifique que beneficio aplica por tipo de rol:",
      "filas": [
@@ -1099,22 +1626,48 @@
         "Combustible - litros/mes"
        ]
       }
-     ]
-    },
-    {
-     "id": "S0501s",
-     "tipo": "abierta",
-     "texto": "El combustible es reembolso o subsidio? para todas las posiciones? usan tarjeta de combustible?",
-     "subpregunta_de": "S0501",
+     ],
      "mostrar_si": {
-      "id": "S0501",
-      "requiere": "Combustible"
-     }
+      "id": "1.6",
+      "requiere": "Vehículo"
+     },
+     "ref": "S0501"
     },
     {
-     "id": "S0502",
+     "id": "6.2",
+     "tipo": "unica",
+     "texto": "Combustible: ¿cómo se otorga?",
+     "subpregunta_de": "6.1",
+     "mostrar_si": {
+      "id": "6.1",
+      "requiere": "Combustible"
+     },
+     "opciones": [
+      "Reembolso",
+      "Monto fijo",
+      "Tarjeta de combustible",
+      "Otro"
+     ],
+     "ref": "S0501s"
+    },
+    {
+     "id": "6.2a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "6.2",
+     "ref": "S0501s_amp"
+    },
+    {
+     "id": "6.3",
+     "tipo": "abierta",
+     "texto": "¿Cuánto es el combustible al mes por rol? Indique monto y moneda.",
+     "subpregunta_de": "6.2",
+     "ref": "nueva"
+    },
+    {
+     "id": "6.4",
      "tipo": "rejilla",
-     "texto": "En caso que aplique Company Car, indicar el valor del vehículo (USD) por tipo de rol:",
+     "texto": "En caso que aplique Company Car, indique el valor del vehículo por tipo de rol (monto y moneda):",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -1133,12 +1686,13 @@
       }
      ],
      "depende_de": {
-      "id": "S0501",
+      "id": "6.1",
       "requiere": "Company Car"
-     }
+     },
+     "ref": "S0502"
     },
     {
-     "id": "S0503",
+     "id": "6.5",
      "tipo": "rejilla",
      "texto": "En caso que aplique Company Car, indicar el período de recambio (en años):",
      "filas": [
@@ -1159,29 +1713,32 @@
       }
      ],
      "depende_de": {
-      "id": "S0501",
+      "id": "6.1",
       "requiere": "Company Car"
-     }
+     },
+     "ref": "S0503"
     },
     {
-     "id": "S0504",
+     "id": "6.6",
      "tipo": "abierta",
      "texto": "En caso que aplique Company Car, existe una opción de compra? En qué período y con qué opciones de financiamiento? Cuál es el descuento que otorgan? y cuál es la base del precio?",
      "mostrar_si": {
-      "id": "S0501",
+      "id": "6.1",
       "requiere": "Company Car"
-     }
+     },
+     "ref": "S0504"
     },
     {
-     "id": "S0504c",
+     "id": "6.6a",
      "tipo": "abierta",
-     "texto": "Por favor comente",
-     "complemento_de": "S0504"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "6.6",
+     "ref": "S0504c"
     },
     {
-     "id": "S0505",
+     "id": "6.7",
      "tipo": "rejilla",
-     "texto": "En caso que aplique Car Allowance, indicar el monto anual cubre la compañía en USD:",
+     "texto": "En caso que aplique Car Allowance, ¿cuál es el monto anual que cubre la compañía? Indique monto y moneda.",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -1195,23 +1752,27 @@
      "columnas": [
       {
        "id": "valor",
-       "etiqueta": "Respuesta",
+       "etiqueta": "Monto anual",
+       "tipo": "texto"
+      },
+      {
+       "id": "moneda",
+       "etiqueta": "Moneda",
        "tipo": "opcion",
        "opciones": [
-        "20-40k",
-        "10-20k",
-        "5-10k",
-        "Otro"
+        "USD",
+        "CRC"
        ]
       }
      ],
      "depende_de": {
-      "id": "S0501",
+      "id": "6.1",
       "requiere": "Car Allowance"
-     }
+     },
+     "ref": "S0505"
     },
     {
-     "id": "S0506",
+     "id": "6.8",
      "tipo": "rejilla",
      "texto": "En caso que aplique Car Allowance, ¿Qué elementos son cubiertos dentro del monto pagado? por tipo de rol:",
      "filas": [
@@ -1239,14 +1800,15 @@
       }
      ],
      "depende_de": {
-      "id": "S0501",
+      "id": "6.1",
       "requiere": "Car Allowance"
-     }
+     },
+     "ref": "S0506"
     },
     {
-     "id": "S0507",
+     "id": "6.9",
      "tipo": "rejilla",
-     "texto": "En caso que aplique Car Plan, indicar el valor del vehículo (USD) por tipo de rol:",
+     "texto": "En caso que aplique Car Plan, indique el valor del vehículo por tipo de rol (monto y moneda):",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -1265,27 +1827,30 @@
       }
      ],
      "depende_de": {
-      "id": "S0501",
+      "id": "6.1",
       "requiere": "Car Plan"
-     }
+     },
+     "ref": "S0507"
     },
     {
-     "id": "S0508",
+     "id": "6.10",
      "tipo": "abierta",
      "texto": "Qué porcentaje paga el empleado del préstamo que se le da?",
      "mostrar_si": {
-      "id": "S0501",
+      "id": "6.1",
       "requiere": "Car Plan"
-     }
+     },
+     "ref": "S0508"
     },
     {
-     "id": "S0508c",
+     "id": "6.11",
      "tipo": "abierta",
      "texto": "Favor comente",
-     "complemento_de": "S0508"
+     "subpregunta_de": "6.10",
+     "ref": "S0508c"
     },
     {
-     "id": "S0509",
+     "id": "6.12",
      "tipo": "rejilla",
      "texto": "En caso que aplique Car Plan, ¿Qué elementos son cubiertos dentro del monto pagado por Car Plan? por tipo de rol:",
      "filas": [
@@ -1306,47 +1871,117 @@
       }
      ],
      "depende_de": {
-      "id": "S0501",
+      "id": "6.1",
       "requiere": "Car Plan"
-     }
+     },
+     "ref": "S0509"
     },
     {
-     "id": "S0510",
+     "id": "6.13",
      "tipo": "abierta",
      "texto": "Si el vehículo está a nombre de la empresa, cómo se maneja la desvinculación?",
      "mostrar_si": {
-      "id": "S0501",
-      "requiere": "Company Car"
-     }
+      "id": "6.1",
+      "requiere": [
+       "Company Car",
+       "Car Plan"
+      ]
+     },
+     "ref": "S0510"
     },
     {
-     "id": "S0511",
+     "id": "6.14",
+     "tipo": "unica",
+     "texto": "Ofrecen servicio de transporte de autobus a los asociados? Cuál es el monto que cubre empleador y el colaborador?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0511"
+    },
+    {
+     "id": "6.14a",
      "tipo": "abierta",
-     "texto": "Ofrecen servicio de transporte de autobus a los asociados? Cuál es el monto que cubre empleador y el colaborador?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "6.14",
+     "ref": "S0511_amp"
     },
     {
-     "id": "S0512",
+     "id": "6.15",
      "tipo": "multiple",
      "texto": "Cuál es la modalidad del servicio de transporte:",
      "opciones": [
       "Cabeceras de provincia",
       "Paradas estrategicas",
       "Puerta a puerta"
-     ]
+     ],
+     "mostrar_si": {
+      "id": "6.14",
+      "requiere": "Sí"
+     },
+     "ref": "S0512"
     },
     {
-     "id": "S0512c",
+     "id": "6.16",
      "tipo": "abierta",
      "texto": "Especifique si es ida y vuelta",
-     "complemento_de": "S0512"
+     "subpregunta_de": "6.15",
+     "mostrar_si": {
+      "id": "6.14",
+      "requiere": "Sí"
+     },
+     "ref": "S0512c"
     },
     {
-     "id": "S0513",
+     "id": "6.17",
+     "tipo": "numero",
+     "texto": "¿Qué porcentaje del transporte subsidia la empresa?",
+     "mostrar_si": {
+      "id": "6.14",
+      "requiere": "Sí"
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "6.18",
+     "tipo": "unica",
+     "texto": "¿El transporte cubre todos los turnos?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "mostrar_si": {
+      "id": "6.14",
+      "requiere": "Sí"
+     },
+     "ref": "nueva"
+    },
+    {
+     "id": "6.18a",
      "tipo": "abierta",
-     "texto": "Ofrecen servicio de cafetería a sus empleados? otro"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "6.18",
+     "ref": "nueva"
     },
     {
-     "id": "S0514",
+     "id": "6.19",
+     "tipo": "unica",
+     "texto": "Ofrecen servicio de cafetería a sus empleados? otro",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0513"
+    },
+    {
+     "id": "6.19a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "6.19",
+     "ref": "S0513_amp"
+    },
+    {
+     "id": "6.20",
      "tipo": "rejilla",
      "texto": "Cuál el porcentaje que aplica para cada tiempo de alimentación? Indique el costo del empleado y empleador",
      "filas": [
@@ -1369,27 +2004,39 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "mostrar_si": {
+      "id": "6.19",
+      "requiere": "Sí"
+     },
+     "ref": "S0514"
     },
     {
-     "id": "S0514c",
+     "id": "6.20a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0514"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "6.20",
+     "ref": "S0514c"
     },
     {
-     "id": "S0515",
+     "id": "6.21",
      "tipo": "abierta",
-     "texto": "En caso que no cuenten con cafetería, disponen de vales de alimentación o subsidio? para quiénes aplica? cuál es el monto mensual y para qué tiempos aplica?"
+     "texto": "En caso que no cuenten con cafetería, disponen de vales de alimentación o subsidio? para quiénes aplica? cuál es el monto mensual y para qué tiempos aplica?",
+     "mostrar_si": {
+      "id": "6.19",
+      "requiere": "No"
+     },
+     "ref": "S0515"
     }
-   ]
+   ],
+   "ref": "S05"
   },
   {
-   "id": "S06",
-   "titulo": "Balance personal: tiempo libre, teletrabajo y licencias",
+   "id": "7",
+   "titulo": "Balance personal",
    "preguntas": [
     {
-     "id": "S0601",
+     "id": "7.1",
      "tipo": "rejilla",
      "texto": "Detalle el número de días de vacaciones para el personal e Incluya los días adicionales que podrían tener por antiguedad:",
      "filas": [
@@ -1508,10 +2155,11 @@
        "etiqueta": "Año 21",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0601"
     },
     {
-     "id": "S0602",
+     "id": "7.2",
      "tipo": "rejilla",
      "texto": "Se otorgan días a final de año como días libres remunerados? Ej. 24, 31 diciembre?",
      "filas": [
@@ -1530,21 +2178,24 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0602"
     },
     {
-     "id": "S0602s",
+     "id": "7.3",
      "tipo": "abierta",
      "texto": "Cuántos días?",
-     "subpregunta_de": "S0602"
+     "subpregunta_de": "7.2",
+     "ref": "S0602s"
     },
     {
-     "id": "S0603",
+     "id": "7.4",
      "tipo": "abierta",
-     "texto": "Cómo se manejan los períodos de Shut down, se otorgan vacaciones? Se da Permiso con goce o sin goce si el empleado no tiene vacaciones?"
+     "texto": "Cómo se manejan los períodos de Shut down, se otorgan vacaciones? Se da Permiso con goce o sin goce si el empleado no tiene vacaciones?",
+     "ref": "S0603"
     },
     {
-     "id": "S0604",
+     "id": "7.5",
      "tipo": "rejilla",
      "texto": "Existen días personales pagados que el colaborador pueda disfrutar para lo que quiera (sin tener que justificarlos)? Para qué roles? Cuántos por año? Cuáles son los guidelines?",
      "filas": [
@@ -1563,21 +2214,24 @@
        "etiqueta": "Indique el número de días por año",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0604"
     },
     {
-     "id": "S0604c",
+     "id": "7.5a",
      "tipo": "abierta",
      "texto": "Por favor, amplíe su respuesta",
-     "complemento_de": "S0604"
+     "complemento_de": "7.5",
+     "ref": "S0604c"
     },
     {
-     "id": "S0605",
+     "id": "7.6",
      "tipo": "abierta",
-     "texto": "Detalle cómo funciona la política de PTOS. Cuántos días por trimestre o semestre? se pierden si no se utilizan? se pueden fraccionar o pueden pegar con las vacaciones?"
+     "texto": "Detalle cómo funciona la política de PTOS. Cuántos días por trimestre o semestre? se pierden si no se utilizan? se pueden fraccionar o pueden pegar con las vacaciones?",
+     "ref": "S0605"
     },
     {
-     "id": "S0606",
+     "id": "7.7",
      "tipo": "rejilla",
      "texto": "Se tiene algún beneficio de día libre por cumpleaños? Para quienes aplican? Cómo se goza? El mismo día? el mismo mes o trimestre?",
      "filas": [
@@ -1596,16 +2250,18 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0606"
     },
     {
-     "id": "S0606s",
+     "id": "7.8",
      "tipo": "abierta",
      "texto": "Qué pasa si cae en fin de semana o feriado?",
-     "subpregunta_de": "S0606"
+     "subpregunta_de": "7.7",
+     "ref": "S0606s"
     },
     {
-     "id": "S0607",
+     "id": "7.9",
      "tipo": "rejilla",
      "texto": "Aplica horas libres pagada por emergencia o permiso con goce a un empleado?",
      "filas": [
@@ -1624,16 +2280,18 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0607"
     },
     {
-     "id": "S0607s",
+     "id": "7.10",
      "tipo": "abierta",
      "texto": "Cómo aplica?",
-     "subpregunta_de": "S0607"
+     "subpregunta_de": "7.9",
+     "ref": "S0607s"
     },
     {
-     "id": "S0608",
+     "id": "7.11",
      "tipo": "rejilla",
      "texto": "Se ofrecen licencias o permisos sin goce? Por cuánto tiempo máximo? Qué motivos aplican? Existen diferencias por jerarquía? Ej. Si hay alguna actividad del chiquito, se da el día, o una ausencia 6 meses por maestría?",
      "filas": [
@@ -1652,71 +2310,113 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0608"
     },
     {
-     "id": "S0608c",
+     "id": "7.11a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0608"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.11",
+     "ref": "S0608c"
     },
     {
-     "id": "S0609",
+     "id": "7.12",
+     "tipo": "unica",
+     "texto": "La empresa flexibiliza y/o mueve los feriados para garantizar su goce a conveniencia del empleado? Se garantizan días feriados que caen en fines de semana? Ej. Feriado del miércoles se mueve al viernes? O se pasa del domingo al lunes?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0609"
+    },
+    {
+     "id": "7.12a",
      "tipo": "abierta",
-     "texto": "La empresa flexibiliza y/o mueve los feriados para garantizar su goce a conveniencia del empleado? Se garantizan días feriados que caen en fines de semana? Ej. Feriado del miércoles se mueve al viernes? O se pasa del domingo al lunes?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.12",
+     "ref": "S0609c"
     },
     {
-     "id": "S0609c",
+     "id": "7.13",
+     "tipo": "unica",
+     "texto": "La empresa ofrece el servicio de Gym o wellness center?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0610"
+    },
+    {
+     "id": "7.13a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0609"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.13",
+     "ref": "S0610c"
     },
     {
-     "id": "S0610",
-     "tipo": "abierta",
-     "texto": "La empresa ofrece el servicio de Gym o wellness center?"
-    },
-    {
-     "id": "S0610c",
-     "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0610"
-    },
-    {
-     "id": "S0611",
+     "id": "7.14",
      "tipo": "multiple",
      "texto": "Bajo qué modalidad se ofrece?",
      "opciones": [
       "Gimnasio en el site",
       "Gimnasio dentro de la zona franca",
       "Pago de gimnasio (Reembolso o subsidio)"
-     ]
+     ],
+     "mostrar_si": {
+      "id": "7.13",
+      "requiere": "Sí"
+     },
+     "ref": "S0611"
     },
     {
-     "id": "S0611c",
+     "id": "7.14a",
      "tipo": "abierta",
      "texto": "Otros (favor especificar)",
-     "complemento_de": "S0611"
+     "complemento_de": "7.14",
+     "ref": "S0611c"
     },
     {
-     "id": "S0611c2",
-     "tipo": "abierta",
+     "id": "7.15",
+     "tipo": "unica",
      "texto": "Existen zonas deportivas? favor comente",
-     "complemento_de": "S0611"
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "subpregunta_de": "7.14",
+     "mostrar_si": {
+      "id": "7.13",
+      "requiere": "Sí"
+     },
+     "ref": "S0611c2"
     },
     {
-     "id": "S0612",
+     "id": "7.15a",
      "tipo": "abierta",
-     "texto": "Actualmente la empresa goza de una política formal de teletrabajo?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.15",
+     "ref": "S0611c2_amp"
     },
     {
-     "id": "S0612c",
+     "id": "7.16",
+     "tipo": "unica",
+     "texto": "Actualmente la empresa goza de una política formal de teletrabajo?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0612"
+    },
+    {
+     "id": "7.16a",
      "tipo": "abierta",
-     "texto": "Favor ampliar la respuesta",
-     "complemento_de": "S0612"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.16",
+     "ref": "S0612c"
     },
     {
-     "id": "S0613",
+     "id": "7.17",
      "tipo": "rejilla",
      "texto": "Indique la frecuencia con la que se puede realizar teletrabajo:",
      "filas": [
@@ -1744,16 +2444,22 @@
         "100% presencial"
        ]
       }
-     ]
+     ],
+     "mostrar_si": {
+      "id": "7.16",
+      "requiere": "Sí"
+     },
+     "ref": "S0613"
     },
     {
-     "id": "S0613c",
+     "id": "7.17a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0613"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.17",
+     "ref": "S0613c"
     },
     {
-     "id": "S0614",
+     "id": "7.18",
      "tipo": "rejilla",
      "texto": "Qué condiciones se otorgan al personal que trabaja desde casa? Equipo/ área de trabajo",
      "filas": [
@@ -1781,46 +2487,60 @@
       }
      ],
      "depende_de": {
-      "id": "S0613",
+      "id": "7.17",
       "no_aplica": [
        "100% presencial"
       ]
-     }
+     },
+     "ref": "S0614"
     },
     {
-     "id": "S0614s",
+     "id": "7.19",
      "tipo": "abierta",
      "texto": "Qué otros beneficios o subvenciones se ofrecen?",
-     "subpregunta_de": "S0614"
+     "subpregunta_de": "7.18",
+     "ref": "S0614s"
     },
     {
-     "id": "S0615",
-     "tipo": "abierta",
+     "id": "7.20",
+     "tipo": "unica",
      "texto": "Se ofrece un bono en caso haga falta para la habilitación de área de trabajo en casa, o  para la compra de algún elemento para equipar el home office?",
      "mostrar_si": {
-      "id": "S0613",
-      "aplica": true
-     }
+      "id": "7.16",
+      "requiere": "Sí"
+     },
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0615"
     },
     {
-     "id": "S0615c",
+     "id": "7.20a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0615"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.20",
+     "ref": "S0615c"
     },
     {
-     "id": "S0616",
+     "id": "7.21",
+     "tipo": "unica",
+     "texto": "Para empleados que no puedan aplicar a trabajo remoto, aplican o piensan aplicar planes compensatorios? Ej. un bono, aumentar % salario, beneficios adicionales en cafeteria, transpote, actividades sociales, team building?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0616"
+    },
+    {
+     "id": "7.21a",
      "tipo": "abierta",
-     "texto": "Para empleados que no puedan aplicar a trabajo remoto, aplican o piensan aplicar planes compensatorios? Ej. un bono, aumentar % salario, beneficios adicionales en cafeteria, transpote, actividades sociales, team building?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.21",
+     "ref": "S0616c"
     },
     {
-     "id": "S0616c",
-     "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0616"
-    },
-    {
-     "id": "S0617",
+     "id": "7.22",
      "tipo": "rejilla",
      "texto": "Horario de Trabajo: Se cuenta con horario flexible?",
      "filas": [
@@ -1844,32 +2564,45 @@
         "Es posible flexibilizar el horario cumpliendo el número de horas por semana trabajadas"
        ]
       }
-     ]
+     ],
+     "ref": "S0617"
     },
     {
-     "id": "S0617s",
+     "id": "7.23",
      "tipo": "abierta",
      "texto": "Es posible combinar teletrabajo u oficina con horario flexible?",
-     "subpregunta_de": "S0617"
+     "subpregunta_de": "7.22",
+     "ref": "S0617s"
     },
     {
-     "id": "S0618",
+     "id": "7.24",
+     "tipo": "unica",
+     "texto": "Periodo de maternidad. Otorga la empresa días adicionales a los de Ley por concepto de Maternidad? Cómo aplica, cómo se maneja el pago?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0618"
+    },
+    {
+     "id": "7.24a",
      "tipo": "abierta",
-     "texto": "Periodo de maternidad. Otorga la empresa días adicionales a los de Ley por concepto de Maternidad? Cómo aplica, cómo se maneja el pago?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.24",
+     "mostrar_si": {
+      "id": "7.24",
+      "requiere": "Sí"
+     },
+     "ref": "S0618c"
     },
     {
-     "id": "S0618c",
+     "id": "7.25",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0618"
+     "texto": "Período de maternidad. Una vez que la licencia de ley concluye, se tiene la opción de trabajar un porcentaje menor a la jornada laboral completa? por cuantos dias puede gozar la opción descrita?",
+     "ref": "S0619"
     },
     {
-     "id": "S0619",
-     "tipo": "abierta",
-     "texto": "Período de maternidad. Una vez que la licencia de ley concluye, se tiene la opción de trabajar un porcentaje menor a la jornada laboral completa? por cuantos dias puede gozar la opción descrita?"
-    },
-    {
-     "id": "S0620",
+     "id": "7.26",
      "tipo": "rejilla",
      "texto": "Indique cuántos días de licencia de permiso con goce tiene la empresa",
      "filas": [
@@ -1918,31 +2651,47 @@
        "etiqueta": "Otros",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0620"
     },
     {
-     "id": "S0621",
+     "id": "7.27",
      "tipo": "abierta",
-     "texto": "Paternidad. Días adicionales a la ley: Los días son consecutivos o pueden tomarse de forma flexible?, son días pagos o aplica opción de PSG (s/goce), Se aplica la política a todos los niveles (operativos, administrativos, gerenciales)? contratan personas de forma temporal? se recargan de funciones, o hay un % de horas extras adicionales estimadas para cubrir la posición?"
+     "texto": "Paternidad. Días adicionales a la ley: Los días son consecutivos o pueden tomarse de forma flexible?, son días pagos o aplica opción de PSG (s/goce), Se aplica la política a todos los niveles (operativos, administrativos, gerenciales)? contratan personas de forma temporal? se recargan de funciones, o hay un % de horas extras adicionales estimadas para cubrir la posición?",
+     "ref": "S0621"
     },
     {
-     "id": "S0622",
+     "id": "7.28",
      "tipo": "abierta",
-     "texto": "Favor detallar las condiciones para cada caso. Ej. en caso de fallecimiento de familiar cuál es el tipo de vínculo? qué pasa si cae feriado?"
+     "texto": "Favor detallar las condiciones para cada caso. Ej. en caso de fallecimiento de familiar cuál es el tipo de vínculo? qué pasa si cae feriado?",
+     "ref": "S0622"
     },
     {
-     "id": "S0623",
+     "id": "7.29",
+     "tipo": "unica",
+     "texto": "Planean modificar la cantidad de días en los próximos 12 meses?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0623"
+    },
+    {
+     "id": "7.29a",
      "tipo": "abierta",
-     "texto": "Planean modificar la cantidad de días en los próximos 12 meses?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "7.29",
+     "ref": "S0623_amp"
     }
-   ]
+   ],
+   "ref": "S06"
   },
   {
-   "id": "S07",
-   "titulo": "Aprendizaje y desarrollo",
+   "id": "8",
+   "titulo": "Aprendizaje",
    "preguntas": [
     {
-     "id": "S0701",
+     "id": "8.1",
      "tipo": "rejilla",
      "texto": "La empresa ofrece la posibilidad de realizar pasantías fuera del país, existen programas de intercambio?",
      "filas": [
@@ -1966,16 +2715,18 @@
         "Otro"
        ]
       }
-     ]
+     ],
+     "ref": "S0701"
     },
     {
-     "id": "S0701c",
+     "id": "8.1a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0701"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "8.1",
+     "ref": "S0701c"
     },
     {
-     "id": "S0702",
+     "id": "8.2",
      "tipo": "rejilla",
      "texto": "Aplica un programa para aprender idiomas?  Cómo aplica? Indicar si es sin costo para el empleado o si aplica algún subsidio",
      "filas": [
@@ -2009,48 +2760,67 @@
        "etiqueta": "Otro",
        "tipo": "texto"
       }
-     ]
+     ],
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "idiomas"
+     },
+     "ref": "S0702"
     },
     {
-     "id": "S0702c",
+     "id": "8.2a",
      "tipo": "abierta",
-     "texto": "Favor comentar la política",
-     "complemento_de": "S0702"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "8.2",
+     "ref": "S0702c"
     },
     {
-     "id": "S0703",
+     "id": "8.3",
      "tipo": "abierta",
-     "texto": "Las clases son presenciales o virtuales?"
+     "texto": "Las clases son presenciales o virtuales?",
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "idiomas"
+     },
+     "ref": "S0703"
     },
     {
-     "id": "S0703c",
+     "id": "8.3a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0703"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "8.3",
+     "ref": "S0703c"
     },
     {
-     "id": "S0704",
+     "id": "8.4",
      "tipo": "abierta",
-     "texto": "Indique el nombre de los institutos de idiomas"
+     "texto": "Indique el nombre de los institutos de idiomas",
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "idiomas"
+     },
+     "ref": "S0704"
     },
     {
-     "id": "S0705",
+     "id": "8.5",
      "tipo": "multiple",
      "texto": "Posee la empresa algún centro de entrenamiento in-house? es subsidiado? y qué porcentaje?",
      "opciones": [
       "Academia de inglés, idiomas",
       "Cursos técnicos",
       "Soft Skills"
-     ]
+     ],
+     "ref": "S0705"
     },
     {
-     "id": "S0705c",
+     "id": "8.5a",
      "tipo": "abierta",
-     "texto": "Otros (especificar)",
-     "complemento_de": "S0705"
+     "texto": "Otros: por favor, especifique",
+     "complemento_de": "8.5",
+     "ref": "S0705c"
     },
     {
-     "id": "S0706",
+     "id": "8.6",
      "tipo": "rejilla",
      "texto": "Otorgan beneficio de reembolso educativo o tuition para cubrir gastos de educación? Qué se incluye dentro de la política?:",
      "filas": [
@@ -2077,21 +2847,32 @@
         "Masters"
        ]
       }
-     ]
+     ],
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "Reembolso"
+     },
+     "ref": "S0706"
     },
     {
-     "id": "S0706s",
+     "id": "8.7",
      "tipo": "abierta",
      "texto": "Cuál es el porcentaje de tuition?",
-     "subpregunta_de": "S0706"
+     "subpregunta_de": "8.6",
+     "ref": "S0706s"
     },
     {
-     "id": "S0708",
+     "id": "8.8",
      "tipo": "abierta",
-     "texto": "Cómo funciona el programa? Se cubre un %? hay un monto  anual definido por cada plan?"
+     "texto": "Cómo funciona el programa? Se cubre un %? hay un monto  anual definido por cada plan?",
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "Reembolso"
+     },
+     "ref": "S0708"
     },
     {
-     "id": "S0709",
+     "id": "8.9",
      "tipo": "multiple",
      "texto": "Indique la periodicidad para aplicar",
      "opciones": [
@@ -2099,65 +2880,125 @@
       "Dos veces al año",
       "Una vez por trimestre",
       "Abierto en cualquier momento"
-     ]
+     ],
+     "mostrar_si": {
+      "id": "1.6",
+      "requiere": "Reembolso"
+     },
+     "ref": "S0709"
     },
     {
-     "id": "S0709c",
+     "id": "8.9a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0709"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "8.9",
+     "ref": "S0709c"
     },
     {
-     "id": "S0710",
+     "id": "8.10",
+     "tipo": "unica",
+     "texto": "Existen convenios con instituciones educativas a nivel nacional e internacional?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0710"
+    },
+    {
+     "id": "8.10a",
      "tipo": "abierta",
-     "texto": "Existen convenios con instituciones educativas a nivel nacional e internacional?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "8.10",
+     "ref": "S0710c"
     },
     {
-     "id": "S0710c",
+     "id": "8.11",
+     "tipo": "unica",
+     "texto": "Existen políticas de subvención para educación ejecutiva?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0711"
+    },
+    {
+     "id": "8.11a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0710"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "8.11",
+     "ref": "S0711_amp"
     },
     {
-     "id": "S0711",
-     "tipo": "abierta",
-     "texto": "Existen políticas de subvención para educación ejecutiva?"
-    },
-    {
-     "id": "S0711c",
+     "id": "8.12",
      "tipo": "abierta",
      "texto": "Cuál es el tope anual o porcentaje? Qué repago o período mínimo de permanencia se exige?",
-     "complemento_de": "S0711"
+     "subpregunta_de": "8.11",
+     "mostrar_si": {
+      "id": "8.11",
+      "requiere": "Sí"
+     },
+     "ref": "S0711c"
     },
     {
-     "id": "S0712",
+     "id": "8.13",
+     "tipo": "unica",
+     "texto": "Existe algún programa formal de oportunidades de desarrollo? por ejemplo para Key performance employees? Qué repago o período mínimo de permanencia se exige?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0712"
+    },
+    {
+     "id": "8.13a",
      "tipo": "abierta",
-     "texto": "Existe algún programa formal de oportunidades de desarrollo? por ejemplo para Key performance employees? Qué repago o período mínimo de permanencia se exige?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "8.13",
+     "ref": "S0712_amp"
     }
-   ]
+   ],
+   "ref": "S07"
   },
   {
-   "id": "S08",
+   "id": "9",
    "titulo": "Reconocimiento y cultura",
    "preguntas": [
     {
-     "id": "S0801",
-     "tipo": "abierta",
-     "texto": "La empresa cuenta con un programa de reconocimiento? En qué consiste? Con qué frecuencia se realiza el reconocimiento? Se ofrece dinero u otros beneficios?"
+     "id": "9.1",
+     "tipo": "unica",
+     "texto": "La empresa cuenta con un programa de reconocimiento? En qué consiste? Con qué frecuencia se realiza el reconocimiento? Se ofrece dinero u otros beneficios?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0801"
     },
     {
-     "id": "S0802",
+     "id": "9.1a",
      "tipo": "abierta",
-     "texto": "En caso de matrimonio, nacimiento de hijos, la empresa brinda certificados de regalo o algún tipo de atención por eventos especiales? por ejemplo, ofrecen algún regalo por cumpleaños? (por ejemplo si los no exentos no tienen día de cumpleaños se compensa con algún regalo?)"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "9.1",
+     "ref": "S0801_amp"
     },
     {
-     "id": "S0802c",
-     "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "S0802"
+     "id": "9.2",
+     "tipo": "unica",
+     "texto": "En caso de matrimonio, nacimiento de hijos, la empresa brinda certificados de regalo o algún tipo de atención por eventos especiales? por ejemplo, ofrecen algún regalo por cumpleaños? (por ejemplo si los no exentos no tienen día de cumpleaños se compensa con algún regalo?)",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0802"
     },
     {
-     "id": "S0803",
+     "id": "9.2a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "9.2",
+     "ref": "S0802c"
+    },
+    {
+     "id": "9.3",
      "tipo": "rejilla",
      "texto": "La empresa brinda un reconocimiento por años de servicio? Especifique el monto en efectivo (en USD) o el valor del presente:",
      "filas": [
@@ -2176,78 +3017,121 @@
        "etiqueta": "Respuesta",
        "tipo": "texto"
       }
-     ]
+     ],
+     "ref": "S0803"
     },
     {
-     "id": "S0804",
-     "tipo": "abierta",
-     "texto": "Se realizan fiestas y celebraciones?"
+     "id": "9.4",
+     "tipo": "unica",
+     "texto": "Se realizan fiestas y celebraciones?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0804"
     },
     {
-     "id": "S0804c",
+     "id": "9.4a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0804"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "9.4",
+     "ref": "S0804c"
     },
     {
-     "id": "S0805",
-     "tipo": "abierta",
-     "texto": "Se realizan fiestas de navidad?"
+     "id": "9.5",
+     "tipo": "unica",
+     "texto": "Se realizan fiestas de navidad?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0805"
     },
     {
-     "id": "S0805c",
+     "id": "9.5a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "S0805"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "9.5",
+     "ref": "S0805c"
     },
     {
-     "id": "S0806",
-     "tipo": "abierta",
-     "texto": "La empresa cuenta con un programa de voluntariado? En qué consiste? Para quiénes aplica y a quienes ayudan? Existe una cantidad de días por año que los empleados pueden hacer voluntariado?"
+     "id": "9.6",
+     "tipo": "unica",
+     "texto": "La empresa cuenta con un programa de voluntariado? En qué consiste? Para quiénes aplica y a quienes ayudan? Existe una cantidad de días por año que los empleados pueden hacer voluntariado?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0806"
     },
     {
-     "id": "S0807",
+     "id": "9.6a",
      "tipo": "abierta",
-     "texto": "La empresa cuenta con un programa de redes de afinidad (Employee Resource groups o ERG)? En qué consiste? Para quiénes aplica y cuál es el alcance?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "9.6",
+     "ref": "S0806_amp"
+    },
+    {
+     "id": "9.7",
+     "tipo": "unica",
+     "texto": "La empresa cuenta con un programa de redes de afinidad (Employee Resource groups o ERG)? En qué consiste? Para quiénes aplica y cuál es el alcance?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "S0807"
+    },
+    {
+     "id": "9.7a",
+     "tipo": "abierta",
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "9.7",
+     "ref": "S0807_amp"
     }
-   ]
+   ],
+   "ref": "S08"
   },
   {
-   "id": "G01",
-   "titulo": "Preguntas generales",
+   "id": "10",
+   "titulo": "Generales",
    "preguntas": [
     {
-     "id": "G0101",
+     "id": "10.1",
      "tipo": "abierta",
-     "texto": "Cuántos empleados tienen en el país?"
+     "texto": "Qué beneficios se han eliminado del todo o se han sustituido? Ej. Regalías mensuales han aumentado o quitado",
+     "ref": "G0103"
     },
     {
-     "id": "G0102",
-     "tipo": "abierta",
-     "texto": "Cuáles son sus planes de crecimiento? Cuántos empleados piensan tener para 2026"
+     "id": "10.2",
+     "tipo": "unica",
+     "texto": "La empresa tiene una modalidad de beneficios flexible, en donde el colaborador elije como quiere usar el presupuesto? Ej. que me pague el gimnasio, tarjeta para supermercados, bono adicional para educación",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "G0104"
     },
     {
-     "id": "G0103",
+     "id": "10.2a",
      "tipo": "abierta",
-     "texto": "Qué beneficios se han eliminado del todo o se han sustituido? Ej. Regalías mensuales han aumentado o quitado"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "10.2",
+     "ref": "G0104_amp"
     },
     {
-     "id": "G0104",
+     "id": "10.3",
      "tipo": "abierta",
-     "texto": "La empresa tiene una modalidad de beneficios flexible, en donde el colaborador elije como quiere usar el presupuesto? Ej. que me pague el gimnasio, tarjeta para supermercados, bono adicional para educación"
+     "texto": "Qué otros beneficios se ofrecen en la actualidad y que no hayan sido mencionados anteriomente?",
+     "ref": "G0105"
     },
     {
-     "id": "G0105",
+     "id": "10.4",
      "tipo": "abierta",
-     "texto": "Qué otros beneficios se ofrecen en la actualidad y que no hayan sido mencionados anteriomente?"
+     "texto": "Qué otros beneficios están considerando implementar el próximo año?",
+     "ref": "G0106"
     },
     {
-     "id": "G0106",
-     "tipo": "abierta",
-     "texto": "Qué otros beneficios están considerando implementar el próximo año?"
-    },
-    {
-     "id": "G0107",
+     "id": "10.5",
      "tipo": "multiple",
      "texto": "Áreas de uso común. Indique cuáles áreas se encuentran habilitadas para el uso de los colaboradores?",
      "opciones": [
@@ -2258,33 +3142,46 @@
       "Sala de juegos (PS, Xbox)",
       "Lockers",
       "Duchas y áreas de cambio"
-     ]
+     ],
+     "ref": "G0107"
     },
     {
-     "id": "G0107c",
+     "id": "10.5a",
      "tipo": "abierta",
-     "texto": "Otros (especificar)",
-     "complemento_de": "G0107"
+     "texto": "Otros: por favor, especifique",
+     "complemento_de": "10.5",
+     "ref": "G0107c"
     },
     {
-     "id": "G0107c2",
+     "id": "10.5b",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "G0107"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "10.5",
+     "ref": "G0107c2"
     },
     {
-     "id": "G0108",
+     "id": "10.6",
+     "tipo": "unica",
+     "texto": "Existe algún subsidio por cuido de niños?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "G0108"
+    },
+    {
+     "id": "10.6a",
      "tipo": "abierta",
-     "texto": "Existe algún subsidio por cuido de niños?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "10.6",
+     "mostrar_si": {
+      "id": "10.6",
+      "requiere": "Sí"
+     },
+     "ref": "G0108c"
     },
     {
-     "id": "G0108c",
-     "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "G0108"
-    },
-    {
-     "id": "G0109",
+     "id": "10.7",
      "tipo": "rejilla",
      "texto": "Asignacíón de herramientas del trabajo. Indique qué beneficios aplican por tipo de rol",
      "filas": [
@@ -2312,16 +3209,18 @@
         "Otro"
        ]
       }
-     ]
+     ],
+     "ref": "G0109"
     },
     {
-     "id": "G0109c",
+     "id": "10.7a",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "G0109"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "10.7",
+     "ref": "G0109c"
     },
     {
-     "id": "G0110",
+     "id": "10.8",
      "tipo": "multiple",
      "texto": "Especifique con qué elementos cuentan en la empresa?",
      "opciones": [
@@ -2332,22 +3231,25 @@
       "Ambientes ergonomicos",
       "Snacks saludables (frutas)",
       "Tienda de conveniencia"
-     ]
+     ],
+     "ref": "G0110"
     },
     {
-     "id": "G0110c",
+     "id": "10.8a",
      "tipo": "abierta",
-     "texto": "Otros (especificar)",
-     "complemento_de": "G0110"
+     "texto": "Otros: por favor, especifique",
+     "complemento_de": "10.8",
+     "ref": "G0110c"
     },
     {
-     "id": "G0110c2",
+     "id": "10.8b",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "G0110"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "10.8",
+     "ref": "G0110c2"
     },
     {
-     "id": "G0111",
+     "id": "10.9",
      "tipo": "multiple",
      "texto": "Utilizan estrategias de comunicación de beneficios?  Redes Sociales, intranet, campañas en momentos específicos del año, durante la inducción, comunicados o boletines para influir?",
      "opciones": [
@@ -2371,37 +3273,60 @@
       "Encuestas",
       "Boletas de pago",
       "Códigos QR"
-     ]
+     ],
+     "ref": "G0111"
     },
     {
-     "id": "G0111c",
+     "id": "10.9a",
      "tipo": "abierta",
-     "texto": "Otros (especificar)",
-     "complemento_de": "G0111"
+     "texto": "Otros: por favor, especifique",
+     "complemento_de": "10.9",
+     "ref": "G0111c"
     },
     {
-     "id": "G0111c2",
+     "id": "10.9b",
      "tipo": "abierta",
-     "texto": "Favor comentar",
-     "complemento_de": "G0111"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "10.9",
+     "ref": "G0111c2"
     },
     {
-     "id": "G0112",
-     "tipo": "abierta",
-     "texto": "Tiene la empresa algún beneficio de Sabáticos? Cómo aplica? Por cuánto tiempo? Se reconoce algún % del salario?  Han pensado implementarlo?"
+     "id": "10.10",
+     "tipo": "unica",
+     "texto": "Tiene la empresa algún beneficio de Sabáticos? Cómo aplica? Por cuánto tiempo? Se reconoce algún % del salario?  Han pensado implementarlo?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "G0112"
     },
     {
-     "id": "G0113",
+     "id": "10.10a",
      "tipo": "abierta",
-     "texto": "Tienen beneficios diferenciados para el personal identificado como Key Talent?"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "10.10",
+     "ref": "G0112_amp"
     },
     {
-     "id": "G0113c",
+     "id": "10.11",
+     "tipo": "unica",
+     "texto": "Tienen beneficios diferenciados para el personal identificado como Key Talent?",
+     "opciones": [
+      "Sí",
+      "No"
+     ],
+     "ref": "G0113"
+    },
+    {
+     "id": "10.11a",
      "tipo": "abierta",
-     "texto": "Por favor amplíe su respuesta",
-     "complemento_de": "G0113"
+     "texto": "Por favor, amplíe su respuesta",
+     "complemento_de": "10.11",
+     "ref": "G0113c"
     }
-   ]
+   ],
+   "ref": "G01"
   }
- ]
+ ],
+ "roles_pregunta": "1.2"
 }
