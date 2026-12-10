@@ -92,8 +92,12 @@
     } else if (p.tipo === "numero") {
       const t = el("input", { type: "number" }); t.value = v ?? ""; t.onchange = () => cambia(t.value === "" ? null : Number(t.value)); box.append(t);
     } else if (p.tipo === "rejilla") {
-      const tb = el("table", { class: "rej" }), hd = el("tr", {}, el("th", {}, "Rol"), ...p.columnas.map(c => el("th", {}, c.etiqueta)));
-      tb.append(hd);
+      const unaCol = p.columnas.length === 1;
+      p.columnas.filter(c => c.opciones && c.opciones.length).forEach(c => {
+        box.append(el("div", { class: "leyenda" }, el("span", { class: "leyenda-t" }, unaCol ? "Opciones:" : c.etiqueta + ":"), ...c.opciones.map(o => el("span", { class: "chip" }, o))));
+      });
+      const tb = el("table", { class: "rej" + (unaCol ? " una" : "") });
+      if (!unaCol) tb.append(el("tr", {}, el("th", {}, ""), ...p.columnas.map(c => el("th", {}, c.etiqueta))));
       p.filas.forEach(fila => {
         const tr = el("tr", {}, el("td", {}, fila));
         p.columnas.forEach(c => {
