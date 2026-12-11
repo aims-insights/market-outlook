@@ -1,6 +1,6 @@
 {
  "id": "mo-cr-medical-devices-2026",
- "version": "0.2",
+ "version": "0.3",
  "titulo": "Market Outlook de beneficios · Costa Rica · Medical Devices",
  "region": "Costa Rica",
  "anio": 2026,
@@ -58,18 +58,6 @@
     },
     {
      "id": "1.4",
-     "tipo": "abierta",
-     "texto": "Cuántos empleados tienen en el país?",
-     "ref": "G0101"
-    },
-    {
-     "id": "1.5",
-     "tipo": "abierta",
-     "texto": "Cuáles son sus planes de crecimiento? Cuántos empleados piensan tener para 2026",
-     "ref": "G0102"
-    },
-    {
-     "id": "1.6",
      "tipo": "multiple",
      "texto": "Mapa de beneficios: marque los que tiene la empresa",
      "opciones": [
@@ -621,7 +609,8 @@
      "ref": "S0112c"
     }
    ],
-   "ref": "S01"
+   "ref": "S01",
+   "eje": "H"
   },
   {
    "id": "3",
@@ -786,11 +775,15 @@
     },
     {
      "id": "3.8",
-     "tipo": "unica",
-     "texto": "Cuentan dentro del consultorio con servicios adicionales como terapia física, piscología, nutrición u otra especialidad?",
+     "tipo": "multiple",
+     "texto": "¿Qué servicios adicionales tiene el consultorio? Marque los que aplican.",
      "opciones": [
-      "Sí",
-      "No"
+      "Terapia física",
+      "Psicología",
+      "Nutrición",
+      "Óptica",
+      "Otra especialidad",
+      "Ninguno"
      ],
      "mostrar_si": {
       "id": "3.7",
@@ -852,7 +845,8 @@
      "ref": "S0206c"
     }
    ],
-   "ref": "S02"
+   "ref": "S02",
+   "eje": "H"
   },
   {
    "id": "4",
@@ -972,7 +966,8 @@
      "ref": "S0305c"
     }
    ],
-   "ref": "S03"
+   "ref": "S03",
+   "eje": "AS"
   },
   {
    "id": "5",
@@ -1479,7 +1474,7 @@
       }
      ],
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "LTI"
      },
      "ref": "S0421"
@@ -1550,7 +1545,7 @@
       }
      ],
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "Asociación"
      },
      "ref": "S0427"
@@ -1560,7 +1555,7 @@
      "tipo": "abierta",
      "texto": "Desde cuándo se puede formar parte de la asociación?",
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "Asociación"
      },
      "ref": "S0428"
@@ -1579,7 +1574,7 @@
       "Otros"
      ],
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "Asociación"
      },
      "ref": "S0429"
@@ -1592,7 +1587,8 @@
      "ref": "S0429c"
     }
    ],
-   "ref": "S04"
+   "ref": "S04",
+   "eje": "E"
   },
   {
    "id": "6",
@@ -1628,7 +1624,7 @@
       }
      ],
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "Vehículo"
      },
      "ref": "S0501"
@@ -1867,7 +1863,14 @@
       {
        "id": "valor",
        "etiqueta": "Respuesta",
-       "tipo": "texto"
+       "tipo": "multi",
+       "opciones": [
+        "Mantenimiento",
+        "Combustible",
+        "Seguro",
+        "Revisión técnica",
+        "Derecho de circulación"
+       ]
       }
      ],
      "depende_de": {
@@ -2029,7 +2032,8 @@
      "ref": "S0515"
     }
    ],
-   "ref": "S05"
+   "ref": "S05",
+   "eje": "E"
   },
   {
    "id": "7",
@@ -2161,7 +2165,7 @@
     {
      "id": "7.2",
      "tipo": "rejilla",
-     "texto": "Se otorgan días a final de año como días libres remunerados? Ej. 24, 31 diciembre?",
+     "texto": "¿Se otorgan días libres remunerados a final de año (por ejemplo 24 y 31 de diciembre)?",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -2176,7 +2180,11 @@
       {
        "id": "valor",
        "etiqueta": "Respuesta",
-       "tipo": "texto"
+       "tipo": "opcion",
+       "opciones": [
+        "Sí",
+        "No"
+       ]
       }
      ],
      "ref": "S0602"
@@ -2184,9 +2192,13 @@
     {
      "id": "7.3",
      "tipo": "abierta",
-     "texto": "Cuántos días?",
+     "texto": "¿Cuántos días?",
      "subpregunta_de": "7.2",
-     "ref": "S0602s"
+     "ref": "S0602s",
+     "mostrar_si": {
+      "id": "7.2",
+      "requiere": "Sí"
+     }
     },
     {
      "id": "7.4",
@@ -2210,9 +2222,10 @@
      ],
      "columnas": [
       {
-       "id": "c1",
-       "etiqueta": "Indique el número de días por año",
-       "tipo": "texto"
+       "id": "valor",
+       "etiqueta": "Días por año",
+       "tipo": "numero",
+       "ayuda": "días"
       }
      ],
      "ref": "S0604"
@@ -2233,7 +2246,7 @@
     {
      "id": "7.7",
      "tipo": "rejilla",
-     "texto": "Se tiene algún beneficio de día libre por cumpleaños? Para quienes aplican? Cómo se goza? El mismo día? el mismo mes o trimestre?",
+     "texto": "¿Se tiene algún beneficio de día libre por cumpleaños? ¿Cómo se goza?",
      "filas": [
       "GM / Site Director",
       "Directors",
@@ -2248,7 +2261,13 @@
       {
        "id": "valor",
        "etiqueta": "Respuesta",
-       "tipo": "texto"
+       "tipo": "opcion",
+       "opciones": [
+        "El mismo día",
+        "En el mes",
+        "En el trimestre",
+        "No"
+       ]
       }
      ],
      "ref": "S0606"
@@ -2258,7 +2277,15 @@
      "tipo": "abierta",
      "texto": "Qué pasa si cae en fin de semana o feriado?",
      "subpregunta_de": "7.7",
-     "ref": "S0606s"
+     "ref": "S0606s",
+     "mostrar_si": {
+      "id": "7.7",
+      "requiere": [
+       "El mismo día",
+       "En el mes",
+       "En el trimestre"
+      ]
+     }
     },
     {
      "id": "7.9",
@@ -2278,7 +2305,11 @@
       {
        "id": "valor",
        "etiqueta": "Respuesta",
-       "tipo": "texto"
+       "tipo": "opcion",
+       "opciones": [
+        "Sí",
+        "No"
+       ]
       }
      ],
      "ref": "S0607"
@@ -2288,7 +2319,11 @@
      "tipo": "abierta",
      "texto": "Cómo aplica?",
      "subpregunta_de": "7.9",
-     "ref": "S0607s"
+     "ref": "S0607s",
+     "mostrar_si": {
+      "id": "7.9",
+      "requiere": "Sí"
+     }
     },
     {
      "id": "7.11",
@@ -2308,7 +2343,11 @@
       {
        "id": "valor",
        "etiqueta": "Respuesta",
-       "tipo": "texto"
+       "tipo": "opcion",
+       "opciones": [
+        "Sí",
+        "No"
+       ]
       }
      ],
      "ref": "S0608"
@@ -2684,7 +2723,8 @@
      "ref": "S0623_amp"
     }
    ],
-   "ref": "S06"
+   "ref": "S06",
+   "eje": "PB"
   },
   {
    "id": "8",
@@ -2710,9 +2750,8 @@
        "etiqueta": "Respuesta",
        "tipo": "opcion",
        "opciones": [
-        "No",
-        "Si",
-        "Otro"
+        "Sí",
+        "No"
        ]
       }
      ],
@@ -2762,7 +2801,7 @@
       }
      ],
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "idiomas"
      },
      "ref": "S0702"
@@ -2779,7 +2818,7 @@
      "tipo": "abierta",
      "texto": "Las clases son presenciales o virtuales?",
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "idiomas"
      },
      "ref": "S0703"
@@ -2796,7 +2835,7 @@
      "tipo": "abierta",
      "texto": "Indique el nombre de los institutos de idiomas",
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "idiomas"
      },
      "ref": "S0704"
@@ -2849,7 +2888,7 @@
       }
      ],
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "Reembolso"
      },
      "ref": "S0706"
@@ -2866,7 +2905,7 @@
      "tipo": "abierta",
      "texto": "Cómo funciona el programa? Se cubre un %? hay un monto  anual definido por cada plan?",
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "Reembolso"
      },
      "ref": "S0708"
@@ -2882,7 +2921,7 @@
       "Abierto en cualquier momento"
      ],
      "mostrar_si": {
-      "id": "1.6",
+      "id": "1.4",
       "requiere": "Reembolso"
      },
      "ref": "S0709"
@@ -2957,7 +2996,8 @@
      "ref": "S0712_amp"
     }
    ],
-   "ref": "S07"
+   "ref": "S07",
+   "eje": "L"
   },
   {
    "id": "9",
@@ -3089,7 +3129,8 @@
      "ref": "S0807_amp"
     }
    ],
-   "ref": "S08"
+   "ref": "S08",
+   "eje": "PS"
   },
   {
    "id": "10",
@@ -3323,10 +3364,62 @@
      "texto": "Por favor, amplíe su respuesta",
      "complemento_de": "10.11",
      "ref": "G0113c"
+    },
+    {
+     "id": "10.12",
+     "tipo": "abierta",
+     "texto": "Cuántos empleados tienen en el país?",
+     "ref": "G0101"
+    },
+    {
+     "id": "10.13",
+     "tipo": "abierta",
+     "texto": "Cuáles son sus planes de crecimiento? Cuántos empleados piensan tener para 2026",
+     "ref": "G0102"
     }
    ],
    "ref": "G01"
   }
  ],
- "roles_pregunta": "1.2"
+ "roles_pregunta": "1.2",
+ "ejes": [
+  {
+   "id": "H",
+   "nombre": "Salud",
+   "en": "Health benefits"
+  },
+  {
+   "id": "AS",
+   "nombre": "Asistencia y soporte",
+   "en": "Assistance & Support benefits"
+  },
+  {
+   "id": "E",
+   "nombre": "Económicos",
+   "en": "Economic benefits"
+  },
+  {
+   "id": "PB",
+   "nombre": "Balance personal",
+   "en": "Personal Balance benefits"
+  },
+  {
+   "id": "L",
+   "nombre": "Aprendizaje",
+   "en": "Learning benefits"
+  },
+  {
+   "id": "PS",
+   "nombre": "Satisfacción personal",
+   "en": "Personal Satisfaction benefits"
+  }
+ ],
+ "ejes_nota": "Por ahora cada eje muestra el avance de sus preguntas; el puntaje ponderado se conecta cuando Roberto apruebe el método.",
+ "migraciones": {
+  "0.2": {
+   "1.6": "1.4",
+   "1.4": "10.12",
+   "1.5": "10.13"
+  }
+ }
 }

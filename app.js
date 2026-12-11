@@ -79,6 +79,32 @@
     return "Hola, ¿qué tal? Soy Roberto Aguirre, el asistente virtual de AIMS International. Antes de empezar, ¿cómo se llama?";
   }
 
+  // ---------- Migración entre versiones del instrumento ----------
+  // Una entrevista empezada con otra versión conserva sus respuestas: los ids se cambian con la tabla del instrumento
+  // y lo que ya no encaja en la pregunta nueva pasa a «Respuesta anterior» en la nota, sin perderse.
+  function migrar() {
+    const desde = META.version_inst || "0.2", mapa = (INST.migraciones || {})[desde];
+    if (desde === INST.version) return;
+    if (mapa) {
+      const ren = id => mapa[id] || id, renK = k => { const [id, ...r] = k.split("|"); return [ren(id), ...r].join("|"); };
+      const re = (o, f) => Object.fromEntries(Object.entries(o || {}).map(([k, v]) => [f(k), v]));
+      R = re(R, ren); NOTAS = re(NOTAS, ren); FUENTE = re(FUENTE, renK); if (META.pendientes) META.pendientes = re(META.pendientes, ren);
+      if (META.seccion && !INST.secciones.some(s => s.id === META.seccion)) META.seccion = null;
+    }
+    const anota = (id, t) => { NOTAS[id] = (NOTAS[id] ? NOTAS[id] + " · " : "") + "Respuesta anterior: " + t; };
+    Object.keys(R).forEach(id => {
+      const info = IDX[id]; if (!info) return; const p = info.p, v = R[id];
+      if (p.tipo === "multiple" && !Array.isArray(v)) { if (!vacioV(v)) anota(id, v); delete R[id]; }
+      else if (p.tipo === "unica" && (Array.isArray(v) || (v && !p.opciones.includes(v)))) { anota(id, [].concat(v).join("; ")); delete R[id]; }
+      else if (p.tipo === "rejilla" && v && typeof v === "object") Object.keys(v).forEach(f => p.columnas.forEach(c => {
+        const x = v[f] && v[f][c.id]; if (vacioV(x) || !c.opciones) return;
+        const malo = c.tipo === "multi" ? !Array.isArray(x) || x.some(o => !c.opciones.includes(o)) : !c.opciones.includes(x);
+        if (malo) { anota(id, f + ": " + [].concat(x).join("; ")); delete v[f][c.id]; }
+      }));
+    });
+    META.version_inst = INST.version; sucio = true;
+  }
+
   // ---------- Carga ----------
   async function iniciar() {
     try {
@@ -95,6 +121,7 @@
       if (qs.get("n")) META.entrevistado = qs.get("n").slice(0, 60);
     } catch (e) { return mostrarAviso("No pudimos abrir la entrevista: " + e.message + ". Verifique el enlace."); }
     INST.secciones.forEach(s => s.preguntas.forEach(p => IDX[p.id] = { p, s }));
+    migrar();
     $("#titulo").textContent = INST.titulo + (DEMO ? " · DEMO" : "");
     $("#b-titulo").textContent = INST.titulo; $("#b-aviso").textContent = INST.aviso; $("#b-duracion").textContent = INST.duracion_min;
     if (Object.keys(R).length) return abrirApp();
@@ -107,6 +134,8 @@
   function abrirApp() {
     $("#bienvenida").classList.add("oculto"); $("#app").classList.remove("oculto");
     renderNav(); irASeccion(META.seccion || INST.secciones[0].id); actualizarAvance();
+    const medir = () => { const v = $(".voz"), t = $(".top"); document.documentElement.style.setProperty("--hvoz", (v ? v.offsetHeight : 52) + "px"); document.documentElement.style.setProperty("--htop", (t ? t.offsetHeight : 46) + "px"); };
+    medir(); window.addEventListener("resize", medir); setTimeout(medir, 300);
     $("#voz-iniciar").onclick = () => conv ? pausarVoz() : iniciarVoz();
     $("#voz-pausar").onclick = pausarVoz;
     setInterval(() => sucio && guardar(), CFG.AUTOSAVE_MS || 4000);
@@ -116,7 +145,8 @@
   // ---------- Formulario ----------
   function renderNav() {
     const n = $("#secciones"); n.innerHTML = "";
-    INST.secciones.forEach(s => n.append(el("a", { href: "#", "data-s": s.id, onclick: e => { e.preventDefault(); irASeccion(s.id, true); } }, s.id + ". " + s.titulo, el("small", {}, ""))));
+    INST.secciones.forEach(s => n.append(el("a", { href: "#", "data-s": s.id, title: s.titulo, onclick: e => { e.preventDefault(); irASeccion(s.id, true); } },
+      el("span", { class: "num" }, s.id), el("span", { class: "t" }, s.titulo), el("span", { class: "der" }, el("small", {}, ""), s.eje ? el("b", { class: "eje" }, s.eje) : null))));
   }
   function irASeccion(id, porMano) {
     const s = INST.secciones.find(x => x.id === id); if (!s) return false;
@@ -124,8 +154,13 @@
     const f = $("#formulario"); f.innerHTML = "";
     f.append(el("h2", {}, "Sección " + s.id + ". " + s.titulo), el("div", { class: "obj" }, s.objetivo || ""),
       el("div", { class: "codigo" }, ...[["var(--naranja)", "Sin responder"], ["var(--negro)", "Parcial o pendiente"], ["var(--gris-ok)", "Completa"]].map(([c, t]) => el("span", {}, el("i", { style: "background:" + c }), t))));
+    f.append(el("div", { class: "arana-movil", "data-arana": "1" }));
     s.preguntas.forEach(p => { if (visible(p)) f.append(renderPreg(p)); });
+    dibujarArana();
     f.scrollTop = 0;
+    const act = document.querySelector("#secciones a.activa"), nav = $("#secciones");
+    if (act && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = act.offsetLeft - nav.clientWidth / 2 + act.offsetWidth / 2;
+    if (porMano) window.scrollTo(0, 0);
     if (porMano && conv) conv.sendContextualUpdate("El entrevistado abrió en pantalla la sección " + s.id + " (" + s.titulo + ").");
     return true;
   }
@@ -150,12 +185,20 @@
       const t = el("input", { type: "number" }); t.value = v ?? ""; t.onchange = () => cambia(t.value === "" ? null : Number(t.value)); box.append(t);
     } else if (p.tipo === "rejilla") {
       const unaCol = p.columnas.length === 1, c0 = p.columnas[0];
-      // Matriz de casillas: una columna de opciones (≤ 6) → cada opción es una columna para marcar
-      const matriz = unaCol && (c0.tipo === "opcion" || c0.tipo === "multi") && c0.opciones.length <= 6;
+      // Matriz (como en Zoho): una columna de opciones → cada opción es una columna para marcar por rol
+      const matriz = unaCol && (c0.tipo === "opcion" || c0.tipo === "multi");
       if (matriz) box.append(el("div", { class: "leyenda" }, el("span", { class: "leyenda-t" }, c0.tipo === "multi" ? "Puede marcar varias por rol" : "Marque una por rol")));
-      const tb = el("table", { class: "rej" + (unaCol && !matriz ? " una" : "") + (matriz ? " matriz" : "") });
+      const tb = el("table", { class: "rej" + (unaCol && !matriz ? " una" : "") + (matriz ? " matriz" + (c0.opciones.length > 8 ? " densa" : "") : "") });
       if (matriz) tb.append(el("tr", {}, el("th", {}, ""), ...c0.opciones.map(o => el("th", {}, o))));
-      else if (!unaCol) tb.append(el("tr", {}, el("th", {}, ""), ...p.columnas.map(c => el("th", {}, c.etiqueta))));
+      else if (!unaCol) {
+        // Encabezado agrupado: «Año 1 … Año 21» se muestra como «Año» una vez y debajo solo el número
+        const g = p.columnas.map(c => /^(.*\S)\s+(\d+)$/.exec(c.etiqueta)), pref = g[0] && g[0][1];
+        if (g.every(x => x && x[1] === pref)) {
+          tb.classList.add("agrupada");
+          tb.append(el("tr", {}, el("th", { rowspan: "2" }, ""), el("th", { colspan: String(p.columnas.length), class: "grupo" }, pref)),
+            el("tr", {}, ...g.map(x => el("th", { class: "num" }, x[2]))));
+        } else tb.append(el("tr", {}, el("th", {}, ""), ...p.columnas.map(c => el("th", {}, c.etiqueta))));
+      }
       const marcas = (fila, c, val, tipo) => c.opciones.map(o => {
         const inp = el("input", { type: tipo === "multi" ? "checkbox" : "radio", name: "r-" + p.id + "-" + fila + "-" + c.id, value: o });
         inp.checked = tipo === "multi" ? Array.isArray(val) && val.includes(o) : val === o;
@@ -184,7 +227,7 @@
         });
         tb.append(tr);
       });
-      box.append(tb);
+      box.append(el("div", { class: "rejwrap" }, tb));
     }
     if (NOTAS[p.id]) box.append(el("div", { class: "nota" }, "Nota del asistente: " + NOTAS[p.id]));
     const est = estadoPreg(p); if (est !== "vacia") box.classList.add(est);
@@ -285,6 +328,37 @@
     });
     $("#barra").style.width = Math.round(100 * ok / Math.max(tot, 1)) + "%"; $("#avance-txt").textContent = ok + " de " + tot + " preguntas";
     document.querySelectorAll("#secciones a").forEach(a => { const x = porSec[a.dataset.s]; a.querySelector("small").textContent = x.txt; a.classList.toggle("ok", x.est === "ok"); a.classList.toggle("parcial", x.est === "parcial"); });
+    dibujarArana();
+  }
+  // ---------- Gráfico de araña: 6 ejes del reporte Market Outlook (H, AS, E, PB, L, PS) ----------
+  // Hoy cada eje muestra la proporción de sus preguntas completas (una pendiente impide llegar al 100%).
+  // El puntaje ponderado de Roberto se conecta aquí cuando el método esté aprobado (INST.ejes[].pesos).
+  function valoresEjes() {
+    return (INST.ejes || []).map(e => {
+      let tot = 0, ok = 0;
+      INST.secciones.filter(s => s.eje === e.id).forEach(s => s.preguntas.forEach(p => {
+        if (p.complemento_de) return; const est = estadoPreg(p); if (est === "oculta") return;
+        tot++; if (est === "ok" && !marcada(p.id)) ok++;
+      }));
+      return { e, v: tot ? ok / tot : 0, ok, tot };
+    });
+  }
+  function dibujarArana() {
+    if (!(INST.ejes || []).length) return;
+    const vals = valoresEjes(), n = vals.length, c = 80, r = 56, NS = "http://www.w3.org/2000/svg";
+    const pt = (i, k) => { const a = -Math.PI / 2 + 2 * Math.PI * i / n; return [c + r * k * Math.cos(a), c + r * k * Math.sin(a)]; };
+    const svg = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+    const g = svg("svg", { viewBox: "0 0 160 160", class: "arana-svg", role: "img", "aria-label": "Avance por eje de beneficios" });
+    [0.25, 0.5, 0.75, 1].forEach(k => g.append(svg("polygon", { points: vals.map((_, i) => pt(i, k).join(",")).join(" "), class: "malla" })));
+    vals.forEach((x, i) => {
+      const [x2, y2] = pt(i, 1), [lx, ly] = pt(i, 1.24);
+      g.append(svg("line", { x1: c, y1: c, x2, y2, class: "eje-l" }));
+      const t = svg("text", { x: lx, y: ly + 4, class: "eje-t", "text-anchor": "middle" }); t.textContent = x.e.id;
+      const tt = svg("title", {}); tt.textContent = `${x.e.nombre} (${x.e.id}): ${x.ok} de ${x.tot} preguntas completas`; t.append(tt); g.append(t);
+    });
+    g.append(svg("polygon", { points: vals.map((x, i) => pt(i, Math.max(x.v, 0.02)).join(",")).join(" "), class: "relleno" }));
+    vals.forEach((x, i) => { const [px, py] = pt(i, Math.max(x.v, 0.02)); g.append(svg("circle", { cx: px, cy: py, r: 2.4, class: "punto-a" })); });
+    document.querySelectorAll("#arana,[data-arana]").forEach(cont => { cont.innerHTML = ""; cont.append(g.cloneNode(true), el("div", { class: "arana-ley" }, ...vals.map(x => el("span", { title: x.e.nombre }, el("b", {}, x.e.id), " " + x.e.nombre)))); });
   }
   function pendientes(secId) {
     const out = [];

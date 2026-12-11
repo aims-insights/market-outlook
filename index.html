@@ -8,13 +8,13 @@
 <title>AIMS International · Market Outlook</title>
 <link rel="icon" href="assets/logo_aims_negro.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/estilo.css?v=0.2">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/estilo.css?v=0.3">
 </head>
 <body>
 <header class="top">
-  <div class="marca"><img src="assets/logo_aims_blanco.svg" alt="AIMS International" onerror="this.style.display='none'"></div>
-  <div class="titulo" id="titulo">Cargando…</div>
+  <div class="centro"><div class="marca"><img src="assets/logo_aims_blanco.svg" alt="AIMS International" onerror="this.style.display='none'"></div>
+  <div class="titulo" id="titulo">Cargando…</div></div>
   <div class="guardado" id="guardado">Sin cambios</div>
 </header>
 
@@ -27,19 +27,22 @@
 </section>
 
 <main id="app" class="oculto">
-  <nav id="secciones" class="secciones"></nav>
+  <aside id="lateral" class="lateral">
+    <nav id="secciones" class="secciones"></nav>
+    <div id="arana" class="arana" title="Perfil de beneficios por eje"></div>
+    <div class="voz-avance"><div>Avance</div><div class="barra"><div id="barra" style="width:0%"></div></div><div id="avance-txt"></div></div>
+  </aside>
   <section id="formulario" class="formulario"></section>
   <aside class="voz">
     <div class="voz-estado"><span id="voz-punto" class="punto"></span><span id="voz-texto">Asistente desconectado</span></div>
     <div class="voz-reloj" id="voz-reloj">00:00</div>
     <div class="voz-botones"><button id="voz-iniciar" class="btn primario">Conversar</button><button id="voz-pausar" class="btn" disabled>Pausar</button></div>
     <div class="voz-log" id="voz-log"></div>
-    <div class="voz-avance"><div>Avance</div><div class="barra"><div id="barra" style="width:0%"></div></div><div id="avance-txt"></div></div>
   </aside>
 </main>
 
 <div id="aviso" class="aviso oculto"></div>
-<script src="config.js?v=0.2"></script>
-<script src="app.js?v=0.2"></script>
+<script src="config.js?v=0.3"></script>
+<script src="app.js?v=0.3"></script>
 </body>
 </html>
