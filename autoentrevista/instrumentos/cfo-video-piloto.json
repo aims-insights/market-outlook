@@ -1,6 +1,6 @@
 {
  "id": "bat-cfo-video-piloto",
- "version": "1.2.1",
+ "version": "1.3",
  "titulo": "Batería de entrevista · CFO / Director(a) de Finanzas",
  "tipo_instrumento": "entrevista_candidato",
  "idioma": "es",
@@ -150,7 +150,7 @@
    "cimiento_C5": "esquema de evaluación con citas"
   }
  },
- "fuente": "Generado de 261219_AIMS_Bateria-Entrevistas_CFO_v1.2.json (hilo F1)",
+ "fuente": "Generado de 261219_AIMS_Bateria-Entrevistas_CFO_v1.3.json (hilo F1)",
  "modo": "autoentrevista_video",
  "duracion_min": 22,
  "secciones": [
@@ -312,21 +312,22 @@
   {
    "id": "6",
    "titulo": "Cierre",
-   "objetivo": "Espacio abierto para las inquietudes del candidato. No se evalúa.",
+   "objetivo": "Inquietudes del candidato; no se evalúa.",
    "evalua": false,
    "preguntas": [
     {
      "id": "6.1",
      "tipo": "abierta",
      "texto": "Para cerrar, ¿tiene alguna inquietud o pregunta sobre el puesto o el proceso, o algo más que quiera que sepamos de usted?",
+     "nota": "Pedido de Roberto (19-dic-2026). No se califica; va al consultor y, si aplica, al resumen.",
+     "obligatoria": false,
+     "evalua": false,
      "factores": [],
      "repreguntas": [],
-     "tiempo_seg": 120,
-     "privada": true,
-     "obligatoria": false
+     "tiempo_seg": 120
     }
    ]
   }
  ],
- "nota": "Piloto de autoentrevista con video: 7 preguntas, ~17 min de respuesta + apertura y consentimiento. Una repregunta máxima por pregunta. Factores sin pregunta en este piloto (FIN-PLA, FIN-CUM, TRA-DAT) quedan «sin evidencia» y no entran al promedio. F2 (19-dic-2026, pedido de Roberto): se agrega 6.1 abierta final de inquietudes del candidato, sin evaluación y privada (no la ve el cliente) [por confirmar]."
+ "nota": "Piloto de autoentrevista con video: 7 preguntas, ~19 min de respuesta + apertura y consentimiento. Una repregunta máxima por pregunta. Factores sin pregunta en este piloto (FIN-PLA, FIN-CUM, TRA-DAT) quedan «sin evidencia» y no entran al promedio."
 }
