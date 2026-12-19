@@ -17,7 +17,7 @@
   const pausa = ms => new Promise(r => setTimeout(r, ms));
 
   let INST = null, PREGS = [], CAND = {}, AVANCE = {}, CONSENT = null, META = { conversaciones: [], segundos_voz: 0 };
-  let ultimoCorte = Promise.resolve(), grabando = false, stream = null, grabador = null, conv = null, convIni = 0, sinVoz = false;
+  let ultimoCorte = Promise.resolve(), grabando = false, respondiendo = false, stream = null, grabador = null, conv = null, convIni = 0, sinVoz = false;
   let actual = -1, iniPregunta = 0, relojInt = null, avisoTiempo = false, terminado = false;
   const subidas = { total: 0, hechas: 0, bytes: 0, bytesHechos: 0, errores: [] };
 
@@ -113,8 +113,8 @@
     window.addEventListener("beforeunload", e => { if (!terminado || subidas.hechas < subidas.total) { e.preventDefault(); e.returnValue = ""; } });
     // Retomar: saltar preguntas ya respondidas
     actual = PREGS.findIndex(p => !(AVANCE[p.id] && AVANCE[p.id].fin)) - 1; if (actual < -1) actual = PREGS.length - 1;
-    $("#e-listo").onclick = terminoRespuesta;
-    if (sinVoz) { $("#e-voz-txt").textContent = "Sin asistente de voz"; $("#e-ayuda").textContent = "Lea la pregunta y responda mirando a la cámara. Cuando termine, pulse «Terminé mi respuesta»."; siguientePregunta(); }
+    $("#e-listo").onclick = terminoRespuesta; $("#e-responder").onclick = empezarRespuesta;
+    if (sinVoz) { $("#e-voz-txt").textContent = "Sin asistente de voz"; $("#e-ayuda").textContent = "Lea la pregunta. Cuando esté listo, pulse «Responder»: ahí empieza la grabación. Al terminar, pulse «Terminé mi respuesta»."; siguientePregunta(); }
     else await conectarVoz();
   }
 
@@ -134,18 +134,19 @@
     $("#e-sug").textContent = p.tiempo_seg ? "· sugerido " + Math.round(p.tiempo_seg / 60 * 2) / 2 + " min" : "";
     iniPregunta = Date.now(); avisoTiempo = false;
     clearInterval(relojInt); relojInt = setInterval(reloj, 1000); reloj();
-    if (grabador) { try { if (!grabando) { await grabador.iniciar(stream); grabando = true; } } catch (e) { grabador = null; $("#e-ayuda").textContent = e.message; } }
-    estadoRec(!!grabador);
-    $("#e-listo").disabled = false;
+    // Pedido de Roberto (19-dic-2026): no se graba mientras la IA lee; el clip empieza con «Responder».
+    respondiendo = false; estadoRec(false); botones("responder");
     AVANCE[p.id] = { inicio: new Date().toISOString(), t_conv_ini: conv ? Math.round((Date.now() - convIni) / 1000) : null, conv: conv && conv._id || null };
     return p;
   }
   async function cerrarPregunta() {
     if (actual < 0 || actual >= PREGS.length) return;
     const p = PREGS[actual]; if (!AVANCE[p.id] || AVANCE[p.id].fin) return;
-    clearInterval(relojInt); estadoRec(false); $("#e-listo").disabled = true;
+    clearInterval(relojInt); estadoRec(false); botones(null);
     AVANCE[p.id].fin = new Date().toISOString(); AVANCE[p.id].seg = Math.round((Date.now() - iniPregunta) / 1000);
-    if (grabador && grabando && !terminado) { subidas.total++; ultimoCorte = grabador.cortar(p.id).catch(() => {}); }   // la subida sigue en segundo plano
+    if (!AVANCE[p.id].resp_ini) AVANCE[p.id].sin_grabar = true;
+    if (grabador && grabando && respondiendo) { subidas.total++; ultimoCorte = grabador.cortar(p.id).catch(() => {}); }   // la subida sigue en segundo plano
+    respondiendo = false;
     guardar(false).catch(() => {});
   }
   function reloj() {
@@ -156,8 +157,33 @@
       if (conv) conv.sendContextualUpdate("El candidato superó el tiempo sugerido de la pregunta " + p.id + ". Cuando haga una pausa, invítalo con amabilidad a cerrar la idea. No lo interrumpas a mitad de frase.");
     }
   }
+  /** «Responder»: empieza el clip de esta pregunta. Lo grabado mientras la IA leía se descarta. */
+  async function empezarRespuesta() {
+    const p = PREGS[actual]; if (!p || respondiendo) return;
+    botones(null);
+    if (grabador) {
+      try { if (!grabando) { await grabador.iniciar(stream); grabando = true; } else await grabador.descartar(); }
+      catch (e) { grabador = null; $("#e-ayuda").textContent = e.message; }
+    }
+    respondiendo = true; estadoRec(!!grabador); botones("listo");
+    iniPregunta = Date.now(); avisoTiempo = false; clearInterval(relojInt); relojInt = setInterval(reloj, 1000); reloj();
+    AVANCE[p.id].resp_ini = new Date().toISOString();
+    if (conv) { try { conv.sendContextualUpdate("El candidato pulsó «Responder» en la pregunta " + p.id + " y está grabando su respuesta. No hables ni lo interrumpas hasta que pulse «Terminé mi respuesta» o te hable directamente."); } catch (e) {} }
+  }
+  function botones(cual) {
+    $("#e-responder").classList.toggle("oculto", cual === "listo"); $("#e-responder").disabled = cual !== "responder";
+    $("#e-listo").classList.toggle("oculto", cual !== "listo"); $("#e-listo").disabled = cual !== "listo";
+  }
+  /** «Terminé»: cierra el clip ya. Con voz, el botón «Responder» vuelve por si el asistente hace su única repregunta
+      (esa respuesta queda en otro clip de la misma pregunta); si no, el asistente pasa a la siguiente. */
   function terminoRespuesta() {
-    $("#e-listo").disabled = true;
+    botones(null);
+    const p = PREGS[actual];
+    if (p && respondiendo) {
+      if (grabador && grabando) { subidas.total++; ultimoCorte = grabador.cortar(p.id).catch(() => {}); }
+      respondiendo = false; estadoRec(false); clearInterval(relojInt);
+      if (conv) { botones("responder"); relojInt = null; }
+    }
     if (conv) { try { conv.sendUserMessage("(El candidato pulsó «Terminé mi respuesta» en la pregunta " + PREGS[actual].id + ".)"); } catch (e) { siguientePregunta(); } }
     else siguientePregunta();
   }
@@ -191,13 +217,13 @@
           retomando: actual >= 0 ? "sí" : "no", ya_respondidas: String(actual + 1), intro: introHablada(), duracion_min: String(duracionMin())
         },
         onConnect: ({ conversationId }) => { conv && (conv._id = conversationId); convIni = Date.now(); estadoVoz("Asistente conectado", "on"); META.conversaciones.push(conversationId); guardar(false).catch(() => {}); },
-        onDisconnect: () => { conv = null; if (!terminado) { estadoVoz("El asistente se desconectó", ""); $("#e-ayuda").textContent = "El asistente se desconectó. Puede seguir leyendo las preguntas en pantalla: responda y pulse «Terminé mi respuesta»."; $("#e-listo").disabled = actual < 0 ? true : false; if (actual < 0) siguientePregunta(); } },
+        onDisconnect: () => { conv = null; if (!terminado) { estadoVoz("El asistente se desconectó", ""); $("#e-ayuda").textContent = "El asistente se desconectó. Puede seguir con las preguntas en pantalla: pulse «Responder», conteste y pulse «Terminé mi respuesta»."; if (actual < 0) siguientePregunta(); else botones(respondiendo ? "listo" : "responder"); } },
         onModeChange: m => estadoVoz(m.mode === "speaking" ? "El asistente habla" : "El asistente le escucha", m.mode === "speaking" ? "habla" : "on"),
         onError: e => console.warn("voz", e)
       });
     } catch (e) {
       estadoVoz("Sin asistente de voz", "");
-      $("#e-ayuda").textContent = "No pudimos conectar el asistente de voz (" + e.message + "). Siga con las preguntas en pantalla: responda y pulse «Terminé mi respuesta».";
+      $("#e-ayuda").textContent = "No pudimos conectar el asistente de voz (" + e.message + "). Siga con las preguntas en pantalla: pulse «Responder», conteste y pulse «Terminé mi respuesta».";
       conv = null; siguientePregunta();
     }
   }
@@ -207,15 +233,15 @@
     const nom = CAND.nombre ? ", " + CAND.nombre.split(" ")[0] : "", n = PREGS.length, puesto = CAND.puesto || INST.puesto || "este puesto";
     if (actual >= 0) return "Hola de nuevo" + nom + ". Retomamos donde quedamos: lleva " + (actual + 1) + " de " + n + " preguntas respondidas. ¿Seguimos?";
     return "Hola" + nom + ", bienvenido y gracias por su tiempo. Soy el asistente virtual de AIMS International, una inteligencia artificial, y le acompañaré en esta entrevista para el puesto de " + puesto + ". " +
-      "Son " + n + " preguntas y toma unos " + duracionMin() + " minutos. Yo le leo cada pregunta, que también verá en pantalla, y usted responde con calma; cada respuesta se graba por separado. " +
-      "Cuando termine una respuesta, diga «listo» o pulse «Terminé mi respuesta». Si quiere que repita una pregunta, solo pídamelo. Al final tendrá un espacio para sus inquietudes. " +
+      "Son " + n + " preguntas y toma unos " + duracionMin() + " minutos. Yo le leo cada pregunta, que también verá en pantalla. Cuando esté listo para contestar, pulse el botón «Responder»: solo ahí empieza la grabación de su respuesta. " +
+      "Al terminar, pulse «Terminé mi respuesta». Si quiere que repita una pregunta, solo pídamelo. Al final tendrá un espacio para sus inquietudes. " +
       "Yo no califico sus respuestas: las revisa una persona de AIMS. ¿Le parece si empezamos?";
   }
   function estadoVoz(t, c) { $("#e-voz-txt").textContent = t; $("#e-voz").className = "punto " + c; }
 
   // ---------- Grabación (C3 de F0) ----------
   function grabadorDemo() {   // En demo no se sube nada: simula la cola para probar el flujo.
-    return { async iniciar() {}, async cortar(id) { await pausa(300); subidas.hechas++; progresoSubida(); return "demo"; }, async terminar(id) { if (id) { subidas.total++; subidas.hechas++; } progresoSubida(); if (stream) stream.getTracks().forEach(t => t.stop()); return { subidos: subidas.hechas, fallidos: 0 }; } };
+    return { async iniciar() {}, async descartar() {}, async cortar(id) { await pausa(300); subidas.hechas++; progresoSubida(); return "demo"; }, async terminar(id) { if (id) { subidas.total++; subidas.hechas++; } progresoSubida(); if (stream) stream.getTracks().forEach(t => t.stop()); return { subidos: subidas.hechas, fallidos: 0 }; } };
   }
   function estadoGrabador(e) {
     if (e.tipo === "subido") { subidas.hechas++; subidas.bytesHechos += e.bytes || 0; }
@@ -241,7 +267,7 @@
     clearInterval(relojInt);
     mostrar("#s-cierre"); progresoSubida();
     if (conv && convIni) META.segundos_voz = (META.segundos_voz || 0) + Math.round((Date.now() - convIni) / 1000);
-    if (grabador && grabando) { await ultimoCorte; const id = actual < PREGS.length && PREGS[actual] ? PREGS[actual].id : null; if (id) subidas.total++; try { await grabador.terminar(id); } catch (e) {} }   // sin id descarta el clip vacío tras la última pregunta
+    if (grabador && grabando) { await ultimoCorte; try { await grabador.terminar(); } catch (e) {} }   // cerrarPregunta ya cortó la última respuesta; sin id descarta el tramo que sigue
     if (stream) stream.getTracks().forEach(t => t.stop());
     if (conv) setTimeout(() => conv && conv.endSession(), 3000);
     if (subidas.errores.length) {
