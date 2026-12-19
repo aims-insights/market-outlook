@@ -1,0 +1,314 @@
+{
+ "id": "bat-cfo-video-piloto",
+ "version": "1.2",
+ "titulo": "Batería de entrevista · CFO / Director(a) de Finanzas",
+ "tipo_instrumento": "entrevista_candidato",
+ "idioma": "es",
+ "escala": {
+  "min": 1,
+  "max": 10,
+  "bandas": {
+   "1-2": "Sin evidencia relevante o evidencia en contra",
+   "3-4": "Evidencia general o de otros, sin acción propia ni resultado",
+   "5-6": "Evidencia sólida: un ejemplo propio con resultado",
+   "7-8": "Evidencia fuerte: varios ejemplos, resultados cuantificados, criterio",
+   "9-10": "Excepcional: impacto de empresa, consistente y verificable"
+  },
+  "sin_evidencia": "Si el tema no se tocó, el factor queda «sin evidencia» (no 1): no entra al promedio y se marca para que el consultor lo pregunte."
+ },
+ "factores": [
+  {
+   "id": "FIN-EST",
+   "nombre": "Estrategia financiera y socio del negocio",
+   "descripcion": "Traduce la estrategia de la empresa en decisiones financieras (inversión, rentabilidad, asignación de capital) y participa en las decisiones del negocio, no solo en el registro.",
+   "peso": 0.2381,
+   "nivel_objetivo": 8,
+   "anclas": {
+    "1-2": "No da ejemplos de participar en decisiones del negocio; describe solo tareas contables.",
+    "3-4": "Ejemplos de apoyo con análisis a pedido de otros; sin decisión propia ni resultado.",
+    "5-6": "Al menos un ejemplo concreto donde su análisis cambió una decisión, con resultado medible.",
+    "7-8": "Varios ejemplos; propone opciones con impacto en margen, caja o valor; explica supuestos y riesgos.",
+    "9-10": "Lideró decisiones de asignación de capital o de portafolio de alto impacto, con resultados cuantificados y aprendizajes."
+   },
+   "alertas": [
+    "Habla solo de cierres y reportes",
+    "Resultados sin cifras ni su rol en ellos"
+   ]
+  },
+  {
+   "id": "FIN-TES",
+   "nombre": "Tesorería, capital de trabajo y financiamiento",
+   "descripcion": "Gestiona liquidez, ciclo de caja, relación con bancos, riesgo cambiario y estructura de financiamiento.",
+   "peso": 0.1905,
+   "nivel_objetivo": 7,
+   "anclas": {
+    "1-2": "Sin ejemplos de caja, bancos o capital de trabajo.",
+    "3-4": "Menciona tareas de tesorería sin decisiones ni cifras.",
+    "5-6": "Un ejemplo de mejora de capital de trabajo (días de cobro, inventario o pago) con cifra.",
+    "7-8": "Negoció financiamiento o covenants; gestionó riesgo cambiario con política explícita.",
+    "9-10": "Reestructuró deuda o liberó caja significativa con impacto documentado en la empresa."
+   },
+   "alertas": []
+  },
+  {
+   "id": "LID-EQU",
+   "nombre": "Liderazgo y desarrollo del equipo",
+   "descripcion": "Forma, ordena y desarrolla un equipo de finanzas; delega, da retroalimentación y deja sucesores.",
+   "peso": 0.2222,
+   "nivel_objetivo": 8,
+   "anclas": {
+    "1-2": "No habla de su equipo o lo describe solo como ejecutor.",
+    "3-4": "Describe el equipo, sin ejemplos de desarrollo ni de decisiones difíciles.",
+    "5-6": "Ejemplo concreto de desarrollar a alguien o de reorganizar el equipo, con resultado.",
+    "7-8": "Varios ejemplos; manejó bajo desempeño con criterio; tiene o tuvo sucesor identificado.",
+    "9-10": "Construyó un equipo desde cero o lo transformó; personas promovidas dentro o fuera de finanzas."
+   },
+   "alertas": [
+    "Atribuye todo al equipo anterior o a otros",
+    "Solo «yo» o solo «nosotros» sin su rol"
+   ]
+  },
+  {
+   "id": "LID-INF",
+   "nombre": "Influencia y comunicación con la alta dirección y la junta",
+   "descripcion": "Comunica cifras de forma simple, sostiene posiciones difíciles con datos ante el gerente general, la junta o la casa matriz, y logra acuerdos.",
+   "peso": 0.1905,
+   "nivel_objetivo": 8,
+   "anclas": {
+    "1-2": "Sin ejemplos de presentar o defender una posición.",
+    "3-4": "Presenta informes, pero sin ejemplos de desacuerdo o persuasión.",
+    "5-6": "Un ejemplo de convencer a la dirección con datos, con resultado claro.",
+    "7-8": "Ejemplos de decir «no» o cambiar una decisión de la junta o casa matriz, cuidando la relación.",
+    "9-10": "Referente de la junta o del dueño en decisiones críticas; ejemplos en contextos de alta presión."
+   },
+   "alertas": [
+    "Explica con jerga sin poder simplificar cuando se le pide"
+   ]
+  },
+  {
+   "id": "INT-JUI",
+   "nombre": "Integridad y juicio",
+   "descripcion": "Actúa con ética y criterio ante presiones sobre las cifras, conflictos de interés o riesgos; sabe escalar.",
+   "peso": 0.1587,
+   "nivel_objetivo": 8,
+   "anclas": {
+    "1-2": "Respuesta evasiva o que acepta prácticas cuestionables.",
+    "3-4": "Respuesta teórica correcta, sin ejemplo vivido.",
+    "5-6": "Un ejemplo real de presión resuelto con criterio y escalamiento adecuado.",
+    "7-8": "Ejemplo con costo personal o político asumido; explica qué aprendió.",
+    "9-10": "Ejemplos consistentes; instaló mecanismos para que otros actúen igual (políticas, canales)."
+   },
+   "alertas": [
+    "Justifica maquillar cifras «por el negocio»"
+   ],
+   "umbral_revision": 4,
+   "critico": true
+  }
+ ],
+ "reglas_ia": [
+  "La IA recomienda; decide una persona de AIMS y del cliente. Nunca descarta sola.",
+  "Cada puntaje lleva al menos una cita textual de la transcripción y su marca de tiempo; sin cita no hay puntaje.",
+  "Se evalúa el contenido de lo que dice el candidato. No se evalúan imagen, edad aparente, acento, tono de voz, ni fluidez del habla. La cámara es para que el cliente vea la entrevista, no para que la IA analice gestos.",
+  "Hablar mucho o poco no suma ni resta: se mira si hay situación, acción propia y resultado.",
+  "Las preguntas privadas (1.10, 1.11) no se muestran al cliente sin autorización del consultor.",
+  "Si un factor de umbral (Integridad y juicio) sale 1–4, se marca para revisión humana.",
+  "La evaluación se puede rehacer con el mismo instrumento y debe dar el mismo resultado ±1 punto (se prueba con candidatos sintéticos)."
+ ],
+ "salida_evaluacion": {
+  "por_factor": {
+   "factor": "id",
+   "puntaje": "1-10 o null",
+   "banda": "texto",
+   "citas": [
+    {
+     "texto": "...",
+     "marca_tiempo": "mm:ss",
+     "pregunta": "2.1"
+    }
+   ],
+   "brechas": [
+    "..."
+   ],
+   "confianza": "alta|media|baja"
+  },
+  "indice_ajuste": "lo calcula el motor de benchmark (aims-benchmark/motor/benchmark.js): por factor (puntaje − 1) / (objetivo − 1) con tope 1, ponderado; un exceso en un factor no compensa una brecha en otro",
+  "validacion_rapida": {
+   "pregunta": "id",
+   "resultado": "cumple|no cumple|por aclarar",
+   "nota": "..."
+  },
+  "resumen_ejecutivo": "5-8 líneas: trayectoria, 3 fortalezas con evidencia, 2 brechas, preguntas sugeridas para la entrevista del cliente",
+  "recomendacion": "avanzar | considerar | no avanzar (propuesta de la IA, la confirma el consultor)",
+  "alertas": [
+   "factor de umbral",
+   "contradicciones",
+   "factores sin evidencia"
+  ],
+  "consumidores": {
+   "benchmark_F3": "por_factor.puntaje + indice_ajuste",
+   "sala_F4": "resumen_ejecutivo + por_factor + video",
+   "cimiento_C5": "esquema de evaluación con citas"
+  }
+ },
+ "fuente": "Generado de 261219_AIMS_Bateria-Entrevistas_CFO_v1.2.json (hilo F1)",
+ "modo": "autoentrevista_video",
+ "duracion_min": 20,
+ "secciones": [
+  {
+   "id": "1",
+   "titulo": "Validación rápida",
+   "objetivo": "Datos verificables del perfil, respuestas cortas.",
+   "evalua": false,
+   "preguntas": [
+    {
+     "id": "1.1",
+     "tipo": "numero",
+     "texto": "Para empezar, ¿cuántos años tiene en finanzas y cuántos liderando el área financiera?",
+     "subcampos": [
+      "anios_finanzas",
+      "anios_liderando"
+     ],
+     "criterio": "Perfil: ≥ {anios_min_finanzas} años en finanzas y ≥ {anios_min_liderazgo} liderando [por confirmar con el perfil del cliente]",
+     "factores": [],
+     "repreguntas": [],
+     "tiempo_seg": 45
+    },
+    {
+     "id": "1.2",
+     "tipo": "abierta",
+     "texto": "¿Cuál es su cargo actual o el último, en qué empresa, a quién reporta y cuántas personas le reportan?",
+     "factores": [],
+     "repreguntas": [],
+     "tiempo_seg": 60
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "titulo": "Experiencia",
+   "objetivo": "Evidencia de conducta pasada (situación, acción, resultado).",
+   "evalua": true,
+   "preguntas": [
+    {
+     "id": "2.1",
+     "tipo": "conductual",
+     "texto": "Cuénteme de una decisión importante del negocio en la que su análisis financiero cambió lo que la empresa iba a hacer. ¿Qué propuso y qué pasó?",
+     "evidencia": [
+      "Decisión concreta",
+      "Su rol propio",
+      "Resultado cuantificado"
+     ],
+     "factores": [
+      "FIN-EST"
+     ],
+     "repreguntas": [
+      "¿Qué alternativas puso sobre la mesa?"
+     ],
+     "tiempo_seg": 180
+    },
+    {
+     "id": "2.5",
+     "tipo": "conductual",
+     "texto": "Hábleme de su equipo actual: ¿cómo lo formó, a quién ha desarrollado y qué decisión difícil tuvo que tomar con alguien?",
+     "evidencia": [
+      "Desarrollo de personas",
+      "Manejo de bajo desempeño",
+      "Sucesión"
+     ],
+     "factores": [
+      "LID-EQU"
+     ],
+     "repreguntas": [
+      "¿Quién podría reemplazarle hoy?"
+     ],
+     "tiempo_seg": 180
+    },
+    {
+     "id": "2.6",
+     "tipo": "conductual",
+     "texto": "Cuénteme una vez en que no estuvo de acuerdo con el gerente general, la junta o la casa matriz. ¿Cómo lo planteó y en qué terminó?",
+     "evidencia": [
+      "Posición con datos",
+      "Forma de comunicar",
+      "Resultado y relación"
+     ],
+     "factores": [
+      "LID-INF"
+     ],
+     "repreguntas": [
+      "¿Qué datos usó para sostener su posición?"
+     ],
+     "tiempo_seg": 180
+    },
+    {
+     "id": "2.8",
+     "tipo": "conductual",
+     "texto": "Cuénteme una situación en la que recibió presión para presentar las cifras de una forma que no le parecía correcta. ¿Qué hizo?",
+     "evidencia": [
+      "Situación real",
+      "Acción y escalamiento",
+      "Consistencia"
+     ],
+     "factores": [
+      "INT-JUI"
+     ],
+     "repreguntas": [
+      "¿A quién lo escaló?"
+     ],
+     "tiempo_seg": 150
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "titulo": "Caso del CFO",
+   "objetivo": "Cómo piensa ante una situación nueva.",
+   "evalua": true,
+   "caso": {
+    "titulo": "Margen y caja bajo presión",
+    "texto": "Usted entra como CFO de una empresa con ventas de USD 80 millones. En los últimos dos trimestres el margen bruto bajó 4 puntos, los días de cobro pasaron de 45 a 70 y el banco principal avisa que el próximo trimestre podría incumplirse un covenant de deuda. La junta se reúne en 30 días.",
+    "buena_respuesta": [
+     "Separa diagnóstico de acción: margen por producto, cliente y canal; antigüedad de cartera; pronóstico de caja de 13 semanas",
+     "Acciones de caja rápidas con dueño (cobranza, inventario, pagos) sin dañar clientes clave",
+     "Va al banco antes del incumplimiento, con plan y cifras; pide dispensa o ajuste",
+     "A la junta: situación, causas, plan, riesgos y qué decisión necesita de ella",
+     "Prevención: pronóstico continuo, alertas de días de cobro y margen, revisión mensual con dueños"
+    ],
+    "variantes_industria": {
+     "dispositivos_medicos": "La empresa es una planta de manufactura en zona franca que vende a su casa matriz; la presión viene de un aumento de costo estándar y de precios de transferencia.",
+     "consumo_retail": "La empresa es una cadena de tiendas familiar; la presión viene de inventario lento, merma y la apertura de 5 tiendas financiada con deuda."
+    }
+   },
+   "preguntas": [
+    {
+     "id": "3.1",
+     "tipo": "caso",
+     "texto": "Con el caso en pantalla: ¿qué haría en sus primeras dos semanas y qué le diría al banco y a la junta?",
+     "factores": [
+      "FIN-EST",
+      "FIN-TES",
+      "LID-INF"
+     ],
+     "repreguntas": [
+      "¿Qué indicadores instalaría para que no vuelva a pasar?"
+     ],
+     "tiempo_seg": 240
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "titulo": "Preguntas del cliente",
+   "objetivo": "Hasta 3 preguntas del cliente, iguales para toda la terna.",
+   "evalua": true,
+   "preguntas": [],
+   "plantilla_cliente": {
+    "max": 3,
+    "tipo": "cliente",
+    "factor": "el que defina el consultor al cargarla",
+    "video": true
+   }
+  }
+ ],
+ "nota": "Piloto de autoentrevista con video: 7 preguntas, ~17 min de respuesta + apertura y consentimiento. Una repregunta máxima por pregunta. Factores sin pregunta en este piloto (FIN-PLA, FIN-CUM, TRA-DAT) quedan «sin evidencia» y no entran al promedio."
+}

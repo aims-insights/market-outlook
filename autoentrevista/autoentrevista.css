@@ -1,0 +1,55 @@
+/* Identidad AIMS International 2024: naranja #dc603b, negro, blanco, grises #808080 y #e6e6e6, Noto Sans ligera. */
+:root{--naranja:#dc603b;--naranja-claro:#FBE9E3;--negro:#000;--texto:#1F1F1F;--gris2:#808080;--gris3:#e6e6e6;--fondo:#F7F7F7;--ok:#2E7D5B}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Noto Sans',Arial,Helvetica,sans-serif;font-weight:400;color:var(--texto);background:var(--fondo);font-size:16px;line-height:1.5}
+b,strong{font-weight:500}
+.oculto{display:none!important}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:center;padding:12px 20px;background:var(--negro);color:#fff;border-bottom:3px solid var(--naranja)}
+.top .centro{display:flex;align-items:center;gap:14px}.logo{height:26px}
+.titulo{font-size:16px;border-left:1px solid var(--gris2);padding-left:14px}
+.panel{max-width:720px;margin:32px auto;background:#fff;padding:28px 32px;border-radius:8px;box-shadow:0 1px 4px #0001}
+.panel h1,.panel h2{font-weight:400;color:var(--negro);border-bottom:3px solid var(--naranja);padding-bottom:8px;margin-top:0}
+.panel h1{font-size:24px}.panel h2{font-size:21px}
+.aviso-ia{background:var(--naranja-claro);border-left:4px solid var(--naranja);padding:12px 14px;border-radius:4px;margin:16px 0}
+.datos li{margin:4px 0}
+.acciones{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.acciones.centro{justify-content:center}
+.btn{border:1px solid var(--gris2);background:#fff;color:var(--texto);padding:10px 18px;border-radius:6px;font:inherit;cursor:pointer}
+.btn.primario{background:var(--naranja);border-color:var(--naranja);color:#fff}.btn:disabled{opacity:.45;cursor:default}
+.nota{color:var(--gris2);font-size:14px}
+.casilla{display:flex;gap:10px;align-items:flex-start;margin:14px 0}.casilla input{margin-top:5px;accent-color:var(--naranja);width:18px;height:18px;flex:0 0 auto}
+.opciones{margin:6px 0 6px 28px}.opciones label{display:block;margin:4px 0}.opciones input{accent-color:var(--naranja)}
+.legal{font-size:13px;color:var(--gris2);border-top:1px solid var(--gris3);margin-top:16px;padding-top:10px}
+.prueba{position:relative;background:#111;border-radius:8px;overflow:hidden;aspect-ratio:16/9;max-width:520px;margin:10px auto}
+.prueba video,.lado video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);display:block}
+.solo-audio{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px}
+.nivel{height:8px;background:var(--gris3);border-radius:4px;overflow:hidden;max-width:520px;margin:8px auto}.nivel div{height:100%;width:0;background:var(--naranja);transition:width .08s}
+.barra{height:6px;background:var(--gris3);border-radius:3px;overflow:hidden;flex:1}.barra div{height:100%;width:0;background:var(--naranja);transition:width .4s}
+.barra.grande{height:10px;margin:14px 0}
+#s-entrevista{display:grid;grid-template-columns:minmax(0,720px) 280px;gap:18px;justify-content:center;padding:24px 18px}
+.pregunta-caja{background:#fff;border-radius:8px;border-left:5px solid var(--naranja);padding:24px 28px;box-shadow:0 1px 4px #0001}
+.avance{display:flex;align-items:center;gap:12px;color:var(--gris2);font-size:14px;margin-bottom:18px}
+.pregunta{font-size:21px;font-weight:300;color:var(--negro);min-height:110px}
+.reloj{margin-top:14px;font-size:26px;font-weight:300;color:var(--naranja)}.reloj .sug{font-size:14px;color:var(--gris2)}
+.lado{display:flex;flex-direction:column;gap:10px}
+.lado video{border-radius:8px;background:#111;aspect-ratio:4/3}
+.rec,.voz-estado{display:flex;align-items:center;gap:8px;font-size:14px}
+.punto{width:11px;height:11px;border-radius:50%;background:var(--gris2);flex:0 0 auto}
+.punto.rec{background:#C62828;animation:lat 1.2s infinite}.punto.on{background:var(--ok)}.punto.habla{background:var(--naranja);animation:lat 1s infinite}
+@keyframes lat{50%{opacity:.35}}
+.subidas{font-size:12px;color:var(--gris2)}
+.modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;z-index:9}
+.modal>div{background:#fff;padding:24px;border-radius:8px;max-width:460px;text-align:center}
+.res-fact{display:grid;grid-template-columns:1fr 60px;gap:4px 12px;align-items:center;margin:8px 0}
+.res-fact .b{height:8px;background:var(--gris3);border-radius:4px;overflow:hidden}.res-fact .b div{height:100%;background:var(--naranja)}
+@media (max-width:820px){
+  #s-entrevista{grid-template-columns:1fr;padding:12px}
+  .lado{order:-1;display:grid;grid-template-columns:96px 1fr;column-gap:12px;row-gap:4px;align-items:center}.lado video{width:96px;height:128px;aspect-ratio:auto;grid-row:span 3}
+  .pregunta{font-size:19px;min-height:0}.panel{margin:12px;padding:20px}
+}
+.pendiente{background:var(--naranja-claro);border-radius:6px;padding:12px}
+.lista{padding-left:20px}.lista li{margin:6px 0}.cita{font-size:14px;color:var(--gris2);font-style:italic}
+#resultado h3{font-weight:500;font-size:17px;margin:16px 0 4px}
+.consentimiento h1{font-size:22px;font-weight:400;border-bottom:3px solid var(--naranja);padding-bottom:8px;margin-top:0}
+.consentimiento p{font-size:15px}
+fieldset.medio{border:1px solid var(--gris3);border-radius:6px;margin:10px 0;padding:4px 12px}fieldset.medio legend{color:var(--gris2);font-size:14px;padding:0 6px}
+.casilla input[type=radio]{accent-color:var(--naranja)}

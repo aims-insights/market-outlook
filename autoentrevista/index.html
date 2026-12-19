@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>AIMS International · Entrevista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="autoentrevista.css">
+</head>
+<body>
+<header class="top"><div class="centro"><img src="../assets/logo_aims_blanco.svg" alt="AIMS International" class="logo" onerror="this.style.display='none'"><span class="titulo" id="titulo">Entrevista</span></div></header>
+
+<!-- 1. Bienvenida y aviso de IA -->
+<section id="s-bienvenida" class="panel oculto">
+  <h1 id="b-puesto"></h1>
+  <p id="b-saludo"></p>
+  <div class="aviso-ia">
+    <b>Esta entrevista la conduce un asistente con inteligencia artificial de AIMS International.</b>
+    El asistente le hace las preguntas y le escucha; no decide. Sus respuestas las revisa una persona de AIMS, y cualquier decisión sobre su candidatura la toma una persona.
+  </div>
+  <ul class="datos">
+    <li><span id="b-npreg"></span> preguntas, unos <span id="b-dur"></span> minutos.</li>
+    <li>Cada respuesta se graba por separado. No puede volver atrás, pero sí tomarse su tiempo.</li>
+    <li>Necesita un lugar tranquilo, buena conexión y, si acepta el video, cámara.</li>
+  </ul>
+  <div class="acciones"><button id="b-seguir" class="btn primario">Continuar</button></div>
+</section>
+
+<!-- 2. Consentimiento -->
+<section id="s-consent" class="panel oculto">
+  <div id="consent-ui"></div>
+</section>
+
+<!-- 3. Prueba de cámara y micrófono -->
+<section id="s-prueba" class="panel oculto">
+  <h2>Prueba de cámara y micrófono</h2>
+  <p id="p-instr">Revise que se vea y se escuche bien. Hable un momento y mire la barra.</p>
+  <div class="prueba">
+    <video id="p-video" autoplay muted playsinline></video>
+    <div class="solo-audio oculto" id="p-audio-ico">Solo audio</div>
+  </div>
+  <div class="nivel"><div id="p-nivel"></div></div>
+  <p class="nota" id="p-estado"></p>
+  <div class="acciones"><button id="p-reintentar" class="btn">Reintentar</button><button id="p-empezar" class="btn primario" disabled>Empezar la entrevista</button></div>
+  <p class="nota"><label><input type="checkbox" id="p-sinvoz"> Prefiero leer las preguntas en pantalla, sin asistente de voz</label></p>
+</section>
+
+<!-- 4. Entrevista -->
+<main id="s-entrevista" class="oculto">
+  <div class="pregunta-caja">
+    <div class="avance"><span id="e-num"></span><div class="barra"><div id="e-barra"></div></div></div>
+    <div class="pregunta" id="e-texto">Un momento…</div>
+    <div class="reloj"><span id="e-reloj">00:00</span> <span class="sug" id="e-sug"></span></div>
+    <div class="acciones centro"><button id="e-listo" class="btn primario" disabled>Terminé mi respuesta</button></div>
+    <p class="nota" id="e-ayuda"></p>
+  </div>
+  <aside class="lado">
+    <video id="e-video" autoplay muted playsinline></video>
+    <div class="rec"><span class="punto" id="e-rec"></span><span id="e-rec-txt">Sin grabar</span></div>
+    <div class="voz-estado"><span class="punto" id="e-voz"></span><span id="e-voz-txt">Asistente</span></div>
+    <div class="subidas" id="e-subidas"></div>
+  </aside>
+</main>
+
+<!-- 5. Cierre y resultado -->
+<section id="s-cierre" class="panel oculto">
+  <h2 id="cierre-titulo">Guardando sus respuestas</h2>
+  <p id="cierre-texto">No cierre esta ventana hasta que termine la subida.</p>
+  <div class="barra grande"><div id="c-barra"></div></div>
+  <div id="resultado"></div>
+</section>
+
+<div id="aviso" class="modal oculto"><div><p id="aviso-txt"></p><button class="btn" onclick="this.closest('.modal').classList.add('oculto')">Cerrar</button></div></div>
+
+<script src="config.js"></script>
+<!-- Cimientos de F0 (talento/web/ en aims-insights/plataforma), publicados en ../comun/ -->
+<script src="../comun/consentimiento.js"></script>
+<script src="../comun/grabador.js"></script>
+<script src="benchmark.js"></script>
+<script src="autoentrevista.js"></script>
+</body>
+</html>
