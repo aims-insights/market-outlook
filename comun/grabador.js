@@ -31,6 +31,8 @@
   function crear(opc) {
     const o = Object.assign({ videoBps: 1000000, audioBps: 64000, maxSeg: 300, onEstado: () => {} }, opc);
     if (!o.backend || !/^[a-f0-9]{20}$/.test(o.token || "")) throw new Error("Grabador: falta backend o token válido");
+    let ops = Promise.resolve(); // serializa cortar/terminar/descartar para que no se pisen
+    const enSerie = fn => { const p = ops.then(fn); ops = p.catch(() => {}); return p; };
     let stream = null, rec = null, trozos = [], inicioClip = 0, mime = "", modo = "directo", cola = Promise.resolve(), activo = false, tope = null;
     const pendientes = [];
 
@@ -103,6 +105,7 @@
         catch (e) {
           if (e.status !== 0) throw e;
           modo = "puente"; o.onEstado({ tipo: "modo", modo });
+          api("abandonar_subida", { subida_id: ini.subida_id }).catch(() => {});
           ini = await api("iniciar_subida_video", { pregunta_id: preguntaId, mime: tipo, bytes: clip.blob.size });
         }
       } else modo = "puente";
@@ -124,22 +127,25 @@
         o.onEstado({ tipo: "grabando", mime });
       },
       /** Cierra el clip en curso con el id de la pregunta respondida y empieza el siguiente. */
-      async cortar(preguntaId) {
-        if (!activo) throw new Error("Grabador detenido");
-        const clip = await pararClip(); arrancarClip();
-        if (!clip || !clip.blob.size) return null;
-        return encolar(clip, String(preguntaId));
+      cortar(preguntaId) {
+        return enSerie(async () => {
+          if (!activo) throw new Error("Grabador detenido");
+          const clip = await pararClip(); arrancarClip();
+          return clip && clip.blob.size ? { p: encolar(clip, String(preguntaId)) } : { p: null };
+        }).then(x => x.p);
       },
       /** Detiene la cámara. Con preguntaId sube el último clip; sin él, lo descarta. Espera todas las subidas. */
       async terminar(preguntaId) {
-        const clip = await pararClip(); activo = false;
-        if (stream) stream.getTracks().forEach(t => t.stop());
-        if (preguntaId && clip && clip.blob.size) encolar(clip, String(preguntaId));
+        await enSerie(async () => {
+          const clip = await pararClip(); activo = false;
+          if (stream) stream.getTracks().forEach(t => t.stop());
+          if (preguntaId && clip && clip.blob.size) encolar(clip, String(preguntaId));
+        });
         const r = await Promise.allSettled(pendientes);
         return { subidos: r.filter(x => x.status === "fulfilled").length, fallidos: r.filter(x => x.status === "rejected").length };
       },
       /** Descarta el clip en curso (p. ej. si el agente repite la pregunta) y empieza otro. */
-      async descartar() { await pararClip(); if (activo) arrancarClip(); }
+      descartar() { return enSerie(async () => { await pararClip(); if (activo) arrancarClip(); }); }
     };
   }
 
