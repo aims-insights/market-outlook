@@ -172,7 +172,7 @@
     siguiente_pregunta: async () => {
       const p = await siguientePregunta();
       if (!p) return "No quedan preguntas. Agradece en una frase, di que AIMS revisará la entrevista y que una persona le contactará, y llama a terminar_entrevista.";
-      return JSON.stringify({ numero: actual + 1, de: PREGS.length, id: p.id, texto: p.texto, caso: textoCaso(p) || null, repregunta_permitida: (p.repreguntas || [])[0] || null, tiempo_sugerido_seg: p.tiempo_seg || null, ultima: actual === PREGS.length - 1 });
+      return JSON.stringify({ numero: actual + 1, de: PREGS.length, id: p.id, texto: p.texto, cierre: p._sec.evalua === false, caso: textoCaso(p) || null, repregunta_permitida: (p.repreguntas || [])[0] || null, tiempo_sugerido_seg: p.tiempo_seg || null, ultima: actual === PREGS.length - 1 });
     },
     terminar_entrevista: async () => { setTimeout(() => { if (conv) conv.endSession(); }, 4000); if (!terminado) finalizar(); return "ok"; }
   };
@@ -188,7 +188,7 @@
         clientTools: herramientas,
         dynamicVariables: {
           candidato: CAND.nombre || "", saludo_nombre: CAND.nombre ? ", " + CAND.nombre.split(" ")[0] : "", puesto: CAND.puesto || INST.puesto || "", n_preguntas: String(PREGS.length),
-          retomando: actual >= 0 ? "sí" : "no", ya_respondidas: String(actual + 1)
+          retomando: actual >= 0 ? "sí" : "no", ya_respondidas: String(actual + 1), intro: introHablada(), duracion_min: String(duracionMin())
         },
         onConnect: ({ conversationId }) => { conv && (conv._id = conversationId); convIni = Date.now(); estadoVoz("Asistente conectado", "on"); META.conversaciones.push(conversationId); guardar(false).catch(() => {}); },
         onDisconnect: () => { conv = null; if (!terminado) { estadoVoz("El asistente se desconectó", ""); $("#e-ayuda").textContent = "El asistente se desconectó. Puede seguir leyendo las preguntas en pantalla: responda y pulse «Terminé mi respuesta»."; $("#e-listo").disabled = actual < 0 ? true : false; if (actual < 0) siguientePregunta(); } },
@@ -200,6 +200,16 @@
       $("#e-ayuda").textContent = "No pudimos conectar el asistente de voz (" + e.message + "). Siga con las preguntas en pantalla: responda y pulse «Terminé mi respuesta».";
       conv = null; siguientePregunta();
     }
+  }
+  function duracionMin() { return INST.duracion_min || Math.round(PREGS.reduce((a, p) => a + (p.tiempo_seg || 120), 0) / 60) + 3; }
+  /** Bienvenida hablada (primer mensaje del agente). Pedido de Roberto, 19-dic-2026: intro mejor y aviso de cuántas preguntas son. */
+  function introHablada() {
+    const nom = CAND.nombre ? ", " + CAND.nombre.split(" ")[0] : "", n = PREGS.length, puesto = CAND.puesto || INST.puesto || "este puesto";
+    if (actual >= 0) return "Hola de nuevo" + nom + ". Retomamos donde quedamos: lleva " + (actual + 1) + " de " + n + " preguntas respondidas. ¿Seguimos?";
+    return "Hola" + nom + ", bienvenido y gracias por su tiempo. Soy el asistente virtual de AIMS International, una inteligencia artificial, y le acompañaré en esta entrevista para el puesto de " + puesto + ". " +
+      "Son " + n + " preguntas y toma unos " + duracionMin() + " minutos. Yo le leo cada pregunta, que también verá en pantalla, y usted responde con calma; cada respuesta se graba por separado. " +
+      "Cuando termine una respuesta, diga «listo» o pulse «Terminé mi respuesta». Si quiere que repita una pregunta, solo pídamelo. Al final tendrá un espacio para sus inquietudes. " +
+      "Yo no califico sus respuestas: las revisa una persona de AIMS. ¿Le parece si empezamos?";
   }
   function estadoVoz(t, c) { $("#e-voz-txt").textContent = t; $("#e-voz").className = "punto " + c; }
 
